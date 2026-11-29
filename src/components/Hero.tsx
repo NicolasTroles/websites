@@ -5,10 +5,10 @@ import { Stars, WhatsAppIcon } from './Brand';
 import { Parallax } from './Parallax';
 
 /**
- * Asymmetric hero: oversized type on the left, the client's own artwork on
- * the right. Three parallax layers drift at different speeds — the outlined
- * "ANG" behind everything, the logo, and a loose neon ring in front.
- * The h1 is plain text, so it paints first and is the LCP element.
+ * Full-bleed hero: the car photo is the background, pinned to the right; the
+ * left side of the photo is empty dark space, deepened by a gradient so the
+ * text always has contrast. The h1 is plain text and stays the LCP candidate
+ * for text paint; the photo loads with priority.
  */
 export function Hero() {
   return (
@@ -17,23 +17,34 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-dvh flex-col overflow-hidden pt-18"
     >
-      {/* Ambient light pooling on the right, where the car sits. */}
+      {/* Background photo — subject on the right, drifts slowly. */}
+      <Parallax
+        speed={0.1}
+        className="absolute inset-x-0 -top-[6%] -bottom-[6%] -z-20 lg:top-auto lg:bottom-0 lg:h-[88%]"
+      >
+        <Image
+          src="/brand/hero.webp"
+          alt="Sedan esportivo cinza escuro com pintura polida e faróis em ciano, dentro de um estúdio de estética automotiva à noite"
+          fill
+          priority
+          sizes="100vw"
+          // Mobile: cover. Desktop: contain pinned bottom-right, so the whole
+          // car reads smaller/farther; the top edge melts into the page.
+          className="object-cover object-[75%_center] lg:[mask-image:linear-gradient(to_bottom,transparent,#000_22%)] lg:object-contain lg:object-right-bottom"
+        />
+      </Parallax>
+      {/* Contrast: solid on the text side, fading out over the car. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_78%_45%,rgb(106_222_219/0.13),transparent_70%)]"
+        className="from-night via-night/90 max-lg:from-night/80 max-lg:via-night/70 max-lg:to-night/40 absolute inset-0 -z-10 bg-gradient-to-r via-45% to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="from-night/90 to-night/50 absolute inset-0 -z-10 bg-gradient-to-t via-transparent"
       />
 
-      <Parallax
-        speed={0.14}
-        className="pointer-events-none absolute inset-x-0 bottom-[-14vw] -z-10"
-      >
-        <p className="font-display text-outline text-center text-[38vw] leading-none font-bold tracking-tighter select-none">
-          ANG
-        </p>
-      </Parallax>
-
-      <div className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 px-4 py-14 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:py-20">
-        <div className="lg:col-span-7">
+      <div className="mx-auto grid w-full max-w-7xl flex-1 items-center px-4 py-14 sm:px-8 lg:py-20">
+        <div className="max-w-2xl">
           <p className="eyebrow text-neon flex items-center gap-3">
             <span className="bg-neon glow inline-block h-1.5 w-1.5 shrink-0 rounded-full" />
             Estética automotiva ·{' '}
@@ -85,28 +96,6 @@ export function Hero() {
               <span className="sr-only"> (abre o Google Maps em nova aba)</span>
             </span>
           </a>
-        </div>
-
-        <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-md lg:col-span-5 lg:max-w-none">
-          <Parallax speed={-0.04} decorative={false}>
-            <Image
-              src="/brand/ang-logo.webp"
-              alt="Arte da ANG Estética Automotiva: silhueta de um carro escuro com faróis acesos em ciano, dentro de um anel de neon"
-              width={1060}
-              height={1060}
-              priority
-              sizes="(max-width: 640px) 22rem, (max-width: 1024px) 28rem, 40vw"
-              // The artwork sits on pure black; the radial mask melts its square
-              // edge into the page so only the ring and the car remain.
-              className="aspect-square w-full [mask-image:radial-gradient(closest-side,#000_95%,transparent_100%)]"
-            />
-          </Parallax>
-          <Parallax
-            speed={0.07}
-            className="border-neon/20 pointer-events-none absolute inset-[-6%] rounded-full border"
-          >
-            <span className="bg-neon glow absolute top-[14%] left-[8%] h-2 w-2 rounded-full" />
-          </Parallax>
         </div>
       </div>
 

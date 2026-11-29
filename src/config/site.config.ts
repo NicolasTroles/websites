@@ -127,11 +127,11 @@ export const results = [
     id: 'farol',
     title: 'Restauração de farol',
     before: {
-      src: '',
+      src: '/resultados/farol-antes.webp',
       guide: 'Foto do farol amarelado, antes da restauração',
     },
     after: {
-      src: '',
+      src: '/resultados/farol-depois.webp',
       guide: 'Foto do mesmo farol, transparente, depois da restauração',
     },
   },
@@ -139,11 +139,11 @@ export const results = [
     id: 'bancos',
     title: 'Higienização de bancos',
     before: {
-      src: '',
+      src: '/resultados/bancos-antes.webp',
       guide: 'Foto do banco manchado, antes da higienização',
     },
     after: {
-      src: '',
+      src: '/resultados/bancos-depois.webp',
       guide: 'Foto do mesmo banco limpo, depois da higienização',
     },
   },
@@ -151,11 +151,11 @@ export const results = [
     id: 'motor',
     title: 'Lavagem de motor',
     before: {
-      src: '',
+      src: '/resultados/motor-antes.webp',
       guide: 'Foto do cofre do motor sujo, antes da lavagem',
     },
     after: {
-      src: '',
+      src: '/resultados/motor-depois.webp',
       guide: 'Foto do mesmo motor limpo, depois da lavagem',
     },
   },

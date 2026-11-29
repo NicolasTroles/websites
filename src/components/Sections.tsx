@@ -222,7 +222,7 @@ export function Results() {
                       src={result[key].src}
                       alt={`${result.title} — ${key === 'before' ? 'antes' : 'depois'}`}
                       guide={result[key].guide}
-                      aspect="aspect-[3/4]"
+                      aspect="aspect-square"
                       sizes="(max-width: 768px) 50vw, 16vw"
                     />
                     <span
