@@ -60,8 +60,6 @@ function WhatsAppButton({ name, className = '' }: { name: string; className?: st
 function Details({ item }: { item: ServiceItem }) {
   return (
     <div className="space-y-8">
-      <p className="text-frost text-lg leading-relaxed text-pretty">{item.summary}</p>
-
       <section aria-labelledby={`${item.id}-inclui`}>
         <h3 id={`${item.id}-inclui`} className="eyebrow text-neon">
           O que está incluso
