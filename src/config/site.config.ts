@@ -38,7 +38,7 @@ export const site = {
   whatsapp: '5541988377961',
   // Mirrors the Instagram bio ("envie modelo e ano"): the quote needs the car.
   whatsappMessage:
-    'Olá! Vim pelo site da ANG Estética Automotiva e gostaria de um orçamento.\nModelo e ano do carro: \nServiço: ',
+    '✨ Olá! Vim pelo site da *ANG Estética Automotiva* e gostaria de um *orçamento*.\n\n➡️ *Modelo e ano do carro:* \n⚙️ *Serviço:* \n\nAguardo o retorno. Obrigado! ✅',
 
   // [G] only showed "Abre sáb. às 08:30". The rest of the week is unknown.
   // TODO: confirm with client — full weekly schedule.
@@ -62,16 +62,19 @@ export const site = {
     // TODO: confirm with client — replace with the custom domain once there is one.
     url: 'https://ang-estetica-automotiva.vercel.app',
     // Date of the last real content change (not the build date) — see sitemap.ts.
-    lastModified: '2026-11-20',
+    lastModified: '2026-11-28',
     title: 'ANG Estética Automotiva | Lavagem, vitrificação e faróis em Curitiba',
     description:
-      'Estética automotiva no Jardim das Américas, em Curitiba: lavagem detalhada, higienização interna, lavagem de motor, vitrificação de pintura e restauração de faróis. Orçamento pelo WhatsApp.',
+      'Estética automotiva no Jardim das Américas, em Curitiba: lavagem detalhada (níveis 1, 2 e 3), higienização interna, polimento, vitrificação de pintura, PPF e restauração de faróis. Orçamento pelo WhatsApp.',
     keywords: [
       'estética automotiva Curitiba',
       'lavagem detalhada Curitiba',
       'higienização interna de carro',
       'vitrificação de pintura',
       'restauração de faróis',
+      'PPF Curitiba',
+      'polimento técnico',
+      'lavagem nível 3',
       'lavagem de motor',
       'detalhamento automotivo',
       'Jardim das Américas',
@@ -85,70 +88,9 @@ export const navLinks = [
   { label: 'Processo', href: '#processo' },
   { label: 'Resultados', href: '#resultados' },
   { label: 'Avaliações', href: '#avaliacoes' },
+  { label: 'Dúvidas', href: '#duvidas' },
   { label: 'Orçamento', href: '#orcamento' },
 ] as const;
-
-export type Service = {
-  id: string;
-  title: string;
-  description: string;
-  points: readonly string[];
-  icon: 'droplets' | 'sparkles' | 'armchair' | 'gem' | 'lightbulb' | 'cog';
-};
-
-// [IG] bio: "Lavagem | Detalhamento | Higienização | Vitrificação | Restauração
-// de Faróis"; highlight "Lavagem de motor". The descriptions are ours — the
-// points list what each service usually covers. TODO: confirm with client.
-export const services: readonly Service[] = [
-  {
-    id: 'vitrificacao',
-    title: 'Vitrificação de pintura',
-    description:
-      'Uma camada protetora sobre o verniz que deixa a pintura mais brilhante, repele água e facilita a lavagem por muito mais tempo.',
-    points: ['Brilho profundo', 'Efeito repelente de água', 'Proteção contra sol e sujeira'],
-    icon: 'gem',
-  },
-  {
-    id: 'farois',
-    title: 'Restauração de faróis',
-    description:
-      'Faróis amarelados e opacos voltam a ficar transparentes — melhora a aparência do carro e a iluminação à noite.',
-    points: ['Remoção do amarelado', 'Lixamento e polimento', 'Proteção final'],
-    icon: 'lightbulb',
-  },
-  {
-    id: 'higienizacao',
-    title: 'Higienização interna',
-    description:
-      'Limpeza profunda de bancos, carpetes, teto e painel, tirando manchas, odores e a sujeira que a aspiração não alcança.',
-    points: ['Bancos de tecido e couro', 'Carpetes e teto', 'Painel e portas'],
-    icon: 'armchair',
-  },
-  {
-    id: 'detalhamento',
-    title: 'Detalhamento',
-    description:
-      'Cuidado minucioso de cada parte do carro, por dentro e por fora, para quem quer o carro com cara de novo.',
-    points: ['Frisos, rodas e borrachas', 'Acabamento de plásticos', 'Revisão sob luz de inspeção'],
-    icon: 'sparkles',
-  },
-  {
-    id: 'lavagem',
-    title: 'Lavagem detalhada',
-    description:
-      'Lavagem técnica, com produtos próprios para cada superfície e secagem cuidadosa para não marcar a pintura.',
-    points: ['Pré-lavagem', 'Rodas e caixas de roda', 'Secagem sem riscos'],
-    icon: 'droplets',
-  },
-  {
-    id: 'motor',
-    title: 'Lavagem de motor',
-    description:
-      'Limpeza segura do cofre do motor e acabamento protetor nas peças plásticas e borrachas.',
-    points: ['Desengraxe controlado', 'Proteção dos componentes', 'Acabamento renovado'],
-    icon: 'cog',
-  },
-];
 
 // Steps shown over the WebGL scene. Generic description of the detailing
 // workflow — the scene illustrates each one as the visitor scrolls.
@@ -187,14 +129,10 @@ export const results = [
     before: {
       src: '',
       guide: 'Foto do farol amarelado, antes da restauração',
-      aiPrompt:
-        'Close-up photo of a yellowed, oxidized and hazy car headlight lens, studio lighting at night, dark garage background, realistic automotive detailing documentation',
     },
     after: {
       src: '',
       guide: 'Foto do mesmo farol, transparente, depois da restauração',
-      aiPrompt:
-        'Close-up photo of a crystal clear restored car headlight lens with sharp reflections, dark garage background with a cyan LED strip reflection, realistic automotive detailing photography',
     },
   },
   {
@@ -203,14 +141,10 @@ export const results = [
     before: {
       src: '',
       guide: 'Foto do banco manchado, antes da higienização',
-      aiPrompt:
-        'Photo of a stained fabric car seat with visible dirt marks, interior of a car, natural light, realistic before-cleaning documentation',
     },
     after: {
       src: '',
       guide: 'Foto do mesmo banco limpo, depois da higienização',
-      aiPrompt:
-        'Photo of a spotless, freshly cleaned fabric car seat, interior of a car, soft light, realistic automotive interior detailing result',
     },
   },
   {
@@ -219,41 +153,27 @@ export const results = [
     before: {
       src: '',
       guide: 'Foto do cofre do motor sujo, antes da lavagem',
-      aiPrompt:
-        'Photo of a dusty, greasy car engine bay seen from above with the hood open, realistic before-cleaning documentation, dark background',
     },
     after: {
       src: '',
       guide: 'Foto do mesmo motor limpo, depois da lavagem',
-      aiPrompt:
-        'Photo of a clean, dressed car engine bay seen from above with satin black plastics, dark garage, subtle cyan rim light, realistic automotive detailing photography',
     },
-  },
-] as const;
-
-// Never invent reviews. These stay as explicit placeholders until the client
-// approves real Google reviews to publish here.
-export const testimonials = [
-  {
-    name: 'Cliente',
-    car: 'Modelo do carro',
-    text: 'EXEMPLO — substituir por avaliação real do Google.',
-  },
-  {
-    name: 'Cliente',
-    car: 'Modelo do carro',
-    text: 'EXEMPLO — substituir por avaliação real do Google.',
-  },
-  {
-    name: 'Cliente',
-    car: 'Modelo do carro',
-    text: 'EXEMPLO — substituir por avaliação real do Google.',
   },
 ] as const;
 
 export const fullAddress = `${site.address.street} — ${site.address.complement}, ${site.address.district}, ${site.address.city} - ${site.address.state}, ${site.address.postalCode}`;
 
-export const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappMessage)}`;
+/** Google Analytics 4 measurement ID. */
+export const gaMeasurementId = 'G-W391TR2VFF';
+
+/**
+ * api.whatsapp.com/send instead of wa.me: the wa.me redirect corrupts emojis
+ * ("�") in the WhatsApp desktop app; this endpoint keeps them intact.
+ */
+export const whatsappLink = (message: string) =>
+  `https://api.whatsapp.com/send?phone=${site.whatsapp}&text=${encodeURIComponent(message)}`;
+
+export const whatsappUrl = whatsappLink(site.whatsappMessage);
 
 export const mapsUrl = `https://maps.google.com/?cid=${site.mapsCid}`;
 

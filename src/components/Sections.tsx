@@ -1,26 +1,11 @@
-import { Armchair, ArrowUpRight, Cog, Droplets, Gem, Lightbulb, Sparkles } from 'lucide-react';
-import {
-  mapsUrl,
-  process,
-  results,
-  services,
-  site,
-  testimonials,
-  type Service,
-} from '@/config/site.config';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { mapsUrl, process, results, site } from '@/config/site.config';
+import { glossary, productBrand } from '@/config/services';
 import { InstagramIcon, Stars } from './Brand';
 import { Photo } from './Photo';
 import { Reveal } from './Reveal';
 import { Scene } from './Scene';
-
-const icons: Record<Service['icon'], typeof Gem> = {
-  gem: Gem,
-  lightbulb: Lightbulb,
-  armchair: Armchair,
-  sparkles: Sparkles,
-  droplets: Droplets,
-  cog: Cog,
-};
+import { ServiceCatalog } from './ServiceCatalog';
 
 function SectionHeading({
   id,
@@ -50,69 +35,9 @@ function SectionHeading({
 }
 
 /* --------------------------------------------------------------------------
- * Serviços — bento grid. Vitrificação gets the big tile (it's the premium
- * service and the one with a "wow" visual); the rest scale down.
+ * Serviços — catalogue grouped by type. Each card opens a dialog with the full
+ * description and a WhatsApp button that carries the service name.
  * ------------------------------------------------------------------------ */
-
-const bentoSpan: Record<string, string> = {
-  vitrificacao: 'lg:col-span-2 lg:row-span-2',
-  farois: 'lg:col-span-2',
-  higienizacao: '',
-  detalhamento: '',
-  lavagem: 'lg:col-span-2',
-  motor: 'lg:col-span-2',
-};
-
-function ServiceCard({ service, index }: { service: Service; index: number }) {
-  const Icon = icons[service.icon];
-  const featured = service.id === 'vitrificacao';
-
-  return (
-    <Reveal
-      as="article"
-      delay={(index % 3) * 90}
-      className={`group border-line bg-carbon hover:border-neon/45 relative flex flex-col overflow-hidden rounded-3xl border p-6 transition-colors sm:p-8 ${bentoSpan[service.id] ?? ''}`}
-    >
-      <div className="flex items-start justify-between gap-4">
-        <span className="border-line-bright text-neon group-hover:border-neon/60 inline-flex h-12 w-12 items-center justify-center rounded-full border transition-colors">
-          <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
-        </span>
-        <span className="font-display text-dim text-sm tabular-nums">
-          {String(index + 1).padStart(2, '0')}
-        </span>
-      </div>
-
-      <h3
-        className={`font-display mt-6 font-semibold tracking-tight ${featured ? 'text-2xl sm:text-3xl' : 'text-xl'}`}
-      >
-        {service.title}
-      </h3>
-      <p className="text-haze mt-3 leading-relaxed">{service.description}</p>
-
-      <ul className="mt-5 flex flex-wrap gap-2">
-        {service.points.map((point) => (
-          <li
-            key={point}
-            className="border-line text-frost rounded-full border px-3 py-1.5 text-[13px]"
-          >
-            {point}
-          </li>
-        ))}
-      </ul>
-
-      {featured && (
-        <Photo
-          className="mt-8 flex-1"
-          aspect="aspect-[16/10] lg:aspect-auto lg:min-h-56"
-          alt="Gotas de água sobre a pintura escura de um carro vitrificado"
-          guide="Foto de gotas de água sobre a pintura vitrificada"
-          aiPrompt="Macro photo of perfect round water beads on glossy black car paint after ceramic coating, a single cyan LED light reflected across the paint, shallow depth of field"
-          sizes="(max-width: 1024px) 100vw, 45vw"
-        />
-      )}
-    </Reveal>
-  );
-}
 
 export function Services() {
   return (
@@ -120,14 +45,85 @@ export function Services() {
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <SectionHeading
           id="servicos-title"
-          eyebrow="Serviços"
-          title="Cuidado completo, por dentro e por fora."
-          intro="Da lavagem do dia a dia à proteção que dura meses. Cada serviço pode ser feito sozinho ou combinado — o orçamento sai de acordo com o modelo e o estado do carro."
+          eyebrow="Serviços e valores"
+          title="Do básico caprichado à proteção que dura anos."
+          intro="Escolha o serviço, veja exatamente o que está incluso e chame no WhatsApp com a mensagem já pronta. Valores de P (carros compactos) e G (grandes e SUVs) conforme o catálogo; o orçamento final considera o modelo e o estado do carro."
         />
+        <ServiceCatalog />
+      </div>
+    </section>
+  );
+}
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[auto_auto_auto]">
-          {services.map((service, index) => (
-            <ServiceCard key={service.id} service={service} index={index} />
+/* --------------------------------------------------------------------------
+ * Produtos — what is on the shelf. Names come from the photo the client sent.
+ * ------------------------------------------------------------------------ */
+
+export function Products() {
+  return (
+    <section
+      id="produtos"
+      aria-labelledby="produtos-title"
+      className="border-line bg-carbon/60 border-y py-24 sm:py-32"
+    >
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-8 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="eyebrow text-neon">Produtos</p>
+          <h2
+            id="produtos-title"
+            className="font-display mt-4 text-[clamp(1.8rem,4vw,3rem)] leading-[1.08] font-semibold tracking-tight text-balance"
+          >
+            Produtos profissionais, um para cada superfície.
+          </h2>
+          <p className="text-haze mt-5 text-lg leading-relaxed text-pretty">
+            Usamos a linha {productBrand.name}, marca brasileira de cosméticos automotivos muito
+            usada por detalhistas e bem avaliada por quem aplica. Cada produto tem uma função:
+            shampoo concentrado, descontaminante ferroso, removedor de piche, limpador de couro,
+            ceras e revitalizador de plásticos.
+          </p>
+        </div>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+          {productBrand.products.map((product) => (
+            <li
+              key={product}
+              className="border-line bg-carbon text-frost rounded-2xl border px-5 py-4 text-[15px]"
+            >
+              {product}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* --------------------------------------------------------------------------
+ * Dúvidas — glossary of the technical terms. Same text feeds the FAQPage
+ * JSON-LD in layout.tsx.
+ * ------------------------------------------------------------------------ */
+
+export function Faq() {
+  return (
+    <section id="duvidas" aria-labelledby="duvidas-title" className="py-24 sm:py-32">
+      <div className="mx-auto max-w-4xl px-4 sm:px-8">
+        <SectionHeading
+          id="duvidas-title"
+          eyebrow="Dúvidas"
+          title="Entenda cada etapa do serviço."
+          intro="Descontaminação, polimento, vitrificação, PPF: o que cada termo quer dizer."
+        />
+        <div className="divide-line border-line mt-12 divide-y border-y">
+          {glossary.map((entry) => (
+            <details key={entry.q} className="group py-5">
+              <summary className="font-display hover:text-neon flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-base font-medium transition-colors [&::-webkit-details-marker]:hidden">
+                {entry.q}
+                <ChevronDown
+                  className="text-neon h-5 w-5 shrink-0 transition-transform group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <p className="text-haze mt-3 leading-relaxed text-pretty">{entry.a}</p>
+            </details>
           ))}
         </div>
       </div>
@@ -164,13 +160,12 @@ export function Process() {
           </div>
         </div>
 
-        {/* The light travels left → right, so the first two cards sit on the
-            right and the last two on the left — never on top of the bar. */}
+        {/* Cards alternate sides: left, right, left, right. */}
         <ol>
           {process.map((item, index) => (
             <li
               key={item.step}
-              className={`mx-auto flex min-h-[92dvh] max-w-7xl items-center px-4 sm:px-8 ${index < 2 ? 'justify-end' : 'justify-start'}`}
+              className={`mx-auto flex min-h-[92dvh] max-w-7xl items-center px-4 sm:px-8 ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}
             >
               <article className="border-line/80 bg-night/72 w-full max-w-md rounded-3xl border p-7 backdrop-blur-md sm:p-9">
                 <p className="font-display text-neon text-5xl font-semibold tabular-nums sm:text-6xl">
@@ -227,7 +222,6 @@ export function Results() {
                       src={result[key].src}
                       alt={`${result.title} — ${key === 'before' ? 'antes' : 'depois'}`}
                       guide={result[key].guide}
-                      aiPrompt={result[key].aiPrompt}
                       aspect="aspect-[3/4]"
                       sizes="(max-width: 768px) 50vw, 16vw"
                     />
@@ -251,8 +245,7 @@ export function Results() {
 }
 
 /* --------------------------------------------------------------------------
- * Avaliações — the real Google score, big; quotes stay as explicit
- * placeholders until the client picks real reviews.
+ * Avaliações — the real Google score, big, linking to the reviews.
  * ------------------------------------------------------------------------ */
 
 export function Reviews() {
@@ -262,8 +255,8 @@ export function Reviews() {
       aria-labelledby="avaliacoes-title"
       className="border-line bg-carbon/60 border-y py-24 sm:py-32"
     >
-      <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-8 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <div>
           <p className="eyebrow text-neon">Avaliações</p>
           <h2
             id="avaliacoes-title"
@@ -291,21 +284,6 @@ export function Reviews() {
             <span className="sr-only"> (abre em nova aba)</span>
           </a>
         </div>
-
-        <ul className="divide-line border-line divide-y border-y lg:col-span-7">
-          {testimonials.map((t, index) => (
-            <li key={index}>
-              <Reveal as="blockquote" className="py-8" delay={index * 100}>
-                <p className="font-display text-frost text-lg leading-relaxed text-pretty sm:text-xl">
-                  “{t.text}”
-                </p>
-                <footer className="text-haze mt-4 text-sm">
-                  <span className="text-frost font-medium">{t.name}</span> · {t.car}
-                </footer>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

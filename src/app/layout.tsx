@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Instrument_Sans, Unbounded } from 'next/font/google';
-import { mapsUrl, services, site } from '@/config/site.config';
+import { Analytics } from '@/components/Analytics';
+import { mapsUrl, site } from '@/config/site.config';
+import { glossary, serviceItems } from '@/config/services';
 import './globals.css';
 
 // Wide geometric display face — echoes the "ANG" lettering of the logo.
@@ -83,12 +85,40 @@ const jsonLd = {
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Serviços de estética automotiva',
-    itemListElement: services.map((service) => ({
+    itemListElement: serviceItems.map((item) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: service.title, description: service.description },
+      itemOffered: {
+        '@type': 'Service',
+        name: item.name,
+        description: item.summary,
+        serviceType: item.headline,
+        provider: { '@id': `${site.seo.url}/#business` },
+        areaServed: site.areaServed,
+      },
+      // Catalog prices (P/G). Services without a fixed price carry no price.
+      ...(item.prices && {
+        priceSpecification: item.prices.map((price) => ({
+          '@type': 'PriceSpecification',
+          name: price.label,
+          price: price.value,
+          priceCurrency: 'BRL',
+        })),
+      }),
     })),
   },
   slogan: site.tagline,
+};
+
+// Same text as the visible glossary section — Google requires FAQ markup to
+// match what the page shows.
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: glossary.map((entry) => ({
+    '@type': 'Question',
+    name: entry.q,
+    acceptedAnswer: { '@type': 'Answer', text: entry.a },
+  })),
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
@@ -102,10 +132,15 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           Pular para o conteúdo
         </a>
         {children}
+        <Analytics />
         <script
           type="application/ld+json"
           // JSON-LD built from our own config — no user input reaches it.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, '\\u003c') }}
         />
       </body>
     </html>
