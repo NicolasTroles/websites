@@ -3,20 +3,23 @@
 import type { ReactNode } from 'react';
 import { useParallax } from '@/lib/useParallax';
 
-type ParallaxProps = {
+/** Wraps decorative content in a scroll-driven parallax layer. */
+export function Parallax({
+  children,
+  speed = 0.2,
+  mode = 'y',
+  className = '',
+}: {
   children: ReactNode;
-  /** See useParallax — 0.1 subtle, 0.35 strong, negative moves the other way. */
-  speed: number;
+  speed?: number;
+  /** 'y' slides vertically, 'x' sideways, 'spin' drifts and rotates (for the wheel). */
+  mode?: 'y' | 'x' | 'spin';
   className?: string;
-  /** Hide from assistive tech — true for pure decoration (default). */
-  decorative?: boolean;
-};
-
-/** A single parallax layer. Moves with transform only; static under reduced motion. */
-export function Parallax({ children, speed, className = '', decorative = true }: ParallaxProps) {
+}) {
   const ref = useParallax<HTMLDivElement>(speed);
+  const layer = mode === 'x' ? 'parallax-x' : mode === 'spin' ? 'parallax-spin' : 'parallax';
   return (
-    <div ref={ref} className={`parallax ${className}`} aria-hidden={decorative || undefined}>
+    <div ref={ref} aria-hidden="true" className={`${layer} ${className}`}>
       {children}
     </div>
   );

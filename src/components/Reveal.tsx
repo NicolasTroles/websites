@@ -5,8 +5,8 @@ import { useReveal } from '@/lib/useParallax';
 
 type RevealProps = {
   children: ReactNode;
-  /** 'wipe' uncovers left to right, like a polish pass; 'up' fades and lifts. */
-  variant?: 'wipe' | 'up';
+  /** 'face' opens from the centre outward, like a surface being faced on a lathe; 'up' fades and lifts. */
+  variant?: 'face' | 'up';
   delay?: number;
   as?: ElementType;
   className?: string;
@@ -25,7 +25,7 @@ export function Reveal({ children, variant = 'up', delay = 0, as, className }: R
     <Tag
       ref={ref}
       data-shown={shown}
-      className={`${variant === 'wipe' ? 'reveal-wipe' : 'reveal-up'} ${className ?? ''}`}
+      className={`${variant === 'face' ? 'reveal-face' : 'reveal-up'} ${className ?? ''}`}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}

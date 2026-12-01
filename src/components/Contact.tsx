@@ -1,123 +1,99 @@
 import { Clock, MapPin, Phone } from 'lucide-react';
 import { fullAddress, mapsEmbedUrl, mapsUrl, site, whatsappUrl } from '@/config/site.config';
-import { InstagramIcon, WhatsAppIcon } from './Brand';
+import { InstagramIcon, Stars, WhatsAppIcon } from './Brand';
 import { Reveal } from './Reveal';
-
-const steps = [
-  { title: 'Chame no WhatsApp', text: 'Toque no botão abaixo — a mensagem já vai pronta.' },
-  { title: 'Mande modelo e ano', text: 'E o serviço que procura. Se puder, uma foto ajuda.' },
-  { title: 'Receba e agende', text: 'Você recebe o valor e já combina o melhor dia.' },
-] as const;
 
 export function Contact() {
   return (
-    <section id="orcamento" aria-labelledby="orcamento-title" className="py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="eyebrow text-neon">Orçamento</p>
-            <Reveal variant="wipe">
-              <h2
-                id="orcamento-title"
-                className="font-display mt-4 text-[clamp(2rem,5vw,3.75rem)] leading-[1.04] font-semibold tracking-tight text-balance"
-              >
-                Mande o modelo e o ano. A gente responde com o valor.
-              </h2>
-            </Reveal>
+    <section id="contato" aria-labelledby="contato-title" className="bg-ink py-24 sm:py-32">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-8 lg:grid-cols-2">
+        <div>
+          <Reveal variant="face">
+            <p className="eyebrow text-ember">Contato</p>
+            <h2 id="contato-title" className="display mt-3 text-[clamp(2.6rem,6vw,5rem)]">
+              Manda uma foto da roda
+            </h2>
+            <p className="text-mute mt-6 max-w-lg text-lg leading-relaxed">
+              Pelo WhatsApp a gente olha o estrago, diz se tem conserto e passa valor e prazo. Se
+              puder, mande o modelo do carro (ou da moto) e o aro.
+            </p>
+          </Reveal>
 
-            <ol className="mt-12 space-y-7">
-              {steps.map((step, index) => (
-                <li key={step.title} className="flex gap-5">
-                  <span className="font-display border-neon/50 text-neon inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border text-sm font-semibold">
-                    {index + 1}
-                  </span>
-                  <div>
-                    <p className="font-display font-medium">{step.title}</p>
-                    <p className="text-haze mt-1">{step.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-
+          <Reveal>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-neon text-neon-ink glow hover:bg-neon-soft mt-12 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full px-8 text-lg font-semibold transition-colors sm:w-auto"
+              className="bg-ember text-ink hover:bg-ember-soft mt-8 inline-flex min-h-14 items-center gap-2.5 rounded-full px-8 text-lg font-semibold transition-colors"
             >
               <WhatsAppIcon className="h-6 w-6" />
-              Pedir orçamento no WhatsApp
+              Chamar no WhatsApp
               <span className="sr-only"> (abre em nova aba)</span>
             </a>
-          </div>
 
-          <div className="lg:col-span-5">
-            <dl className="border-line bg-carbon divide-line divide-y rounded-3xl border">
-              <div className="relative py-6 pr-6 pl-16">
-                <MapPin className="text-neon absolute top-6 left-6 h-5 w-5" aria-hidden="true" />
-                <dt className="eyebrow text-haze text-[10px]">Endereço</dt>
-                <dd className="mt-2 leading-relaxed">
-                  <a
-                    href={mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-neon decoration-line-bright underline underline-offset-4 transition-colors"
-                  >
-                    {fullAddress}
-                    <span className="sr-only"> (abre o Google Maps em nova aba)</span>
-                  </a>
-                </dd>
-              </div>
-              <div className="relative py-6 pr-6 pl-16">
-                <Phone className="text-neon absolute top-6 left-6 h-5 w-5" aria-hidden="true" />
-                <dt className="eyebrow text-haze text-[10px]">Telefone e WhatsApp</dt>
-                <dd className="mt-2">
-                  <a
-                    href={site.phoneHref}
-                    className="hover:text-neon inline-flex min-h-11 items-center text-lg font-medium transition-colors"
-                  >
-                    {site.phone}
-                  </a>
-                </dd>
-              </div>
-              <div className="relative py-6 pr-6 pl-16">
-                <Clock className="text-neon absolute top-6 left-6 h-5 w-5" aria-hidden="true" />
-                <dt className="eyebrow text-haze text-[10px]">Horário</dt>
-                {site.openingHours.map((row) => (
-                  <dd key={row.days} className="mt-2">
-                    <span className="font-medium">{row.days}:</span>{' '}
-                    <span className="text-haze">{row.hours}</span>
-                  </dd>
-                ))}
-              </div>
-              <div className="relative py-6 pr-6 pl-16">
-                <InstagramIcon className="text-neon absolute top-6 left-6 h-5 w-5" />
-                <dt className="eyebrow text-haze text-[10px]">Instagram</dt>
-                <dd className="mt-2">
-                  <a
-                    href={site.socialLinks.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-neon inline-flex min-h-11 items-center font-medium transition-colors"
-                  >
-                    {site.socialLinks.instagramHandle}
-                    <span className="sr-only"> (abre em nova aba)</span>
-                  </a>
-                </dd>
-              </div>
-            </dl>
-          </div>
+            <ul className="mt-10 space-y-5">
+              <li className="flex gap-4">
+                <MapPin className="text-ember mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
+                <span>
+                  <span className="block font-semibold">{site.address.street}</span>
+                  <span className="text-mute">
+                    {site.address.district}, {site.address.city} - {site.address.state} ·{' '}
+                    {site.address.postalCode}
+                  </span>
+                </span>
+              </li>
+              <li className="flex gap-4">
+                <Phone className="text-ember mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
+                <a href={site.phoneHref} className="font-semibold hover:underline">
+                  {site.phone}
+                </a>
+              </li>
+              <li className="flex gap-4">
+                <Clock className="text-ember mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
+                <span className="text-mute">{site.openingHours}</span>
+              </li>
+              <li className="flex gap-4">
+                <InstagramIcon className="text-ember mt-1 h-5 w-5 shrink-0" />
+                <a
+                  href={site.socialLinks.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold hover:underline"
+                >
+                  @nicoliniautocenter
+                  <span className="sr-only"> no Instagram (abre em nova aba)</span>
+                </a>
+              </li>
+            </ul>
+
+            <a
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-line-bright hover:border-ember mt-8 inline-flex items-center gap-3 rounded-2xl border px-5 py-4 transition-colors"
+            >
+              <Stars className="text-ember" />
+              <span className="text-sm">
+                <strong className="text-chrome">{site.rating.value}</strong> no Google ·{' '}
+                {site.rating.count} avaliações
+                <span className="text-mute block">Ver avaliações no Google Maps</span>
+              </span>
+              <span className="sr-only"> (abre em nova aba)</span>
+            </a>
+          </Reveal>
         </div>
 
-        <div className="border-line mt-14 overflow-hidden rounded-3xl border">
-          <iframe
-            title={`Mapa: localização da ${site.brandFull}`}
-            src={mapsEmbedUrl}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="block h-80 w-full [filter:invert(0.92)_hue-rotate(180deg)_saturate(0.6)] sm:h-96"
-          />
-        </div>
+        <Reveal className="[&>*]:h-full">
+          <div className="border-line relative min-h-96 overflow-hidden rounded-3xl border lg:min-h-full">
+            <iframe
+              title={`Mapa: ${fullAddress}`}
+              src={mapsEmbedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="absolute inset-0 h-full w-full grayscale-[0.4] hue-rotate-180 invert-[0.92]"
+            />
+          </div>
+        </Reveal>
       </div>
     </section>
   );

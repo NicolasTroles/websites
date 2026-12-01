@@ -1,289 +1,242 @@
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
-import { mapsUrl, process, results, site } from '@/config/site.config';
-import { glossary, productBrand } from '@/config/services';
-import { InstagramIcon, Stars } from './Brand';
-import { Photo } from './Photo';
+import { ArrowUpRight, Check } from 'lucide-react';
+import {
+  diamondFacts,
+  diamondLimits,
+  faqs,
+  restorationSteps,
+  services,
+  wheelTypes,
+} from '@/config/content';
+import { whatsappUrl } from '@/config/site.config';
+import { WhatsAppIcon } from './Brand';
 import { Reveal } from './Reveal';
 import { Scene } from './Scene';
-import { ServiceCatalog } from './ServiceCatalog';
+import { WheelGraphic } from './WheelGraphic';
+import { ScrollTrack } from './ScrollTrack';
 
-function SectionHeading({
-  id,
-  eyebrow,
-  title,
-  intro,
-}: {
-  id: string;
-  eyebrow: string;
-  title: string;
-  intro?: string;
-}) {
+/** Ember ticker between the hero and the restoration scene. */
+export function Marquee() {
+  const items = [...wheelTypes, ...wheelTypes];
   return (
-    <div className="max-w-2xl">
-      <p className="eyebrow text-neon">{eyebrow}</p>
-      <Reveal variant="wipe">
-        <h2
-          id={id}
-          className="font-display mt-4 text-[clamp(1.8rem,4vw,3rem)] leading-[1.08] font-semibold tracking-tight text-balance"
-        >
-          {title}
-        </h2>
-      </Reveal>
-      {intro && <p className="text-haze mt-5 text-lg leading-relaxed text-pretty">{intro}</p>}
+    <div className="bg-ember text-ink overflow-hidden py-3.5" aria-hidden="true">
+      <div className="marquee-track flex w-max gap-10 whitespace-nowrap">
+        {items.map((item, i) => (
+          <span key={i} className="display flex items-center gap-10 text-2xl">
+            {item}
+            <span className="bg-ink inline-block h-2 w-2 rounded-full" />
+          </span>
+        ))}
+      </div>
     </div>
   );
 }
 
-/* --------------------------------------------------------------------------
- * Serviços — catalogue grouped by type. Each card opens a dialog with the full
- * description and a WhatsApp button that carries the service name.
- * ------------------------------------------------------------------------ */
-
-export function Services() {
+/**
+ * The scroll story: a tall track with a sticky stage. The 3D wheel (Scene)
+ * is restored step by step as the visitor scrolls; the text list highlights
+ * the current step. All four steps are always in the HTML.
+ */
+export function Restoration() {
   return (
-    <section id="servicos" aria-labelledby="servicos-title" className="py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <SectionHeading
-          id="servicos-title"
-          eyebrow="Serviços e valores"
-          title="Do básico caprichado à proteção que dura anos."
-          intro="Escolha o serviço, veja exatamente o que está incluso e chame no WhatsApp com a mensagem já pronta. Valores de P (carros compactos) e G (grandes e SUVs) conforme o catálogo; o orçamento final considera o modelo e o estado do carro."
-        />
-        <ServiceCatalog />
+    <section id="restauracao" aria-labelledby="restauracao-title" className="bg-ink">
+      <ScrollTrack className="restoration-track">
+        <div className="restoration-stage relative isolate overflow-hidden">
+          <Scene />
+
+          <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-start px-4 pt-24 pb-6 max-lg:pb-28 sm:px-8 lg:justify-center lg:pt-16">
+            <div className="max-w-md max-lg:mt-[36svh] lg:mt-0">
+              <p className="eyebrow text-ember">Restauração de rodas</p>
+              <h2
+                id="restauracao-title"
+                className="display mt-3 text-[clamp(2.4rem,6vw,4.6rem)] max-lg:text-[1.9rem]"
+              >
+                Do estrago ao espelho
+              </h2>
+
+              <ol className="step-list mt-6 space-y-1 lg:mt-8">
+                {restorationSteps.map((step, i) => (
+                  <li key={step.id} data-i={i} className="step-item border-line border-l-2 pl-5">
+                    <p className="flex items-baseline gap-3">
+                      <span className="text-ember text-xs font-semibold tracking-widest">
+                        {step.kicker}
+                      </span>
+                      <span className="display text-xl lg:text-3xl">{step.title}</span>
+                    </p>
+                    <div className="step-text">
+                      <p className="text-mute overflow-hidden pt-1 text-[0.95rem] leading-relaxed lg:text-base">
+                        {step.text}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <p className="text-dim mt-auto hidden pt-6 text-sm lg:block">
+              Role a página: a roda é restaurada conforme você desce — e volta a ficar estragada se
+              você sobe.
+            </p>
+          </div>
+
+          {/* progress rail */}
+          <div
+            aria-hidden="true"
+            className="bg-line absolute top-0 right-0 hidden h-full w-0.5 sm:block"
+          >
+            <div className="progress-fill bg-ember h-full w-full origin-top" />
+          </div>
+        </div>
+      </ScrollTrack>
+    </section>
+  );
+}
+
+/** Diamond-cut explainer + FAQ, on the light "brushed steel" paper. */
+export function Diamond() {
+  return (
+    <section
+      id="diamantacao"
+      aria-labelledby="diamantacao-title"
+      className="bg-paper text-paper-ink py-24 sm:py-32"
+    >
+      <div className="mx-auto grid max-w-7xl gap-16 px-4 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div>
+          <Reveal variant="face">
+            <p className="eyebrow text-ember-deep">Diamantação</p>
+            <h2 id="diamantacao-title" className="display mt-3 text-[clamp(2.6rem,6vw,5rem)]">
+              O brilho que só o diamante dá
+            </h2>
+            <p className="text-paper-mute mt-6 max-w-lg text-lg leading-relaxed">
+              Diamantar é usinar a face da roda de liga em um torno, com uma ferramenta de ponta de
+              diamante. O resultado é um alumínio liso, de reflexo espelhado, que contrasta com o
+              fundo pintado — o acabamento das rodas esportivas.
+            </p>
+          </Reveal>
+
+          <dl className="mt-10 space-y-8">
+            {diamondFacts.map((fact, i) => (
+              <Reveal key={fact.title} delay={i * 80}>
+                <div className="border-paper-line border-t pt-5">
+                  <dt className="display text-2xl">{fact.title}</dt>
+                  <dd className="text-paper-mute mt-2 leading-relaxed">{fact.text}</dd>
+                </div>
+              </Reveal>
+            ))}
+          </dl>
+
+          <Reveal>
+            <p className="bg-paper-ink text-chrome mt-10 rounded-2xl p-6 leading-relaxed">
+              <strong className="text-ember">Antes de diamantar, a gente avalia.</strong>{' '}
+              {diamondLimits}
+            </p>
+          </Reveal>
+        </div>
+
+        <div id="duvidas" className="lg:pt-6">
+          <Reveal>
+            <h3 className="display text-3xl">Perguntas frequentes</h3>
+          </Reveal>
+          <div className="mt-6">
+            {faqs.map((faq) => (
+              <details key={faq.q} className="faq border-paper-line group border-b py-1">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-left font-semibold">
+                  {faq.q}
+                  <span
+                    aria-hidden="true"
+                    className="bg-paper-deep text-paper-ink grid h-8 w-8 shrink-0 place-items-center rounded-full text-lg leading-none transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="text-paper-mute pb-5 leading-relaxed">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-/* --------------------------------------------------------------------------
- * Produtos — what is on the shelf. Names come from the photo the client sent.
- * ------------------------------------------------------------------------ */
-
-export function Products() {
+/** Bento grid: the wheel service is the big tile, the others follow. */
+export function Services() {
   return (
-    <section
-      id="produtos"
-      aria-labelledby="produtos-title"
-      className="border-line bg-carbon/60 border-y py-24 sm:py-32"
-    >
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-8 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p className="eyebrow text-neon">Produtos</p>
-          <h2
-            id="produtos-title"
-            className="font-display mt-4 text-[clamp(1.8rem,4vw,3rem)] leading-[1.08] font-semibold tracking-tight text-balance"
-          >
-            Produtos profissionais, um para cada superfície.
+    <section id="servicos" aria-labelledby="servicos-title" className="bg-steel py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <Reveal variant="face">
+          <p className="eyebrow text-ember">Serviços</p>
+          <h2 id="servicos-title" className="display mt-3 max-w-3xl text-[clamp(2.6rem,6vw,5rem)]">
+            Rodas são o forte. O carro inteiro é o serviço.
           </h2>
-          <p className="text-haze mt-5 text-lg leading-relaxed text-pretty">
-            Usamos a linha {productBrand.name}, marca brasileira de cosméticos automotivos muito
-            usada por detalhistas e bem avaliada por quem aplica. Cada produto tem uma função:
-            shampoo concentrado, descontaminante ferroso, removedor de piche, limpador de couro,
-            ceras e revitalizador de plásticos.
-          </p>
-        </div>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
-          {productBrand.products.map((product) => (
+        </Reveal>
+
+        <ul className="mt-14 grid gap-4 md:grid-cols-6">
+          {services.map((service, i) => (
             <li
-              key={product}
-              className="border-line bg-carbon text-frost rounded-2xl border px-5 py-4 text-[15px]"
+              key={service.id}
+              className={
+                service.featured
+                  ? 'md:col-span-6 lg:col-span-4 lg:row-span-2'
+                  : i === 1
+                    ? 'md:col-span-3 lg:col-span-2'
+                    : i >= 5
+                      ? 'md:col-span-3 lg:col-span-3'
+                      : 'md:col-span-3 lg:col-span-2'
+              }
             >
-              {product}
+              <Reveal delay={(i % 3) * 80} className="h-full [&>*]:h-full">
+                <article
+                  className={`border-line group hover:border-ember/60 relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 transition-colors ${
+                    service.featured
+                      ? 'from-steel-lift to-ink bg-linear-to-br lg:p-10'
+                      : 'bg-ink/60'
+                  }`}
+                >
+                  <p className="text-ember text-xs font-semibold tracking-widest">
+                    {String(i + 1).padStart(2, '0')}
+                  </p>
+                  <h3
+                    className={`display mt-3 ${service.featured ? 'text-4xl sm:text-6xl' : 'text-3xl'}`}
+                  >
+                    {service.title}
+                  </h3>
+                  <p
+                    className={`text-mute mt-4 leading-relaxed ${service.featured ? 'max-w-lg text-lg' : ''}`}
+                  >
+                    {service.text}
+                  </p>
+                  <ul className="mt-6 flex flex-wrap gap-2">
+                    {service.points.map((point) => (
+                      <li
+                        key={point}
+                        className="border-line-bright text-chrome inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm"
+                      >
+                        <Check className="text-ember h-3.5 w-3.5" aria-hidden="true" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  {service.featured && (
+                    <WheelGraphic className="pointer-events-none absolute -right-20 -bottom-20 h-80 w-80 opacity-20" />
+                  )}
+                  {service.featured && (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-ember mt-auto inline-flex items-center gap-2 pt-10 font-semibold"
+                    >
+                      <WhatsAppIcon className="h-4.5 w-4.5" />
+                      Mande uma foto da sua roda
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      <span className="sr-only"> (abre em nova aba)</span>
+                    </a>
+                  )}
+                </article>
+              </Reveal>
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-/* --------------------------------------------------------------------------
- * Dúvidas — glossary of the technical terms. Same text feeds the FAQPage
- * JSON-LD in layout.tsx.
- * ------------------------------------------------------------------------ */
-
-export function Faq() {
-  return (
-    <section id="duvidas" aria-labelledby="duvidas-title" className="py-24 sm:py-32">
-      <div className="mx-auto max-w-4xl px-4 sm:px-8">
-        <SectionHeading
-          id="duvidas-title"
-          eyebrow="Dúvidas"
-          title="Entenda cada etapa do serviço."
-          intro="Descontaminação, polimento, vitrificação, PPF: o que cada termo quer dizer."
-        />
-        <div className="divide-line border-line mt-12 divide-y border-y">
-          {glossary.map((entry) => (
-            <details key={entry.q} className="group py-5">
-              <summary className="font-display hover:text-neon flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-base font-medium transition-colors [&::-webkit-details-marker]:hidden">
-                {entry.q}
-                <ChevronDown
-                  className="text-neon h-5 w-5 shrink-0 transition-transform group-open:rotate-180"
-                  aria-hidden="true"
-                />
-              </summary>
-              <p className="text-haze mt-3 leading-relaxed text-pretty">{entry.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* --------------------------------------------------------------------------
- * Processo — tall section with the WebGL panel pinned behind; the four steps
- * scroll over it. Its scroll progress drives the scene (data-scene-track).
- * ------------------------------------------------------------------------ */
-
-export function Process() {
-  return (
-    <section id="processo" aria-labelledby="processo-title" data-scene-track className="relative">
-      <div className="sticky top-0 h-dvh">
-        <Scene />
-      </div>
-
-      <div className="relative -mt-[100dvh]">
-        <div className="mx-auto flex min-h-dvh max-w-7xl items-center px-4 sm:px-8">
-          <div className="max-w-xl">
-            <p className="eyebrow text-neon">Processo</p>
-            <h2
-              id="processo-title"
-              className="font-display mt-4 text-[clamp(1.9rem,4.4vw,3.4rem)] leading-[1.06] font-semibold tracking-tight text-balance"
-            >
-              Debaixo da luz certa, nenhum detalhe escapa.
-            </h2>
-            <p className="text-haze mt-6 text-lg leading-relaxed text-pretty">
-              Role a página e acompanhe a luz de inspeção passando pela pintura: é assim que cada
-              carro é tratado aqui, etapa por etapa.
-            </p>
-          </div>
-        </div>
-
-        {/* Cards alternate sides: left, right, left, right. */}
-        <ol>
-          {process.map((item, index) => (
-            <li
-              key={item.step}
-              className={`mx-auto flex min-h-[92dvh] max-w-7xl items-center px-4 sm:px-8 ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}
-            >
-              <article className="border-line/80 bg-night/72 w-full max-w-md rounded-3xl border p-7 backdrop-blur-md sm:p-9">
-                <p className="font-display text-neon text-5xl font-semibold tabular-nums sm:text-6xl">
-                  {item.step}
-                </p>
-                <h3 className="font-display mt-5 text-2xl font-semibold tracking-tight">
-                  {item.title}
-                </h3>
-                <p className="text-haze mt-4 leading-relaxed">{item.description}</p>
-              </article>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-/* --------------------------------------------------------------------------
- * Resultados — before/after pairs. Placeholders until the client sends
- * photos (the Instagram highlights already show these exact jobs).
- * ------------------------------------------------------------------------ */
-
-export function Results() {
-  return (
-    <section id="resultados" aria-labelledby="resultados-title" className="py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading
-            id="resultados-title"
-            eyebrow="Antes e depois"
-            title="A diferença aparece na foto."
-            intro="Alguns dos trabalhos que mais pedem por aqui. Tem muito mais no Instagram."
-          />
-          <a
-            href={site.socialLinks.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border-line-bright text-frost hover:border-neon hover:text-neon inline-flex min-h-12 shrink-0 items-center gap-2.5 self-start rounded-full border px-6 font-medium transition-colors lg:self-auto"
-          >
-            <InstagramIcon className="h-5 w-5" />
-            {site.socialLinks.instagramHandle}
-            <span className="sr-only"> no Instagram (abre em nova aba)</span>
-          </a>
-        </div>
-
-        <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
-          {results.map((result, index) => (
-            <Reveal key={result.id} as="figure" delay={index * 120}>
-              <div className="grid grid-cols-2 gap-2">
-                {(['before', 'after'] as const).map((key) => (
-                  <div key={key} className="relative">
-                    <Photo
-                      src={result[key].src}
-                      alt={`${result.title} — ${key === 'before' ? 'antes' : 'depois'}`}
-                      guide={result[key].guide}
-                      aspect="aspect-square"
-                      sizes="(max-width: 768px) 50vw, 16vw"
-                    />
-                    <span
-                      className={`eyebrow pointer-events-none absolute bottom-3 left-3 rounded-full px-2.5 py-1 text-[9px] ${key === 'after' ? 'bg-neon text-neon-ink' : 'bg-night/85 text-frost'}`}
-                    >
-                      {key === 'before' ? 'Antes' : 'Depois'}
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <figcaption className="font-display mt-4 text-base font-medium">
-                {result.title}
-              </figcaption>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* --------------------------------------------------------------------------
- * Avaliações — the real Google score, big, linking to the reviews.
- * ------------------------------------------------------------------------ */
-
-export function Reviews() {
-  return (
-    <section
-      id="avaliacoes"
-      aria-labelledby="avaliacoes-title"
-      className="border-line bg-carbon/60 border-y py-24 sm:py-32"
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div>
-          <p className="eyebrow text-neon">Avaliações</p>
-          <h2
-            id="avaliacoes-title"
-            className="font-display mt-4 text-[clamp(1.8rem,4vw,3rem)] leading-[1.08] font-semibold tracking-tight"
-          >
-            Quem deixou o carro aqui, voltou.
-          </h2>
-          <div className="mt-10 flex items-end gap-5">
-            <p className="font-display text-neon text-[clamp(4.5rem,10vw,7.5rem)] leading-none font-semibold">
-              {site.rating.value}
-            </p>
-            <div className="pb-3">
-              <Stars className="text-neon" />
-              <p className="text-haze mt-2 text-sm">{site.rating.count} avaliações no Google</p>
-            </div>
-          </div>
-          <a
-            href={mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-frost hover:text-neon decoration-line-bright mt-8 inline-flex min-h-11 items-center gap-2 font-medium underline underline-offset-4 transition-colors"
-          >
-            Ler as avaliações no Google
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            <span className="sr-only"> (abre em nova aba)</span>
-          </a>
-        </div>
       </div>
     </section>
   );

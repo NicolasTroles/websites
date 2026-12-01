@@ -1,12 +1,9 @@
+import { diamondFacts, diamondLimits, faqs, restorationSteps, services } from '@/config/content';
 import { fullAddress, site, whatsappUrl } from '@/config/site.config';
-import { brl, glossary, productBrand, serviceGroups, serviceItems } from '@/config/services';
 
 const { url } = site.seo;
 
 export const textHeaders = { 'Content-Type': 'text/plain; charset=utf-8' } as const;
-
-const priceText = (item: (typeof serviceItems)[number]) =>
-  item.prices ? item.prices.map((p) => `${p.label}: ${brl(p.value)}`).join(' · ') : item.priceNote;
 
 const header = [
   `# ${site.brandFull}`,
@@ -15,10 +12,10 @@ const header = [
   '',
   `- Endereço: ${fullAddress}.`,
   `- Área de atuação: ${site.areaServed}.`,
-  `- Horário: ${site.openingHours.map((h) => `${h.days}: ${h.hours}`).join('; ')}.`,
+  `- Horário: ${site.openingHours}.`,
   `- Telefone/WhatsApp: ${site.phone} — ${whatsappUrl}`,
   `- Instagram: ${site.socialLinks.instagram}`,
-  `- Valores: P = carros compactos, G = carros grandes/SUV; podem variar conforme o estado do carro. Orçamento pelo WhatsApp com modelo e ano.`,
+  `- Avaliação no Google: ${site.rating.value} (${site.rating.count} avaliações).`,
 ];
 
 /** /llms.txt — short index per llmstxt.org: H1, summary, link lists. */
@@ -28,18 +25,17 @@ export function buildLlmsTxt() {
     '',
     '## Serviços',
     '',
-    ...serviceGroups.flatMap((group) => [
-      `### ${group.title}`,
-      '',
-      ...serviceItems
-        .filter((i) => i.group === group.id)
-        .map((i) => `- [${i.name}](${url}/#servicos): ${i.summary} (${priceText(i)})`),
-      '',
-    ]),
+    ...services.map((s) => `- [${s.title}](${url}/#servicos): ${s.text}`),
+    '',
+    '## Páginas',
+    '',
+    `- [Restauração de rodas, passo a passo](${url}/#restauracao): diagnóstico, desempeno e solda, preparação e pintura, diamantação.`,
+    `- [Diamantação e dúvidas frequentes](${url}/#diamantacao): o que é, como é feito e quando é indicada.`,
+    `- [Contato e endereço](${url}/#contato): WhatsApp, telefone, mapa.`,
+    '',
     '## Documentação completa',
     '',
-    `- [Detalhes de cada serviço, etapa por etapa](${url}/llms-full.txt): o que está incluso, como é feito e para quem é indicado.`,
-    `- [Dúvidas frequentes](${url}/#duvidas): descontaminação, polimento, vitrificação, PPF e outros termos.`,
+    `- [Texto completo do site](${url}/llms-full.txt): serviços, etapas, diamantação e perguntas frequentes.`,
     '',
     '## Opcional',
     '',
@@ -52,34 +48,27 @@ export function buildLlmsTxt() {
 export function buildLlmsFull() {
   return [
     ...header,
-    `- Produtos: linha ${productBrand.name} — ${productBrand.products.join('; ')}.`,
     '',
-    ...serviceGroups.flatMap((group) => [
-      `## ${group.title}`,
+    '## Serviços',
+    '',
+    ...services.flatMap((s) => [
+      `### ${s.title}`,
       '',
-      group.intro,
+      s.text,
       '',
-      ...serviceItems
-        .filter((i) => i.group === group.id)
-        .flatMap((i) => [
-          `### ${i.name}${i.badge ? ` (${i.badge})` : ''}`,
-          '',
-          i.summary,
-          '',
-          `Valor: ${priceText(i)}`,
-          '',
-          '**O que está incluso:**',
-          ...i.checklist.flatMap((b) => [`- ${b.title}: ${b.items.join('; ')}`]),
-          '',
-          '**Como é feito:**',
-          '',
-          ...i.how.flatMap((p) => [p, '']),
-          `**Indicado para:** ${i.idealFor}`,
-          '',
-        ]),
+      `Inclui: ${s.points.join('; ')}.`,
+      '',
     ]),
-    '## Dúvidas frequentes',
+    '## Como restauramos uma roda',
     '',
-    ...glossary.flatMap((g) => [`### ${g.q}`, '', g.a, '']),
+    ...restorationSteps.flatMap((s) => [`### ${s.kicker}: ${s.title}`, '', s.text, '']),
+    '## Diamantação',
+    '',
+    ...diamondFacts.flatMap((f) => [`### ${f.title}`, '', f.text, '']),
+    diamondLimits,
+    '',
+    '## Perguntas frequentes',
+    '',
+    ...faqs.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
   ].join('\n');
 }

@@ -1,23 +1,18 @@
-import Image from 'next/image';
 import { site } from '@/config/site.config';
+import { WheelGraphic } from './WheelGraphic';
 
-/** Logo mark (the client's real artwork) + wordmark set in the display face. */
+/**
+ * Wordmark drawn in code. TODO: swap for the client's real logo file
+ * (the script lettering + red gauge) when a high-resolution version arrives.
+ */
 export function Brand({ className = '' }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
-      <Image
-        src="/brand/ang-logo.webp"
-        alt=""
-        width={44}
-        height={44}
-        className="glow h-11 w-11 rounded-full"
-      />
+      <WheelGraphic className="h-10 w-10 shrink-0" simple />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-frost text-lg font-semibold tracking-[0.12em]">
-          {site.brand}
-        </span>
-        <span className="eyebrow text-haze mt-1 text-[9px] tracking-[0.28em]">
-          Estética automotiva
+        <span className="display text-chrome text-[1.65rem] tracking-[0.04em]">{site.brand}</span>
+        <span className="eyebrow text-ember mt-0.5 text-[0.625rem] tracking-[0.34em]">
+          Auto Center
         </span>
       </span>
     </span>

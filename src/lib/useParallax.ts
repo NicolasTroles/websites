@@ -10,9 +10,12 @@ export function prefersReducedMotion() {
 /**
  * Scroll-linked parallax driven by rAF.
  *
- * Writes the offset straight into a CSS custom property (`--parallax`) instead
- * of React state, so scrolling never re-renders the tree; the element moves
- * with `transform` only (GPU, no layout). With reduced motion it stays at 0.
+ * Writes the offset straight into CSS custom properties instead of React
+ * state, so scrolling never re-renders the tree; the element moves with
+ * `transform` only (GPU, no layout). With reduced motion nothing is written.
+ *
+ *  - `--parallax`   offset in px (use with translate)
+ *  - `--parallax-n` the same value, unitless (use inside calc() for rotation)
  *
  * @param speed fraction of the distance to the viewport centre applied as
  *   offset. 0.1 is subtle, 0.35 is strong; negative values move the other way.
@@ -31,7 +34,9 @@ export function useParallax<T extends HTMLElement>(speed = 0.2) {
       frame = 0;
       const rect = el.getBoundingClientRect();
       const fromCenter = rect.top + rect.height / 2 - window.innerHeight / 2;
-      el.style.setProperty('--parallax', `${(fromCenter * -speed).toFixed(1)}px`);
+      const offset = (fromCenter * -speed).toFixed(1);
+      el.style.setProperty('--parallax', `${offset}px`);
+      el.style.setProperty('--parallax-n', offset);
     };
 
     const onScroll = () => {
