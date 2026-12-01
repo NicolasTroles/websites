@@ -3,10 +3,11 @@ import { Contact } from '@/components/Contact';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
-import { Diamond, Marquee, Restoration, Services } from '@/components/Sections';
+import { Process } from '@/components/Process';
+import { Appliances, Faq, Marquee } from '@/components/Sections';
 
-// Flow: who they are → what they're best at (the 3D restoration) → the
-// diamond-cut explainer + FAQ → everything else they do → conversion.
+// Flow: who he is → what he repairs → how the service works (the 3D circuit) →
+// common doubts → conversion.
 export default function Home() {
   return (
     <>
@@ -14,9 +15,9 @@ export default function Home() {
       <main id="conteudo">
         <Hero />
         <Marquee />
-        <Restoration />
-        <Diamond />
-        <Services />
+        <Appliances />
+        <Process />
+        <Faq />
         <Contact />
       </main>
       <Footer />

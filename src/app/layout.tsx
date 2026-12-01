@@ -1,27 +1,35 @@
 import type { Metadata, Viewport } from 'next';
-import { Big_Shoulders, Hanken_Grotesk } from 'next/font/google';
+import { Bricolage_Grotesque, Figtree, JetBrains_Mono } from 'next/font/google';
 import { faqs, services } from '@/config/content';
-import { mapsUrl, site } from '@/config/site.config';
+import { site } from '@/config/site.config';
 import './globals.css';
 
-// Condensed industrial display face — stamped-steel feel, like wheel markings.
-const shoulders = Big_Shoulders({
-  variable: '--font-shoulders',
+// Display: Bricolage Grotesque — chunky, slightly quirky grotesque that reads
+// as a workshop sign, not a corporate template.
+const bricolage = Bricolage_Grotesque({
+  variable: '--font-bricolage',
   subsets: ['latin'],
-  weight: ['700', '800', '900'],
+  weight: ['600', '700', '800'],
   display: 'swap',
 });
 
-const hanken = Hanken_Grotesk({
-  variable: '--font-hanken',
+const figtree = Figtree({
+  variable: '--font-figtree',
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   display: 'swap',
 });
 
+// Technical readouts: temperatures, step labels, tags.
+const mono = JetBrains_Mono({
+  variable: '--font-jb',
+  subsets: ['latin'],
+  weight: ['500', '700'],
+  display: 'swap',
+});
+
 export const viewport: Viewport = {
-  themeColor: '#0d0e10',
-  colorScheme: 'dark',
+  themeColor: '#14110f',
 };
 
 export const metadata: Metadata = {
@@ -48,42 +56,30 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-// AutoRepair matches the Google Business category (oficina mecânica). No
-// aggregateRating on purpose: Google treats ratings a business publishes about
-// itself as self-serving and ignores them. No openingHours until the client
-// confirms the real schedule.
+// LocalBusiness: schema.org has no appliance-repair type. No address,
+// openingHours or aggregateRating until the client confirms real data.
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'AutoRepair',
+  '@type': 'LocalBusiness',
   '@id': `${site.seo.url}/#business`,
   name: site.brandFull,
-  alternateName: site.legalName,
+  alternateName: site.brand,
   description: site.seo.description,
   url: site.seo.url,
   telephone: `+${site.whatsapp}`,
-  hasMap: mapsUrl,
-  areaServed: site.areaServed,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: site.address.street,
-    addressLocality: site.address.city,
-    addressRegion: site.address.state,
-    postalCode: site.address.postalCode,
-    addressCountry: site.address.country,
-  },
-  sameAs: [site.socialLinks.instagram],
+  areaServed: site.areaServedShort,
   slogan: site.tagline,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Serviços automotivos e recuperação de rodas',
+    name: 'Conserto de eletrodomésticos e refrigeração residencial',
     itemListElement: services.map((service) => ({
       '@type': 'Offer',
       itemOffered: {
         '@type': 'Service',
-        name: service.title,
+        name: `Conserto de ${service.title.toLowerCase()}`,
         description: service.text,
         provider: { '@id': `${site.seo.url}/#business` },
-        areaServed: site.areaServed,
+        areaServed: site.areaServedShort,
       },
     })),
   },
@@ -102,11 +98,14 @@ const faqLd = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="pt-BR" className={`${shoulders.variable} ${hanken.variable} antialiased`}>
+    <html
+      lang="pt-BR"
+      className={`${bricolage.variable} ${figtree.variable} ${mono.variable} antialiased`}
+    >
       <body className="min-h-dvh">
         <a
           href="#conteudo"
-          className="bg-ember text-ink sr-only z-100 rounded-full px-5 py-3 font-semibold focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+          className="bg-volt text-ink sr-only z-100 rounded-full px-5 py-3 font-semibold focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
         >
           Pular para o conteúdo
         </a>

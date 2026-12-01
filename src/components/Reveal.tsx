@@ -5,8 +5,8 @@ import { useReveal } from '@/lib/useParallax';
 
 type RevealProps = {
   children: ReactNode;
-  /** 'face' opens from the centre outward, like a surface being faced on a lathe; 'up' fades and lifts. */
-  variant?: 'face' | 'up';
+  /** 'rise' fades and lifts; 'wipe' opens from the bottom edge, like a door being lifted. */
+  variant?: 'rise' | 'wipe';
   delay?: number;
   as?: ElementType;
   className?: string;
@@ -17,7 +17,7 @@ type RevealProps = {
  * only the visual state waits for the observer. Reduced motion and no-JS are
  * handled in globals.css, which shows everything immediately.
  */
-export function Reveal({ children, variant = 'up', delay = 0, as, className }: RevealProps) {
+export function Reveal({ children, variant = 'rise', delay = 0, as, className }: RevealProps) {
   const { ref, shown } = useReveal<HTMLDivElement>(0.15);
   const Tag = as ?? 'div';
 
@@ -25,7 +25,7 @@ export function Reveal({ children, variant = 'up', delay = 0, as, className }: R
     <Tag
       ref={ref}
       data-shown={shown}
-      className={`${variant === 'face' ? 'reveal-face' : 'reveal-up'} ${className ?? ''}`}
+      className={`${variant === 'wipe' ? 'reveal-wipe' : 'reveal-rise'} ${className ?? ''}`}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}

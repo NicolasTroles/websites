@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '@/lib/useParallax';
-import { WheelGraphic } from './WheelGraphic';
+import { CircuitGraphic } from './CircuitGraphic';
 
 function supportsWebGL() {
   try {
@@ -17,9 +17,9 @@ function supportsWebGL() {
 }
 
 /**
- * Backdrop of the restoration track: a three.js wheel (see lib/wheelScene.ts).
- * It is a layer, not content:
- *  - the SVG wheel below is always rendered, so the section is complete with
+ * Backdrop of the circuit track: a three.js refrigeration circuit (see
+ * lib/coolingScene.ts). It is a layer, not content:
+ *  - the SVG circuit below is always rendered, so the section is complete with
  *    reduced motion, without WebGL, or before the chunk arrives;
  *  - three.js is fetched with import() only when the track gets close to the
  *    viewport, so it never competes with the hero (LCP);
@@ -46,10 +46,10 @@ export function Scene() {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         loader.disconnect();
-        import('@/lib/wheelScene')
-          .then(({ mountWheelScene }) => {
+        import('@/lib/coolingScene')
+          .then(({ mountCoolingScene }) => {
             if (disposed) return;
-            handle = mountWheelScene(canvas, { track, onReady: () => setLive(true) });
+            handle = mountCoolingScene(canvas, { track, onReady: () => setLive(true) });
           })
           .catch(() => {
             // Chunk failed to load: the SVG fallback simply stays.
@@ -67,14 +67,18 @@ export function Scene() {
   }, []);
 
   return (
-    <div ref={wrapRef} aria-hidden="true" className="absolute inset-0 overflow-hidden">
-      {/* Fallback: the flat wheel, tinted per step by CSS. */}
+    <div
+      ref={wrapRef}
+      aria-hidden="true"
+      className="absolute inset-0 overflow-hidden max-lg:opacity-70"
+    >
+      {/* Fallback: the flat circuit, with a slow flow animation. */}
       <div
-        className={`absolute inset-0 flex items-center justify-center transition-opacity duration-700 lg:justify-end lg:pr-[8%] ${live ? 'opacity-0' : 'opacity-100'}`}
+        className={`absolute inset-0 flex items-center justify-center transition-opacity duration-700 lg:justify-end lg:pr-[4%] ${live ? 'opacity-0' : 'opacity-100'}`}
       >
-        <WheelGraphic className="h-[52vmin] w-[52vmin] max-lg:-translate-y-[18%]" />
+        <CircuitGraphic className="w-[92vw] max-w-3xl max-lg:-translate-y-[10%] lg:w-[52vw]" />
       </div>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_50%,rgb(255_90_31/0.09),transparent_55%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_50%,rgb(134_214_247/0.08),transparent_55%)]" />
       <canvas
         ref={canvasRef}
         className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ${live ? 'opacity-100' : 'opacity-0'}`}

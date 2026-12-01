@@ -1,97 +1,86 @@
-import { Clock, MapPin, Phone } from 'lucide-react';
-import { fullAddress, mapsEmbedUrl, mapsUrl, site, whatsappUrl } from '@/config/site.config';
-import { InstagramIcon, Stars, WhatsAppIcon } from './Brand';
+import { Camera, ClipboardList, Phone, Tag, Wrench } from 'lucide-react';
+import { site, whatsappUrl } from '@/config/site.config';
+import { WhatsAppIcon } from './Brand';
 import { Reveal } from './Reveal';
+
+const checklist = [
+  { Icon: Wrench, text: 'Qual é o aparelho (geladeira, freezer, máquina de lavar...)' },
+  { Icon: Tag, text: 'Marca e modelo — a etiqueta do aparelho ajuda' },
+  { Icon: ClipboardList, text: 'O que está acontecendo, desde quando' },
+  { Icon: Camera, text: 'Foto ou vídeo do defeito, se der' },
+];
 
 export function Contact() {
   return (
-    <section id="contato" aria-labelledby="contato-title" className="bg-ink py-24 sm:py-32">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-8 lg:grid-cols-2">
-        <div>
-          <Reveal variant="face">
-            <p className="eyebrow text-ember">Contato</p>
-            <h2 id="contato-title" className="display mt-3 text-[clamp(2.6rem,6vw,5rem)]">
-              Manda uma foto da roda
-            </h2>
-            <p className="text-mute mt-6 max-w-lg text-lg leading-relaxed">
-              Pelo WhatsApp a gente olha o estrago, diz se tem conserto e passa valor e prazo. Se
-              puder, mande o modelo do carro (ou da moto) e o aro.
-            </p>
-          </Reveal>
+    <section
+      id="contato"
+      aria-labelledby="contato-titulo"
+      className="bg-ink relative overflow-hidden py-20 sm:py-28"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 bottom-0 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgb(255_106_19/0.16),transparent_65%)]"
+      />
 
-          <Reveal>
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        <Reveal>
+          <p className="tag text-volt">Contato</p>
+          <h2
+            id="contato-titulo"
+            className="display mt-4 text-[clamp(2.4rem,6vw,4.8rem)] text-balance"
+          >
+            Chame o Donizete e conte o problema.
+          </h2>
+          <p className="text-mute mt-6 max-w-xl text-lg leading-relaxed text-pretty">
+            O jeito mais rápido é o WhatsApp: você explica o defeito, manda uma foto e já combina o
+            orçamento.
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-3">
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-ember text-ink hover:bg-ember-soft mt-8 inline-flex min-h-14 items-center gap-2.5 rounded-full px-8 text-lg font-semibold transition-colors"
+              className="bg-volt text-ink hover:bg-volt-soft inline-flex min-h-14 items-center gap-2.5 rounded-full px-7 text-base font-semibold transition-colors"
             >
-              <WhatsAppIcon className="h-6 w-6" />
+              <WhatsAppIcon className="h-5 w-5" />
               Chamar no WhatsApp
               <span className="sr-only"> (abre em nova aba)</span>
             </a>
-
-            <ul className="mt-10 space-y-5">
-              <li className="flex gap-4">
-                <MapPin className="text-ember mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
-                <span>
-                  <span className="block font-semibold">{site.address.street}</span>
-                  <span className="text-mute">
-                    {site.address.district}, {site.address.city} - {site.address.state} ·{' '}
-                    {site.address.postalCode}
-                  </span>
-                </span>
-              </li>
-              <li className="flex gap-4">
-                <Phone className="text-ember mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
-                <a href={site.phoneHref} className="font-semibold hover:underline">
-                  {site.phone}
-                </a>
-              </li>
-              <li className="flex gap-4">
-                <Clock className="text-ember mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
-                <span className="text-mute">{site.openingHours}</span>
-              </li>
-              <li className="flex gap-4">
-                <InstagramIcon className="text-ember mt-1 h-5 w-5 shrink-0" />
-                <a
-                  href={site.socialLinks.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold hover:underline"
-                >
-                  @nicoliniautocenter
-                  <span className="sr-only"> no Instagram (abre em nova aba)</span>
-                </a>
-              </li>
-            </ul>
-
             <a
-              href={mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border-line-bright hover:border-ember mt-8 inline-flex items-center gap-3 rounded-2xl border px-5 py-4 transition-colors"
+              href={site.phoneHref}
+              className="border-line-bright text-cream hover:border-cream inline-flex min-h-14 items-center gap-2 rounded-full border px-6 font-medium transition-colors"
             >
-              <Stars className="text-ember" />
-              <span className="text-sm">
-                <strong className="text-chrome">{site.rating.value}</strong> no Google ·{' '}
-                {site.rating.count} avaliações
-                <span className="text-mute block">Ver avaliações no Google Maps</span>
-              </span>
-              <span className="sr-only"> (abre em nova aba)</span>
+              <Phone className="h-4.5 w-4.5" aria-hidden="true" />
+              {site.phone}
             </a>
-          </Reveal>
-        </div>
+          </div>
 
-        <Reveal className="[&>*]:h-full">
-          <div className="border-line relative min-h-96 overflow-hidden rounded-3xl border lg:min-h-full">
-            <iframe
-              title={`Mapa: ${fullAddress}`}
-              src={mapsEmbedUrl}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 h-full w-full grayscale-[0.4] hue-rotate-180 invert-[0.92]"
-            />
+          <dl className="text-mute mt-10 space-y-2 text-sm">
+            <div className="flex gap-2">
+              <dt className="text-cream font-semibold">Região:</dt>
+              <dd>{site.areaServed}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="text-cream font-semibold">Atendimento:</dt>
+              <dd>{site.openingHours}</dd>
+            </div>
+          </dl>
+        </Reveal>
+
+        <Reveal delay={120}>
+          <div className="border-line-bright bg-bench rounded-[1.75rem] border p-7 sm:p-9">
+            <h3 className="display text-2xl">Na mensagem, conte:</h3>
+            <ul className="mt-6 space-y-4">
+              {checklist.map(({ Icon, text }) => (
+                <li key={text} className="flex items-start gap-4">
+                  <span className="bg-ink text-volt grid h-10 w-10 shrink-0 place-items-center rounded-xl">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="text-mute pt-1.5 leading-snug">{text}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </Reveal>
       </div>

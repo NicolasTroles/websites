@@ -1,82 +1,66 @@
 /**
- * Single source of truth for the Nicolini Auto Center site. The same object
- * feeds the page, the JSON-LD, the sitemap and llms.txt — never hardcode
- * business data in a component.
+ * Single source of truth for the Donizete site. The same object feeds the
+ * page, the JSON-LD, the sitemap and llms.txt — never hardcode business data
+ * in a component.
  *
- * Sources: the client's Google Business profile (address, phone, rating,
- * category) and Instagram @nicoliniautocenter (bio, highlights, logo text).
+ * Sources: the client's own promotional image (name, WhatsApp number, tagline
+ * and the five appliances he repairs). No Google Business profile, Instagram
+ * or website was found for him during research (2026-11-30), so everything
+ * beyond that image is marked TODO below and must be confirmed with him.
  */
 export const site = {
-  brand: 'Nicolini',
-  brandFull: 'Nicolini Auto Center',
-  legalName: 'Nicolini Rodas - Alinhamento - Suspensão',
-  tagline: 'Recuperação de rodas e centro automotivo em Curitiba',
-  areaServed: 'Curitiba e região metropolitana (Bairro Alto e arredores)',
+  brand: 'Donizete',
+  brandFull: 'Donizete Assistência Técnica',
+  tagline: 'Assistência técnica de refrigeração e máquinas residencial',
 
-  // Google Business. The Instagram bio lists "41 9803-5318" (without the
-  // leading 9) — the Google number is the complete, correct mobile format.
-  phone: '(41) 99803-5318',
-  phoneHref: 'tel:+5541998035318',
-  whatsapp: '5541998035318',
+  // TODO: confirm with client — the image only shows the (41) DDD. Curitiba
+  // and region is an assumption from the area code. Until he confirms the
+  // neighbourhoods he covers, the page asks people to send city and
+  // neighbourhood by WhatsApp.
+  areaServed: 'Curitiba e região (confirme se atendemos o seu bairro pelo WhatsApp)',
+  areaServedShort: 'Curitiba e região',
+
+  // From the client's image (printed on the sign and on the shirt).
+  phone: '(41) 99582-2342',
+  phoneHref: 'tel:+5541995822342',
+  whatsapp: '5541995822342',
   whatsappMessage:
-    'Olá! Vi o site da Nicolini Auto Center e gostaria de um orçamento.\n\nServiço: \nModelo e ano do veículo: ',
+    'Olá Donizete! Vi o site e preciso de um orçamento.\n\nAparelho: \nMarca e modelo: \nO que está acontecendo: ',
 
-  address: {
-    street: 'Av. da Integração, 1580',
-    district: 'Bairro Alto',
-    city: 'Curitiba',
-    state: 'PR',
-    postalCode: '82840-290',
-    country: 'BR',
-  },
-
-  // TODO: confirm with client — the Google card only showed "abre às 08:00".
-  // Closing time and days of the week are unknown, so no schema.org
-  // openingHours is published and the page asks people to confirm by WhatsApp.
-  openingHours: 'Abertura às 08h — confirme dias e horário de fechamento pelo WhatsApp',
-
-  // Google Business at the time of the research (2026-11-30).
-  rating: { value: '4,6', count: 133 },
-
-  socialLinks: {
-    instagram: 'https://www.instagram.com/nicoliniautocenter/',
-  },
+  // TODO: confirm with client — opening hours, address and social profiles
+  // were not found. No schema.org openingHours/address is published until he
+  // confirms them, and the page does not claim any schedule.
+  openingHours: 'Atendimento pelo WhatsApp — combine o dia e o horário da visita',
 
   seo: {
     // TODO: replace with the real domain after the first deploy.
-    url: 'https://nicolini-auto-center.vercel.app',
+    url: 'https://donizete.vercel.app',
     // Date of the last real content change (used by sitemap.xml).
     lastModified: '2026-11-30',
     locale: 'pt_BR',
-    title: 'Nicolini Auto Center | Conserto e diamantação de rodas em Curitiba',
+    title: 'Donizete | Conserto de geladeira, freezer, máquina de lavar e micro-ondas',
     description:
-      'Conserto de rodas de liga e de ferro (carro e moto), diamantação, suspensão, freios, troca de óleo e alinhamento no Bairro Alto, Curitiba. Orçamento pelo WhatsApp.',
+      'Assistência técnica de refrigeração e máquinas residencial: conserto de geladeira, freezer, máquina de lavar, secadora de roupa e micro-ondas. Peça o orçamento pelo WhatsApp.',
     keywords: [
-      'conserto de rodas curitiba',
-      'recuperação de rodas de liga leve',
-      'diamantação de rodas',
-      'roda de ferro conserto',
-      'roda de moto conserto',
-      'alinhamento e balanceamento curitiba',
-      'suspensão curitiba',
-      'centro automotivo bairro alto',
-      'nicolini auto center',
+      'conserto de geladeira',
+      'conserto de freezer',
+      'conserto de máquina de lavar',
+      'conserto de secadora de roupa',
+      'conserto de micro-ondas',
+      'assistência técnica de refrigeração',
+      'assistência técnica eletrodomésticos',
+      'técnico de geladeira curitiba',
+      'donizete assistência técnica',
     ],
   },
 } as const;
 
-export const fullAddress = `${site.address.street} - ${site.address.district}, ${site.address.city} - ${site.address.state}, ${site.address.postalCode}`;
-
 export const whatsappUrl = `https://api.whatsapp.com/send?phone=${site.whatsapp}&text=${encodeURIComponent(site.whatsappMessage)}`;
 
-const mapsQuery = encodeURIComponent(`Nicolini Auto Center, ${fullAddress}`);
-export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
-export const mapsEmbedUrl = `https://www.google.com/maps?q=${mapsQuery}&output=embed`;
-
 export const navLinks = [
-  { href: '#restauracao', label: 'Restauração' },
-  { href: '#diamantacao', label: 'Diamantação' },
-  { href: '#servicos', label: 'Serviços' },
+  { href: '#aparelhos', label: 'Aparelhos' },
+  { href: '#atendimento', label: 'Como funciona' },
+  { href: '#duvidas', label: 'Dúvidas' },
   { href: '#contato', label: 'Contato' },
 ] as const;
 
@@ -84,7 +68,7 @@ export const navLinks = [
 export const developer = {
   name: 'Nicolas Troles',
   whatsapp: '5541999447746',
-  message: 'Olá Nicolas! Vi o site da Nicolini Auto Center e gostaria de um orçamento.',
+  message: 'Olá Nicolas! Vi o site do Donizete e gostaria de um orçamento.',
 } as const;
 
 export const developerWhatsappUrl = `https://wa.me/${developer.whatsapp}?text=${encodeURIComponent(developer.message)}`;

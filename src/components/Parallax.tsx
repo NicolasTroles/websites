@@ -12,14 +12,17 @@ export function Parallax({
 }: {
   children: ReactNode;
   speed?: number;
-  /** 'y' slides vertically, 'x' sideways, 'spin' drifts and rotates (for the wheel). */
-  mode?: 'y' | 'x' | 'spin';
+  /** 'y' slides vertically, 'x' sideways. */
+  mode?: 'y' | 'x';
   className?: string;
 }) {
   const ref = useParallax<HTMLDivElement>(speed);
-  const layer = mode === 'x' ? 'parallax-x' : mode === 'spin' ? 'parallax-spin' : 'parallax';
   return (
-    <div ref={ref} aria-hidden="true" className={`${layer} ${className}`}>
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className={`${mode === 'x' ? 'parallax-x' : 'parallax'} ${className}`}
+    >
       {children}
     </div>
   );

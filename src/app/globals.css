@@ -1,69 +1,70 @@
 @import 'tailwindcss';
 
 /*
- * Nicolini — "oficina de torno".
+ * Donizete — "bancada fria".
  *
- * Two families that alternate down the page: a graphite shop floor (where the
- * 3D wheel is restored) and a brushed-steel paper (where the services are
- * explained). One accent, ember orange — the heat of the weld, the sparks off
- * the lathe, and a nod to the red gauge in the client's logo.
+ * Two families that alternate down the page: a warm-black workbench (hero, the
+ * 3D circuit, contact) and a pale frost surface (the appliances and the FAQ —
+ * a nod to a fridge door). One hot accent taken from the client's own sign —
+ * volt orange — plus one cold accent, ice blue, used only in the cooling
+ * circuit and its readout: hot = the defect, cold = fixed.
  *
  * Contrast (WCAG 2.x):
- *   on ink #0D0E10:   chrome #ECEBE7 16.9 · mute #A4AAB3 8.2 · dim #8D939D 6.1
- *                     ember #FF5A1F 6.2
- *   on steel #16181C: chrome 15.5 · mute 7.5 · dim 5.6 · ember 5.7
- *   on paper #ECEBE7: paper-ink #14161A 16.0 · paper-mute #4A4F57 7.0
- *                     ember-deep #B8330A 5.0 (ember itself fails on paper: 2.6)
- *   ink text on ember buttons: 6.2
+ *   on ink #14110F:   cream #F4EFE8 16.3 · mute #B4AEA6 8.5 · dim #8F8981 5.4
+ *                     volt #FF6A13 6.5 · ice #86D6F7 11.6
+ *   on frost #EEF3F5: frost-ink #14110F 16.4 · frost-mute #4B5258 7.0
+ *                     volt-deep #A84300 5.4 (volt itself fails on frost: 2.7)
+ *   ink text on volt buttons: 6.5
  */
 @theme {
-  --color-ink: #0d0e10;
-  --color-steel: #16181c;
-  --color-steel-lift: #20242a;
-  --color-line: #2b3037;
-  --color-line-bright: #3d444d;
+  --color-ink: #14110f;
+  --color-bench: #1d1916;
+  --color-bench-lift: #292420;
+  --color-line: #38312b;
+  --color-line-bright: #51483f;
 
-  --color-chrome: #ecebe7;
-  --color-mute: #a4aab3;
-  --color-dim: #8d939d;
+  --color-cream: #f4efe8;
+  --color-mute: #b4aea6;
+  --color-dim: #8f8981;
 
-  --color-paper: #ecebe7;
-  --color-paper-deep: #dfded9;
-  --color-paper-ink: #14161a;
-  --color-paper-mute: #4a4f57;
-  --color-paper-line: #c6c5bf;
+  --color-frost: #eef3f5;
+  --color-frost-deep: #dde6ea;
+  --color-frost-ink: #14110f;
+  --color-frost-mute: #4b5258;
+  --color-frost-line: #c3d0d6;
 
-  --color-ember: #ff5a1f;
-  --color-ember-soft: #ff8a57;
-  --color-ember-deep: #b8330a;
+  --color-volt: #ff6a13;
+  --color-volt-soft: #ff9552;
+  --color-volt-deep: #a84300;
+  --color-ice: #86d6f7;
 
-  --font-display: var(--font-shoulders), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jb), ui-monospace, monospace;
 
-  --ease-lathe: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
-    color-scheme: dark;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
     background: var(--color-ink);
-    color: var(--color-chrome);
+    color: var(--color-cream);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background: var(--color-ember);
+    background: var(--color-volt);
     color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ember);
+    outline: 2px solid var(--color-volt);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -73,55 +74,50 @@
   .display {
     font-family: var(--font-display);
     font-weight: 800;
-    text-transform: uppercase;
-    line-height: 0.92;
-    letter-spacing: -0.005em;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
   }
 
-  .eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
-  /* Big outlined word that slides slower than the content (parallax). */
-  .text-outline {
+  /* Giant ghost word that slides slower than the content (parallax). */
+  .ghost-word {
     color: transparent;
-    -webkit-text-stroke: 1.5px color-mix(in oklab, var(--color-chrome) 14%, transparent);
+    -webkit-text-stroke: 1.5px color-mix(in oklab, var(--color-cream) 9%, transparent);
   }
 }
 
 /* ---------------------------------------------------------------------------
- * Reveal: content "faces" in like a surface under the lathe — the clip opens
- * from the centre outward. Content is in the HTML from the first byte; only
- * the clip waits for the observer (see Reveal.tsx). The clip sits on the
+ * Reveal: content is in the HTML from the first byte; only the visual state
+ * waits for the observer (see Reveal.tsx). 'rise' lifts + fades; 'wipe' opens
+ * a clip from the bottom edge, like a door being lifted. The clip sits on the
  * children, never on the observed element, because a fully clipped target
  * never reports as intersecting.
  * ------------------------------------------------------------------------- */
-.reveal-face > * {
-  clip-path: inset(0 50% 0 50%);
+.reveal-rise {
   opacity: 0;
-  transition:
-    clip-path 900ms var(--ease-lathe),
-    opacity 500ms ease-out;
-}
-.reveal-face[data-shown='true'] > * {
-  clip-path: inset(0 0 0 0);
-  opacity: 1;
-}
-
-.reveal-up {
-  opacity: 0;
-  translate: 0 1.25rem;
+  translate: 0 1.5rem;
   transition:
     opacity 700ms ease-out,
-    translate 700ms var(--ease-lathe);
+    translate 800ms var(--ease-out-quint);
 }
-.reveal-up[data-shown='true'] {
+.reveal-rise[data-shown='true'] {
   opacity: 1;
   translate: 0 0;
+}
+
+.reveal-wipe > * {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1000ms var(--ease-out-quint);
+}
+.reveal-wipe[data-shown='true'] > * {
+  clip-path: inset(0 0 0 0);
 }
 
 /* Parallax layers read the offsets written by useParallax. */
@@ -133,11 +129,6 @@
   transform: translate3d(var(--parallax, 0px), 0, 0);
   will-change: transform;
 }
-.parallax-spin {
-  transform: translate3d(0, calc(var(--parallax, 0px) * 0.4), 0)
-    rotate(calc(var(--parallax-n, 0) * -0.18deg));
-  will-change: transform;
-}
 
 /* Marquee ticker */
 @keyframes marquee {
@@ -146,84 +137,58 @@
   }
 }
 .marquee-track {
-  animation: marquee 38s linear infinite;
+  animation: marquee 34s linear infinite;
+}
+
+/* Cold-air drift behind the hero photo. */
+@keyframes frost-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    scale: 1;
+  }
+  50% {
+    opacity: 0.9;
+    scale: 1.06;
+  }
+}
+.frost-pulse {
+  animation: frost-pulse 7s ease-in-out infinite;
 }
 
 /* ---------------------------------------------------------------------------
- * Restoration track: a tall section whose sticky stage pins the wheel while
- * the four steps go by. With reduced motion the pin goes away and the steps
- * simply stack (no scroll-driven animation to depend on).
+ * Circuit track: a tall section whose sticky stage pins the 3D cooling circuit
+ * while the four steps go by. With reduced motion the pin goes away and the
+ * steps simply stack (no scroll-driven animation to depend on).
  * ------------------------------------------------------------------------- */
-.restoration-track {
+.circuit-track {
   position: relative;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .restoration-track {
-    height: 460vh;
+  .circuit-track {
+    height: 440vh;
   }
-  .restoration-stage {
+  .circuit-stage {
     position: sticky;
     top: 0;
     height: 100svh;
   }
 }
 
-/* SVG fallback wheel: tinted per step when the WebGL scene is not running. */
-.wheel-svg {
-  --wheel-face: #c9ccd1;
-  --wheel-face-hi: #f4f6f8;
-  --wheel-barrel: #51565e;
-  --wheel-hub: #2a2e34;
-  transition: filter 600ms ease;
+/* Fallback circuit (SVG) is tinted by progress when WebGL is not running. */
+.circuit-svg .flow {
+  stroke-dasharray: 2 14;
+  animation: flow 3.2s linear infinite;
 }
-[data-step='0'] .wheel-svg {
-  filter: sepia(0.9) saturate(1.4) brightness(0.55) contrast(0.9);
-}
-[data-step='1'] .wheel-svg {
-  filter: sepia(0.7) saturate(1.2) brightness(0.7);
-}
-[data-step='2'] .wheel-svg {
-  filter: grayscale(0.7) brightness(0.55);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal-face > *,
-  .reveal-up {
-    clip-path: none;
-    opacity: 1;
-    translate: none;
-    transition: none;
-  }
-  .parallax,
-  .parallax-x,
-  .parallax-spin {
-    transform: none;
-  }
-  .marquee-track {
-    animation: none;
+@keyframes flow {
+  to {
+    stroke-dashoffset: -64;
   }
 }
 
-/* Without JS the observer never fires — show everything. */
-@media (scripting: none) {
-  .reveal-face > *,
-  .reveal-up {
-    clip-path: none;
-    opacity: 1;
-    translate: none;
-  }
-}
-
-/* ---------------------------------------------------------------------------
- * Restoration step list: the current step (data-step on the track) opens and
- * lights up; the others stay collapsed to their title. With reduced motion
- * every step is open, since there is no scroll-driven state to follow.
- * ------------------------------------------------------------------------- */
+/* Step list: the current step (data-step on the track) opens and lights up. */
 .step-item {
-  opacity: 0.4;
+  opacity: 0.38;
   border-color: var(--color-line);
   transition:
     opacity 400ms ease,
@@ -232,14 +197,14 @@
 .step-text {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 500ms var(--ease-lathe);
+  transition: grid-template-rows 500ms var(--ease-out-quint);
 }
 [data-step='0'] .step-item[data-i='0'],
 [data-step='1'] .step-item[data-i='1'],
 [data-step='2'] .step-item[data-i='2'],
 [data-step='3'] .step-item[data-i='3'] {
   opacity: 1;
-  border-color: var(--color-ember);
+  border-color: var(--color-volt);
 }
 [data-step='0'] .step-item[data-i='0'] .step-text,
 [data-step='1'] .step-item[data-i='1'] .step-text,
@@ -249,8 +214,36 @@
 }
 .progress-fill {
   transform: scaleY(var(--p, 0));
+  transform-origin: top;
 }
+
+/* FAQ accordion: the plus turns into a minus. */
+details[open] .faq-plus {
+  rotate: 45deg;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-rise {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  .reveal-wipe > * {
+    clip-path: none;
+    transition: none;
+  }
+  .parallax,
+  .parallax-x {
+    transform: none;
+  }
+  .marquee-track,
+  .frost-pulse,
+  .circuit-svg .flow {
+    animation: none;
+  }
   .step-item {
     opacity: 1;
   }
@@ -258,10 +251,18 @@
     grid-template-rows: 1fr;
     transition: none;
   }
-  .restoration-stage {
+  .circuit-stage {
     padding-block: 3rem;
   }
-  .restoration-stage > div:nth-of-type(2) {
-    margin-top: 0;
+}
+
+/* Without JS the observer never fires — show everything. */
+@media (scripting: none) {
+  .reveal-rise {
+    opacity: 1;
+    translate: none;
+  }
+  .reveal-wipe > * {
+    clip-path: none;
   }
 }

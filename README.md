@@ -1,36 +1,35 @@
-# Nicolini Auto Center
+# Donizete — Assistência Técnica
 
-Site institucional one-page da **Nicolini Auto Center** (Bairro Alto, Curitiba) — conserto e
-diamantação de rodas de liga e de ferro, suspensão, freios, troca de óleo e alinhamento.
+Site institucional one-page do **Donizete**, assistência técnica de refrigeração e máquinas
+residencial: geladeira, freezer, máquina de lavar, secadora de roupa e micro-ondas.
 
-Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS 4 · React 19 · three.js (WebGL).
+Next.js 16 (App Router) + TypeScript + Tailwind 4 + three.js. Conteúdo em português do Brasil,
+código em inglês.
 
 ## Rodar
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run lint
+npm run dev      # http://localhost:3000
 npm run build && npm start
 ```
 
 ## Onde mexer
 
-| O quê                                                   | Onde                                                    |
-| ------------------------------------------------------- | ------------------------------------------------------- |
-| Endereço, telefone, horário, avaliação, SEO             | `src/config/site.config.ts`                             |
-| Serviços, passos da restauração, diamantação, perguntas | `src/config/content.ts`                                 |
-| Paleta e tipografia                                     | `src/app/globals.css` (`@theme`) + `src/app/layout.tsx` |
-| Seções da home e a ordem delas                          | `src/app/page.tsx`                                      |
-| Cena 3D da roda sendo restaurada (scroll)               | `src/lib/wheelScene.ts` + `src/components/Scene.tsx`    |
-
-**`site.config.ts` e `content.ts` são a fonte de verdade.** Os mesmos objetos alimentam a página,
-o JSON-LD, o sitemap e o `llms.txt`.
+| O quê                                                  | Onde                                                   |
+| ------------------------------------------------------ | ------------------------------------------------------ |
+| Dados do negócio (telefone, WhatsApp, SEO, região)     | `src/config/site.config.ts`                            |
+| Aparelhos, passos do atendimento, perguntas frequentes | `src/config/content.ts`                                |
+| Cena 3D do circuito de refrigeração (scroll)           | `src/lib/coolingScene.ts` + `src/components/Scene.tsx` |
+| Foto de fundo do hero                                  | `public/brand/donizete-hero.webp`                      |
 
 ## Pendências com o cliente
 
-- Logo em alta resolução (hoje o wordmark é desenhado em código — `src/components/Brand.tsx`).
-- Fotos reais: fachada, rodas antes/depois.
-- Horário de funcionamento completo (só se sabe que abre às 08h).
-- Confirmar se jateamento e pintura são feitos na casa (passo 03 da restauração).
-- Domínio definitivo (`site.seo.url`).
+Marcadas com `TODO: confirm with client` no código:
+
+- Cidade e bairros atendidos (hoje: Curitiba e região, a partir do DDD 41).
+- Endereço, horário de atendimento e redes sociais.
+- Textos de sintomas, passos e perguntas frequentes são genéricos; sem promessa de preço, prazo
+  ou garantia até ele confirmar.
+- Logo em alta resolução (hoje o nome é desenhado em código) e foto melhor do técnico.
+- Domínio definitivo (hoje `donizete.vercel.app` em `site.seo.url`).

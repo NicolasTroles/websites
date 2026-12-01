@@ -3,10 +3,9 @@ import type { NextConfig } from 'next';
 const isDev = process.env.NODE_ENV !== 'production';
 
 // CSP: everything is served from 'self' (fonts are self-hosted by next/font,
-// photos live in /public). The only third party is the Google Maps embed in
-// the contact section (frame-src). 'unsafe-eval' is dev-only — Fast Refresh
-// needs it; the production build doesn't. The WebGL shaders are compiled by
-// the GPU, not eval'd, so they need no exception.
+// photos live in /public) and there are no third parties. 'unsafe-eval' is
+// dev-only — Fast Refresh needs it; the production build doesn't. The WebGL
+// shaders are compiled by the GPU, not eval'd, so they need no exception.
 const contentSecurityPolicy = `
   default-src 'self';
   script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''};
@@ -14,7 +13,7 @@ const contentSecurityPolicy = `
   img-src 'self' data: blob:;
   font-src 'self' data:;
   connect-src 'self';
-  frame-src https://www.google.com;
+  frame-src 'none';
   object-src 'none';
   base-uri 'self';
   form-action 'self';

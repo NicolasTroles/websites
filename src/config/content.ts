@@ -1,160 +1,110 @@
 /**
- * Page content. Text is pt-BR (visible to visitors); keys and code are English.
+ * Page content for the Donizete site. Visible text is pt-BR.
+ *
+ * TODO: confirm with client — the symptoms, the four steps of the service and
+ * the FAQ answers are generic, standard-industry wording. They make no promise
+ * about price, deadline, warranty or brands; those are left to the WhatsApp
+ * conversation until Donizete confirms what he actually offers.
  */
 
-export type RestorationStep = {
-  id: string;
-  title: string;
-  kicker: string;
-  text: string;
-};
+export type ApplianceId = 'geladeira' | 'freezer' | 'lavadora' | 'secadora' | 'microondas';
 
-// The four stages told by the 3D wheel while the visitor scrolls.
-// TODO: confirm with client — stage 03 (blasting + painting) follows the usual
-// wheel-refinishing process; the client confirmed repair, welding and
-// diamond cutting, not the in-house paint line.
-export const restorationSteps: RestorationStep[] = [
+export const services: ReadonlyArray<{
+  id: ApplianceId;
+  title: string;
+  text: string;
+  points: readonly string[];
+}> = [
   {
-    id: 'diagnostico',
-    title: 'Diagnóstico',
-    kicker: 'Passo 01',
-    text: 'Medimos o empeno e procuramos trincas, amassados e oxidação. Antes de qualquer serviço você sabe se a roda tem conserto e se ele é seguro.',
+    id: 'geladeira',
+    title: 'Geladeira',
+    text: 'Geladeira que não gela direito, forma gelo demais, pinga água ou faz barulho esquisito. A gente descobre a causa e conserta.',
+    points: [
+      'Não gela ou gela pouco',
+      'Vazamento de água',
+      'Gelo em excesso',
+      'Barulho e vibração',
+    ],
   },
   {
-    id: 'desempeno',
-    title: 'Desempeno e solda',
-    kicker: 'Passo 02',
-    text: 'A roda volta à geometria certa. Trincas e partes quebradas são soldadas quando o reparo é viável — a roda deixa de vibrar e de perder pressão.',
+    id: 'freezer',
+    title: 'Freezer',
+    text: 'Freezer horizontal ou vertical que não congela, desliga sozinho ou não para de funcionar.',
+    points: ['Não congela', 'Compressor não liga', 'Gelo acumulado', 'Borracha de vedação'],
   },
   {
-    id: 'preparacao',
-    title: 'Preparação e pintura',
-    kicker: 'Passo 03',
-    text: 'Tinta velha, oxidação e marcas de meio-fio saem até o metal limpo. Depois a roda recebe um acabamento novo e uniforme.',
+    id: 'lavadora',
+    title: 'Máquina de lavar',
+    text: 'Máquina que não enche, não drena, não centrifuga, não liga ou balança demais durante a lavagem.',
+    points: ['Não enche ou não drena', 'Não centrifuga', 'Não liga', 'Barulho e vibração'],
   },
   {
-    id: 'diamantacao',
-    title: 'Diamantação',
-    kicker: 'Passo 04',
-    text: 'No torno, uma ferramenta de diamante remove uma camada finíssima da face da roda e deixa o alumínio com brilho de espelho, protegido por verniz.',
+    id: 'secadora',
+    title: 'Secadora de roupa',
+    text: 'Secadora que não aquece, deixa a roupa úmida, não gira ou desliga no meio do ciclo.',
+    points: ['Não seca', 'Não aquece', 'Não gira', 'Desliga sozinha'],
+  },
+  {
+    id: 'microondas',
+    title: 'Micro-ondas',
+    text: 'Micro-ondas que não esquenta, faz faísca, não gira o prato ou tem o painel sem resposta.',
+    points: ['Não esquenta', 'Faísca', 'Prato não gira', 'Painel não responde'],
   },
 ];
 
-export const wheelTypes = [
-  'Rodas de liga leve',
-  'Rodas de ferro',
-  'Carro',
-  'Moto',
-  'Diamantação',
-  'Solda',
-  'Desempeno',
-  'Rodas novas',
-  'Pneus',
+/** Names of the appliances, in the order printed on the client's sign. */
+export const applianceNames = services.map((s) => s.title);
+
+/**
+ * The service as a refrigeration cycle: the circuit starts stalled and hot
+ * (the defect) and ends running and cold (fixed). `temp` feeds the readout.
+ */
+export const steps = [
+  {
+    kicker: 'Passo 01',
+    title: 'Você chama',
+    text: 'Manda uma mensagem no WhatsApp contando o aparelho, a marca e o que está acontecendo. Foto ou vídeo do defeito adianta a conversa.',
+    part: 'Compressor',
+  },
+  {
+    kicker: 'Passo 02',
+    title: 'Diagnóstico',
+    text: 'O técnico avalia o aparelho e testa os componentes para achar a causa real do defeito, antes de falar em trocar qualquer peça.',
+    part: 'Condensador',
+  },
+  {
+    kicker: 'Passo 03',
+    title: 'Orçamento claro',
+    text: 'Você fica sabendo o que tem de errado e quanto custa resolver. O conserto só segue se você aprovar.',
+    part: 'Válvula de expansão',
+  },
+  {
+    kicker: 'Passo 04',
+    title: 'Conserto e teste',
+    text: 'Com o seu aval, o conserto é feito e o aparelho é testado funcionando antes de a gente encerrar o atendimento.',
+    part: 'Evaporador',
+  },
 ] as const;
 
-export type Service = {
-  id: string;
-  title: string;
-  text: string;
-  points: string[];
-  /** Layout hint for the bento grid. */
-  featured?: boolean;
-};
-
-export const services: Service[] = [
+export const faqs: ReadonlyArray<{ q: string; a: string }> = [
   {
-    id: 'rodas',
-    title: 'Conserto e recuperação de rodas',
-    text: 'É o nosso forte. Rodas de liga e de ferro, de carro e de moto: empenadas, trincadas, amassadas, riscadas ou oxidadas.',
-    points: ['Desempeno', 'Solda de trincas', 'Reforma de liga e de ferro', 'Carro e moto'],
-    featured: true,
+    q: 'Quais aparelhos o Donizete conserta?',
+    a: 'Geladeira, freezer, máquina de lavar, secadora de roupa e micro-ondas — aparelhos de refrigeração e máquinas de uso residencial.',
   },
   {
-    id: 'diamantacao',
-    title: 'Diamantação',
-    text: 'Acabamento usinado de espelho nas faces da roda, com ferramenta de diamante.',
-    points: ['Brilho de espelho', 'Verniz de proteção'],
+    q: 'Como peço um orçamento?',
+    a: 'Pelo WhatsApp (41) 99582-2342. Conte qual é o aparelho, a marca e o modelo, e o que está acontecendo. Se puder, mande uma foto ou um vídeo do defeito e da etiqueta do aparelho.',
   },
   {
-    id: 'alinhamento',
-    title: 'Alinhamento e balanceamento',
-    text: 'Geometria correta para o carro andar reto, gastar menos pneu e não vibrar no volante.',
-    points: ['Alinhamento', 'Balanceamento', 'Geometria'],
+    q: 'O Donizete atende no meu bairro?',
+    a: 'O atendimento é na região de Curitiba. Para confirmar se ele atende o seu bairro, mande o nome da cidade e do bairro no WhatsApp.',
   },
   {
-    id: 'suspensao',
-    title: 'Suspensão em geral',
-    text: 'Barulho em buraco, carro puxando ou “mole” nas curvas? Revisamos e trocamos o que estiver gasto.',
-    points: ['Revisão', 'Troca de peças'],
+    q: 'Vale mais a pena consertar ou comprar um aparelho novo?',
+    a: 'Depende da idade do aparelho, do defeito e do custo da peça. Por isso o primeiro passo é o diagnóstico: com a causa e o valor em mãos, a decisão é sua.',
   },
   {
-    id: 'freios',
-    title: 'Freios',
-    text: 'Revisão e manutenção do sistema de freios, porque esse é o item que não pode ficar para depois.',
-    points: ['Revisão', 'Manutenção'],
-  },
-  {
-    id: 'oleo',
-    title: 'Troca de óleo e filtro',
-    text: 'Óleo e filtro trocados no mesmo lugar em que você já deixa o carro para o resto.',
-    points: ['Óleo do motor', 'Filtro'],
-  },
-  {
-    id: 'rodas-pneus',
-    title: 'Rodas novas e pneus',
-    text: 'Também vendemos rodas e pneus. Chame no WhatsApp com o modelo e o aro que você procura.',
-    points: ['Rodas novas', 'Pneus'],
-  },
-];
-
-export const diamondFacts = [
-  {
-    title: 'Como é feito',
-    text: 'A roda gira presa a um torno enquanto uma ferramenta com ponta de diamante corta a face da liga. A camada removida é mínima, mas o suficiente para deixar o alumínio liso e refletivo.',
-  },
-  {
-    title: 'Por que brilha tanto',
-    text: 'O corte deixa sulcos concêntricos microscópicos que refletem a luz como um espelho. É o acabamento “bicolor” que vem de fábrica em várias rodas esportivas.',
-  },
-  {
-    title: 'Como dura',
-    text: 'Alumínio exposto oxida. Por isso a face diamantada recebe verniz transparente, que protege o brilho do tempo, da chuva e da lavagem.',
-  },
-];
-
-export const diamondLimits =
-  'Nem toda roda pode ser diamantada: é preciso ter material suficiente na face e o desenho tem que permitir a usinagem. Avaliamos a sua roda antes e avisamos se não for indicado.';
-
-export type Faq = { q: string; a: string };
-
-// Same text is rendered on the page and in the FAQPage JSON-LD.
-export const faqs: Faq[] = [
-  {
-    q: 'O que é diamantação de roda?',
-    a: 'É um acabamento feito em torno: uma ferramenta com ponta de diamante remove uma camada muito fina da face da roda de liga e deixa o alumínio com brilho de espelho. Depois o aro recebe verniz transparente para proteger o brilho.',
-  },
-  {
-    q: 'Toda roda de liga leve pode ser diamantada?',
-    a: 'Não. A roda precisa ter material suficiente na face e um desenho que permita a usinagem. Rodas muito corroídas, finas ou trincadas em pontos críticos podem não ser indicadas. A gente avalia antes e conta com sinceridade.',
-  },
-  {
-    q: 'Roda de ferro tem conserto?',
-    a: 'Em geral, sim. O ferro aceita bem o desempeno de empenos e amassados. Avaliamos cada roda e dizemos se o reparo compensa e é seguro.',
-  },
-  {
-    q: 'Vocês consertam roda de moto?',
-    a: 'Sim, consertamos rodas de carro e de moto, de liga e de ferro.',
-  },
-  {
-    q: 'Toda roda trincada pode ser soldada?',
-    a: 'Nem sempre. Dependendo do tamanho e da região da trinca, a recomendação correta é trocar a roda. A segurança vem antes do orçamento: se o reparo não for confiável, a gente avisa.',
-  },
-  {
-    q: 'Quanto custa e quanto tempo demora?',
-    a: 'Depende do tamanho do dano, do material e do modelo da roda. Mande uma foto pelo WhatsApp e responderemos com valor e prazo.',
-  },
-  {
-    q: 'Vocês vendem rodas e pneus?',
-    a: 'Sim. Trabalhamos com rodas novas e pneus além dos serviços. Fale no WhatsApp com o modelo do carro e o aro desejado.',
+    q: 'O que fazer com o aparelho enquanto espero o técnico?',
+    a: 'Se houver cheiro de queimado, faísca ou choque, desligue da tomada e não use mais. Na geladeira e no freezer, evite abrir a porta para conservar o frio dentro por mais tempo.',
   },
 ];
