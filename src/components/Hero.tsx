@@ -23,16 +23,33 @@ export function Hero() {
   return (
     <section className="relative isolate overflow-hidden lg:flex lg:min-h-[max(100svh,40rem)] lg:items-center">
       {/* Phone: a block on top. Wide: a 16:9 frame pinned top-right, so the whole photo shows (no zoom) and the man stays small enough not to crowd the headline. */}
-      <div className="relative mt-[4.25rem] h-[46svh] min-h-[20rem] overflow-hidden lg:absolute lg:top-0 lg:right-0 lg:-z-10 lg:mt-0 lg:aspect-video lg:h-auto lg:min-h-0 lg:w-[92%] lg:max-w-[1900px]">
+      <div className="relative mt-[4.25rem] h-[46svh] min-h-[20rem] overflow-hidden md:max-lg:h-[60svh] lg:absolute lg:top-0 lg:right-0 lg:-z-10 lg:mt-0 lg:aspect-video lg:h-auto lg:min-h-0 lg:w-[92%] lg:max-w-[1900px]">
         <Parallax speed={0.04} className="absolute inset-0">
-          <Image
-            src="/brand/donizete-hero.webp"
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1024px) 92vw, 100vw"
-            className="object-cover object-[78%_10%] lg:object-center"
-          />
+          {/* Phone/tablet: the 16:9 photo is sized by the box height and shifted so Donizete (66.7% across the frame) sits dead centre. Wide: it simply fills the 16:9 frame. */}
+          <div className="absolute inset-y-0 left-1/2 aspect-video -translate-x-[66.7%] md:max-lg:hidden lg:inset-0 lg:left-0 lg:aspect-auto lg:translate-x-0">
+            <Image
+              src="/brand/donizete-hero.webp"
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1024px) 92vw, (min-width: 640px) 840px, 664px"
+              className="object-cover"
+            />
+            {/* On tablets the photo can end before the screen does: melt its right edge into the page. */}
+            <div className="from-ink absolute inset-y-0 right-0 w-[18%] bg-linear-to-l to-transparent lg:hidden" />
+          </div>
+          {/* Tablet: a dedicated 5:4 crop of the photo, just him and the appliances behind him. */}
+          <div className="absolute inset-x-0 top-16 bottom-0 hidden md:max-lg:block">
+            <Image
+              src="/brand/donizete-hero-tablet.webp"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-top"
+            />
+            {/* The crop starts below the header; melt its top edge into the page. */}
+            <div className="from-ink absolute inset-x-0 top-0 h-20 bg-linear-to-b to-transparent" />
+          </div>
         </Parallax>
         {/* Phone: the photo fades into the page below it. Wide: left and bottom edges melt into the page. */}
         <div className="from-ink via-ink/25 absolute inset-0 bg-linear-to-t to-transparent lg:hidden" />
