@@ -14,7 +14,7 @@ export function Hero() {
     <section
       id="topo"
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-svh items-center overflow-hidden pt-24 pb-24"
+      className="relative isolate flex min-h-svh items-center overflow-hidden pt-[clamp(5rem,11svh,7rem)] pb-[clamp(5.5rem,9svh,6rem)] lg:pb-[clamp(2rem,6svh,5rem)]"
     >
       {/* Layer 1 — outlined word, slides sideways slowly */}
       <Parallax speed={0.12} mode="x" className="absolute inset-x-0 top-[14%] -z-10">
@@ -41,19 +41,22 @@ export function Hero() {
           Centro automotivo · {site.address.district}, {site.address.city}
         </p>
 
-        <h1 id="hero-title" className="display mt-5 max-w-4xl text-[clamp(3.4rem,10.5vw,9rem)]">
+        <h1
+          id="hero-title"
+          className="display mt-[2.2svh] max-w-4xl text-[clamp(2.5rem,min(10.5vw,12.5svh),9rem)]"
+        >
           Roda torta, riscada ou oxidada?
           <span className="text-ember block">A gente recupera.</span>
         </h1>
 
-        <p className="text-mute mt-7 max-w-xl text-lg leading-relaxed">
+        <p className="text-mute mt-[2.6svh] max-w-xl text-base leading-relaxed sm:text-lg">
           Conserto de rodas de{' '}
           <strong className="text-chrome font-semibold">liga e de ferro</strong>, de carro e de
           moto, com <strong className="text-chrome font-semibold">diamantação</strong>. E mais:
           suspensão, freios, troca de óleo e alinhamento no mesmo endereço.
         </p>
 
-        <div className="mt-9 flex flex-wrap items-center gap-4">
+        <div className="mt-[3.4svh] flex flex-wrap items-center gap-3 sm:gap-4">
           <a
             href={whatsappUrl}
             target="_blank"
@@ -73,7 +76,7 @@ export function Hero() {
           </a>
         </div>
 
-        <p className="text-mute mt-10 flex items-center gap-3 text-sm">
+        <p className="text-mute mt-[3.4svh] flex items-center gap-3 text-sm">
           <Stars className="text-ember" />
           <span>
             <strong className="text-chrome">{site.rating.value}</strong> no Google ·{' '}
