@@ -1,22 +1,26 @@
 import { Actions } from '@/components/Actions';
-import { Contact } from '@/components/Contact';
+import { FloatField } from '@/components/FloatField';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
-import { Hero } from '@/components/Hero';
-import { Process } from '@/components/Process';
-import { Appliances, Faq, Marquee } from '@/components/Sections';
+import { Band } from '@/components/Hero';
+import { Marquee } from '@/components/Marquee';
+import { ScrollFx } from '@/components/ScrollFx';
+import { Contact, Faq, Gifts, Products, Visit } from '@/components/Sections';
 
-// Flow: who he is → what he repairs → how the service works (the 3D circuit) →
-// common doubts → conversion.
+// Flow: who we are (still hero, scrubbed manifesto) → what we sell →
+// gifts → where to find us → doubts → conversion.
 export default function Home() {
   return (
     <>
+      <ScrollFx />
+      <FloatField />
       <Header />
       <main id="conteudo">
-        <Hero />
+        <Band />
         <Marquee />
-        <Appliances />
-        <Process />
+        <Products />
+        <Gifts />
+        <Visit />
         <Faq />
         <Contact />
       </main>

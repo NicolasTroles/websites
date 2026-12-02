@@ -1,35 +1,26 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Figtree, JetBrains_Mono } from 'next/font/google';
-import { faqs, services } from '@/config/content';
-import { site } from '@/config/site.config';
+import { Fraunces, Nunito } from 'next/font/google';
+import { addressLine, faqs, products, site } from '@/config/site.config';
 import './globals.css';
 
-// Display: Bricolage Grotesque — chunky, slightly quirky grotesque that reads
-// as a workshop sign, not a corporate template.
-const bricolage = Bricolage_Grotesque({
-  variable: '--font-bricolage',
+// Display: Fraunces — a soft, slightly wonky old-style serif. Warm and
+// handmade, like the lettering on a kraft bag, nothing like a tech template.
+const fraunces = Fraunces({
+  variable: '--font-fraunces',
   subsets: ['latin'],
-  weight: ['600', '700', '800'],
+  axes: ['SOFT', 'WONK', 'opsz'],
   display: 'swap',
 });
 
-const figtree = Figtree({
-  variable: '--font-figtree',
+const nunito = Nunito({
+  variable: '--font-nunito',
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
-// Technical readouts: temperatures, step labels, tags.
-const mono = JetBrains_Mono({
-  variable: '--font-jb',
-  subsets: ['latin'],
-  weight: ['500', '700'],
+  weight: ['400', '600', '700', '800'],
   display: 'swap',
 });
 
 export const viewport: Viewport = {
-  themeColor: '#14110f',
+  themeColor: '#1f0f07',
 };
 
 export const metadata: Metadata = {
@@ -56,31 +47,47 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-// LocalBusiness: schema.org has no appliance-repair type. No address,
-// openingHours or aggregateRating until the client confirms real data.
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': 'Store',
   '@id': `${site.seo.url}/#business`,
   name: site.brandFull,
   alternateName: site.brand,
   description: site.seo.description,
   url: site.seo.url,
   telephone: `+${site.whatsapp}`,
-  areaServed: site.areaServedShort,
-  slogan: site.tagline,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.postalCode,
+    addressCountry: 'BR',
+    description: addressLine,
+  },
+  areaServed: site.areaServed,
+  sameAs: [site.socialLinks.instagram],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'Saturday',
+      opens: '09:00',
+      closes: '16:00',
+    },
+  ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Conserto de eletrodomésticos e refrigeração residencial',
-    itemListElement: services.map((service) => ({
-      '@type': 'Offer',
-      itemOffered: {
-        '@type': 'Service',
-        name: `Conserto de ${service.title.toLowerCase()}`,
-        description: service.text,
-        provider: { '@id': `${site.seo.url}/#business` },
-        areaServed: site.areaServedShort,
-      },
+    name: 'Produtos naturais',
+    itemListElement: products.map((product) => ({
+      '@type': 'OfferCatalog',
+      name: product.title,
+      description: product.text,
     })),
   },
 };
@@ -98,14 +105,11 @@ const faqLd = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${bricolage.variable} ${figtree.variable} ${mono.variable} antialiased`}
-    >
+    <html lang="pt-BR" className={`${fraunces.variable} ${nunito.variable} antialiased`}>
       <body className="min-h-dvh">
         <a
           href="#conteudo"
-          className="bg-volt text-ink sr-only z-100 rounded-full px-5 py-3 font-semibold focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+          className="bg-leaf text-chestnut sr-only z-100 rounded-full px-5 py-3 font-bold focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
         >
           Pular para o conteúdo
         </a>

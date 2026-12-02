@@ -1,5 +1,4 @@
-import { faqs, services, steps } from '@/config/content';
-import { site, whatsappUrl } from '@/config/site.config';
+import { addressLine, faqs, products, site, whatsappUrl } from '@/config/site.config';
 
 const { url } = site.seo;
 
@@ -10,8 +9,8 @@ const header = [
   '',
   `> ${site.seo.description}`,
   '',
-  `- Área de atuação: ${site.areaServed}.`,
-  `- Atendimento: ${site.openingHours}.`,
+  `- Endereço: ${addressLine}.`,
+  `- Horário: ${site.hours.map((h) => `${h.label}, ${h.time}`).join('; ')}.`,
   `- Telefone/WhatsApp: ${site.phone} — ${whatsappUrl}`,
 ];
 
@@ -20,22 +19,24 @@ export function buildLlmsTxt() {
   return [
     ...header,
     '',
-    '## Aparelhos atendidos',
+    '## Produtos',
     '',
-    ...services.map((s) => `- [${s.title}](${url}/#aparelhos): ${s.text}`),
+    ...products.map((p) => `- [${p.title}](${url}/#produtos): ${p.text}`),
     '',
     '## Páginas',
     '',
-    `- [Como funciona o atendimento](${url}/#atendimento): chamado, diagnóstico, orçamento e conserto.`,
-    `- [Dúvidas frequentes](${url}/#duvidas): aparelhos atendidos, orçamento e região.`,
-    `- [Contato](${url}/#contato): WhatsApp e telefone.`,
+    `- [Cestas de presente](${url}/#cestas): cestas e presentes personalizados.`,
+    `- [Visite a loja](${url}/#visite): endereço, rota e horários.`,
+    `- [Dúvidas frequentes](${url}/#duvidas): granel, cestas, horários e pedidos.`,
+    `- [Contato](${url}/#contato): WhatsApp e Instagram.`,
     '',
     '## Documentação completa',
     '',
-    `- [Texto completo do site](${url}/llms-full.txt): aparelhos, etapas do atendimento e perguntas frequentes.`,
+    `- [Texto completo do site](${url}/llms-full.txt): produtos, horários e perguntas frequentes.`,
     '',
     '## Opcional',
     '',
+    `- [Instagram](${site.socialLinks.instagram}): novidades e promoções da loja.`,
     `- [Sitemap](${url}/sitemap.xml)`,
     '',
   ].join('\n');
@@ -46,19 +47,16 @@ export function buildLlmsFull() {
   return [
     ...header,
     '',
-    '## Aparelhos atendidos',
+    '## Produtos',
     '',
-    ...services.flatMap((s) => [
-      `### ${s.title}`,
+    ...products.flatMap((p) => [
+      `### ${p.title}`,
       '',
-      s.text,
+      p.text,
       '',
-      `Defeitos comuns: ${s.points.join('; ')}.`,
+      `Exemplos: ${p.tags.join(', ')}.`,
       '',
     ]),
-    '## Como funciona o atendimento',
-    '',
-    ...steps.flatMap((s) => [`### ${s.kicker}: ${s.title}`, '', s.text, '']),
     '## Perguntas frequentes',
     '',
     ...faqs.flatMap((f) => [`### ${f.q}`, '', f.a, '']),

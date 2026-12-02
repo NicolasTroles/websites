@@ -1,46 +1,45 @@
 @import 'tailwindcss';
 
 /*
- * Donizete — "bancada fria".
+ * Castanha Brasil — "despensa de papel kraft".
  *
- * Two families that alternate down the page: a warm-black workbench (hero, the
- * 3D circuit, contact) and a pale frost surface (the appliances and the FAQ —
- * a nod to a fridge door). One hot accent taken from the client's own sign —
- * volt orange — plus one cold accent, ice blue, used only in the cooling
- * circuit and its readout: hot = the defect, cold = fixed.
+ * Palette lifted from the shop's own logo (a dark chestnut-brown disc ringed
+ * in fresh leaf green) and from the kraft-paper bags of a bulk store. Two
+ * families alternate down the page: deep chestnut (hero, manifesto, footer —
+ * where the 3D nuts fall) and warm cream paper (products, gifts, visit).
+ * One accent, leaf green; amber is a secondary warm touch used in the scene
+ * and on small highlights only.
  *
  * Contrast (WCAG 2.x):
- *   on ink #14110F:   cream #F4EFE8 16.3 · mute #B4AEA6 8.5 · dim #8F8981 5.4
- *                     volt #FF6A13 6.5 · ice #86D6F7 11.6
- *   on frost #EEF3F5: frost-ink #14110F 16.4 · frost-mute #4B5258 7.0
- *                     volt-deep #A84300 5.4 (volt itself fails on frost: 2.7)
- *   ink text on volt buttons: 6.5
+ *   on chestnut #1F0F07: cream #F7F0E1 15.9 · mute #CDB9A3 10.1 · dim #A08A73 5.9
+ *                        leaf #8DC63F 8.4 · amber #E0A13A 8.0
+ *   on cream #F7F0E1:    chestnut #2B1609 14.6 · paper-mute #6B5442 6.1
+ *                        leaf-deep #3F6310 5.9 (leaf itself fails on cream)
+ *   chestnut text on leaf buttons: 8.4
  */
 @theme {
-  --color-ink: #14110f;
-  --color-bench: #1d1916;
-  --color-bench-lift: #292420;
-  --color-line: #38312b;
-  --color-line-bright: #51483f;
+  --color-chestnut: #1f0f07;
+  --color-chestnut-2: #2b1609;
+  --color-chestnut-3: #3d2112;
+  --color-line: #53341f;
+  --color-line-bright: #6e4a30;
 
-  --color-cream: #f4efe8;
-  --color-mute: #b4aea6;
-  --color-dim: #8f8981;
+  --color-cream: #f7f0e1;
+  --color-mute: #cdb9a3;
+  --color-dim: #a08a73;
 
-  --color-frost: #eef3f5;
-  --color-frost-deep: #dde6ea;
-  --color-frost-ink: #14110f;
-  --color-frost-mute: #4b5258;
-  --color-frost-line: #c3d0d6;
+  --color-paper: #f7f0e1;
+  --color-paper-deep: #eee2cb;
+  --color-paper-line: #d9c8a8;
+  --color-paper-mute: #6b5442;
 
-  --color-volt: #ff6a13;
-  --color-volt-soft: #ff9552;
-  --color-volt-deep: #a84300;
-  --color-ice: #86d6f7;
+  --color-leaf: #8dc63f;
+  --color-leaf-soft: #b4dd7a;
+  --color-leaf-deep: #3f6310;
+  --color-amber: #e0a13a;
 
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jb), ui-monospace, monospace;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -52,19 +51,19 @@
   }
 
   body {
-    background: var(--color-ink);
+    background: var(--color-chestnut);
     color: var(--color-cream);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background: var(--color-volt);
-    color: var(--color-ink);
+    background: var(--color-leaf);
+    color: var(--color-chestnut);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-volt);
+    outline: 2px solid var(--color-leaf);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -73,32 +72,47 @@
 @layer components {
   .display {
     font-family: var(--font-display);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -0.035em;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    font-variation-settings:
+      'SOFT' 100,
+      'WONK' 1;
   }
 
   .tag {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
   }
 
   /* Giant ghost word that slides slower than the content (parallax). */
   .ghost-word {
     color: transparent;
-    -webkit-text-stroke: 1.5px color-mix(in oklab, var(--color-cream) 9%, transparent);
+    -webkit-text-stroke: 1.5px color-mix(in oklab, var(--color-cream) 10%, transparent);
+  }
+  .ghost-word-paper {
+    color: transparent;
+    -webkit-text-stroke: 1.5px color-mix(in oklab, var(--color-chestnut) 11%, transparent);
+  }
+
+  /* Subtle kraft-paper grain on the cream sections. */
+  .grain {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--color-chestnut) 7%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
   }
 }
 
 /* ---------------------------------------------------------------------------
  * Reveal: content is in the HTML from the first byte; only the visual state
  * waits for the observer (see Reveal.tsx). 'rise' lifts + fades; 'wipe' opens
- * a clip from the bottom edge, like a door being lifted. The clip sits on the
- * children, never on the observed element, because a fully clipped target
- * never reports as intersecting.
+ * a clip from the bottom edge. The clip sits on the children, never on the
+ * observed element, because a fully clipped target never reports as
+ * intersecting.
  * ------------------------------------------------------------------------- */
 .reveal-rise {
   opacity: 0;
@@ -137,87 +151,39 @@
   }
 }
 .marquee-track {
-  animation: marquee 34s linear infinite;
+  animation: marquee 38s linear infinite;
 }
 
-/* Cold-air drift behind the hero photo. */
-@keyframes frost-pulse {
+/* Product card: lifts and tilts a hair on hover (desktop pointers only). */
+@media (hover: hover) {
+  .lift {
+    transition:
+      translate 500ms var(--ease-out-quint),
+      box-shadow 500ms ease;
+  }
+  .lift:hover {
+    translate: 0 -6px;
+    box-shadow: 0 24px 40px -24px rgb(43 22 9 / 0.45);
+  }
+}
+
+/* Fallback backdrop when WebGL is off: a few static, softly drifting nuts. */
+@keyframes drift {
   0%,
   100% {
-    opacity: 0.55;
-    scale: 1;
+    translate: 0 0;
+    rotate: 0deg;
   }
   50% {
-    opacity: 0.9;
-    scale: 1.06;
+    translate: 0 -14px;
+    rotate: 6deg;
   }
 }
-.frost-pulse {
-  animation: frost-pulse 7s ease-in-out infinite;
+.drift {
+  animation: drift 9s ease-in-out infinite;
 }
 
-/* ---------------------------------------------------------------------------
- * Circuit track: a tall section whose sticky stage pins the 3D cooling circuit
- * while the four steps go by. With reduced motion the pin goes away and the
- * steps simply stack (no scroll-driven animation to depend on).
- * ------------------------------------------------------------------------- */
-.circuit-track {
-  position: relative;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .circuit-track {
-    height: 440vh;
-  }
-  .circuit-stage {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-  }
-}
-
-/* Fallback circuit (SVG) is tinted by progress when WebGL is not running. */
-.circuit-svg .flow {
-  stroke-dasharray: 2 14;
-  animation: flow 3.2s linear infinite;
-}
-@keyframes flow {
-  to {
-    stroke-dashoffset: -64;
-  }
-}
-
-/* Step list: the current step (data-step on the track) opens and lights up. */
-.step-item {
-  opacity: 0.38;
-  border-color: var(--color-line);
-  transition:
-    opacity 400ms ease,
-    border-color 400ms ease;
-}
-.step-text {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 500ms var(--ease-out-quint);
-}
-[data-step='0'] .step-item[data-i='0'],
-[data-step='1'] .step-item[data-i='1'],
-[data-step='2'] .step-item[data-i='2'],
-[data-step='3'] .step-item[data-i='3'] {
-  opacity: 1;
-  border-color: var(--color-volt);
-}
-[data-step='0'] .step-item[data-i='0'] .step-text,
-[data-step='1'] .step-item[data-i='1'] .step-text,
-[data-step='2'] .step-item[data-i='2'] .step-text,
-[data-step='3'] .step-item[data-i='3'] .step-text {
-  grid-template-rows: 1fr;
-}
-.progress-fill {
-  transform: scaleY(var(--p, 0));
-  transform-origin: top;
-}
-
-/* FAQ accordion: the plus turns into a minus. */
+/* FAQ accordion: the plus turns into a cross. */
 details[open] .faq-plus {
   rotate: 45deg;
 }
@@ -240,19 +206,11 @@ details[open] .faq-plus {
     transform: none;
   }
   .marquee-track,
-  .frost-pulse,
-  .circuit-svg .flow {
+  .drift {
     animation: none;
   }
-  .step-item {
-    opacity: 1;
-  }
-  .step-text {
-    grid-template-rows: 1fr;
+  .lift {
     transition: none;
-  }
-  .circuit-stage {
-    padding-block: 3rem;
   }
 }
 
@@ -264,5 +222,128 @@ details[open] .faq-plus {
   }
   .reveal-wipe > * {
     clip-path: none;
+  }
+}
+
+/* Hero entrance: each word rises in on load (CSS only, no JS needed). */
+@keyframes hero-in {
+  from {
+    translate: 0 1.1rem;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+.hero-in {
+  animation: hero-in 900ms var(--ease-out-quint) both;
+}
+
+/* Rotating text ring on the seal. */
+@keyframes seal-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+.seal {
+  animation: seal-turn 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .seal {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Page-wide scroll effects (see ScrollFx.tsx). All of them are gated by
+ * `no-preference`, and ScrollFx writes nothing under reduced motion.
+ * ------------------------------------------------------------------------- */
+.scroll-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 3px;
+  background: var(--color-leaf);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll-p, 0));
+  pointer-events: none;
+}
+
+/* The header pill stays fixed at the top and follows the page while scrolling. */
+
+/* Back-to-top button wrapped in a progress ring. */
+.to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 6rem;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  color: var(--color-cream);
+  background:
+    linear-gradient(var(--color-chestnut-2), var(--color-chestnut-2)) padding-box,
+    conic-gradient(var(--color-leaf) calc(var(--scroll-p, 0) * 360deg), rgb(255 255 255 / 0.16) 0)
+      border-box;
+  border: 3px solid transparent;
+  opacity: 0;
+  translate: 0 1rem;
+  pointer-events: none;
+  transition:
+    opacity 300ms ease,
+    translate 400ms var(--ease-out-quint);
+}
+html[data-scrolled='true'] .to-top {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+@media (min-width: 1024px) {
+  .to-top {
+    bottom: 1.5rem;
+    right: 1.5rem;
+  }
+}
+
+/* Manifesto: each word lights up as you scroll through the paragraph. */
+.scrub[data-scrub='on'] .scrub-word {
+  opacity: clamp(0.2, calc(0.2 + (var(--p, 0) * var(--n) * 1.15 - var(--i)) * 0.8), 1);
+  transition: opacity 120ms linear;
+}
+
+/* Product cards: pointer-driven 3D tilt with a sheen (fine pointers only). */
+.tilt-sheen {
+  display: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tilt-stage {
+    perspective: 900px;
+  }
+  .tilt {
+    position: relative;
+    border-radius: 1.5rem;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 300ms var(--ease-out-quint);
+    will-change: transform;
+  }
+  .tilt-sheen {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: 1.5rem;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      circle at var(--mx, 50%) var(--my, 50%),
+      rgb(255 255 255 / 0.22),
+      transparent 55%
+    );
+    transition: opacity 300ms ease;
+  }
+  .tilt:hover .tilt-sheen {
+    opacity: 1;
   }
 }

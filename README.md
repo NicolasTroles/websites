@@ -1,6 +1,6 @@
-# Donizete — Assistência Técnica
+# Castanha Brasil — Assistência Técnica
 
-Site institucional one-page do **Donizete**, assistência técnica de refrigeração e máquinas
+Site institucional one-page do **Castanha Brasil**, assistência técnica de refrigeração e máquinas
 residencial: geladeira, freezer, máquina de lavar, secadora de roupa e micro-ondas.
 
 Next.js 16 (App Router) + TypeScript + Tailwind 4 + three.js. Conteúdo em português do Brasil,

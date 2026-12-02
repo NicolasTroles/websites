@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '@/lib/useParallax';
-import { CircuitGraphic } from './CircuitGraphic';
 
 function supportsWebGL() {
   try {
     const probe = document.createElement('canvas');
-    const ctx = probe.getContext('webgl2');
+    const ctx = probe.getContext('webgl2') ?? probe.getContext('webgl');
     if (!ctx) return false;
     ctx.getExtension('WEBGL_lose_context')?.loseContext();
     return true;
@@ -17,17 +16,20 @@ function supportsWebGL() {
 }
 
 /**
- * Backdrop of the circuit track: a three.js refrigeration circuit (see
- * lib/coolingScene.ts). It is a layer, not content:
- *  - the SVG circuit below is always rendered, so the section is complete with
- *    reduced motion, without WebGL, or before the chunk arrives;
- *  - three.js is fetched with import() only when the track gets close to the
- *    viewport, so it never competes with the hero (LCP);
+ * Backdrop of the dark chestnut band. Interchangeable three.js scenes:
+ *  - 'dust' (default): a cloud of flour dust that gathers into a nut (lib/dustScene.ts);
+ *  - 'jar': flour poured into a glass jar (lib/flourScene.ts), kept for later;
+ *  - 'nuts': the rotating cluster of nuts (lib/nutScene.ts), kept for later.
+ * Switch with e.g. <Scene variant="jar" />. It is a layer, not content:
+ *  - the flat gradient below always renders, so the section is
+ *    complete with reduced motion, without WebGL, or before the chunk arrives;
+ *  - three.js is fetched with import() only when the band gets close to the
+ *    viewport, and never takes part in the LCP (the hero text paints first);
  *  - the canvas fades in after its first frame.
  *
  * Must live inside an element marked `data-scene-track`.
  */
-export function Scene() {
+export function Scene({ variant = 'dust' }: { variant?: 'dust' | 'jar' | 'nuts' }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [live, setLive] = useState(false);
@@ -46,16 +48,22 @@ export function Scene() {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         loader.disconnect();
-        import('@/lib/coolingScene')
-          .then(({ mountCoolingScene }) => {
+        const load =
+          variant === 'nuts'
+            ? import('@/lib/nutScene').then((m) => m.mountNutScene)
+            : variant === 'jar'
+              ? import('@/lib/flourScene').then((m) => m.mountFlourScene)
+              : import('@/lib/dustScene').then((m) => m.mountDustScene);
+        load
+          .then((mount) => {
             if (disposed) return;
-            handle = mountCoolingScene(canvas, { track, onReady: () => setLive(true) });
+            handle = mount(canvas, { track, onReady: () => setLive(true) });
           })
           .catch(() => {
-            // Chunk failed to load: the SVG fallback simply stays.
+            // Chunk failed to load: the static fallback simply stays.
           });
       },
-      { rootMargin: '800px 0px' },
+      { rootMargin: '600px 0px' },
     );
     loader.observe(track);
 
@@ -64,25 +72,20 @@ export function Scene() {
       loader.disconnect();
       handle?.dispose();
     };
-  }, []);
+  }, [variant]);
 
   return (
-    <div
-      ref={wrapRef}
-      aria-hidden="true"
-      className="absolute inset-0 overflow-hidden max-lg:opacity-70"
-    >
-      {/* Fallback: the flat circuit, with a slow flow animation. */}
-      <div
-        className={`absolute inset-0 flex items-center justify-center transition-opacity duration-700 lg:justify-end lg:pr-[4%] ${live ? 'opacity-0' : 'opacity-100'}`}
-      >
-        <CircuitGraphic className="w-[92vw] max-w-3xl max-lg:-translate-y-[10%] lg:w-[52vw]" />
+    <div ref={wrapRef} aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {/* The stage is sticky so the nuts stay on screen while the band scrolls past. */}
+      <div className="sticky top-0 h-svh w-full overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_35%,rgb(141_198_63/0.14),transparent_55%),radial-gradient(ellipse_at_15%_85%,rgb(224_161_58/0.12),transparent_50%)]" />
+        {/* Veil: keeps the headline and body copy readable over the nuts. */}
+        <div className="from-chestnut/85 via-chestnut/45 max-lg:from-chestnut/70 max-lg:via-chestnut/60 absolute inset-0 z-10 bg-gradient-to-r to-transparent" />
+        <canvas
+          ref={canvasRef}
+          className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ${live ? 'opacity-100' : 'opacity-0'}`}
+        />
       </div>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_50%,rgb(134_214_247/0.08),transparent_55%)]" />
-      <canvas
-        ref={canvasRef}
-        className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ${live ? 'opacity-100' : 'opacity-0'}`}
-      />
     </div>
   );
 }

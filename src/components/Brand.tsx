@@ -1,30 +1,45 @@
 import { site } from '@/config/site.config';
 
-/** The lightning bolt from the client's sign, drawn in code. Decorative. */
-export function Bolt({ className = 'h-5 w-5' }: { className?: string }) {
+/** A pair of nuts, echoing the acorns on the shop's logo. Decorative. */
+export function NutMark({ className = 'h-6 w-6' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={`fill-current ${className}`} aria-hidden="true">
-      <path d="M13.4 1.5 4.6 13.6h6l-1.2 8.9 9-12.4h-6.2l1.2-8.6Z" />
+    <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">
+      <path
+        d="M9.5 9.5c-3.8 1.3-5.7 5.2-4.4 9.3 1.2 3.7 4.9 5.9 8.4 4.7 3.4-1.2 5.1-5 4-8.8-1.1-3.5-4.5-6.4-8-5.2Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M18.5 10.5c3.1-.9 6.5 1 7.7 4.4 1.3 3.7-.3 7.4-3.4 8.5-3.1 1.1-6.4-.9-7.6-4.4"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M10 9.8c.5-2.6 2-4.4 4.3-5.2M20.2 10.4c.2-2 1.2-3.6 3-4.6"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
 
 /**
- * Wordmark drawn in code. TODO: swap for the client's real logo file
- * (the 3D orange lettering with the bolt underline) when a high-resolution
+ * Wordmark drawn in code. TODO: swap for the client's real logo file (the
+ * round chestnut-brown seal with the green ring) when a high-resolution
  * version arrives.
  */
 export function Brand({ className = '' }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <span className="bg-volt text-ink grid h-9 w-9 shrink-0 place-items-center rounded-xl">
-        <Bolt className="h-5 w-5" />
+      <span className="bg-chestnut-2 text-leaf ring-leaf grid h-10 w-10 shrink-0 place-items-center rounded-full ring-2">
+        <NutMark className="h-6 w-6" />
       </span>
       <span className="flex flex-col leading-none">
-        <span className="display text-volt text-[1.55rem] tracking-[-0.04em]">{site.brand}</span>
-        <span className="tag text-mute mt-1 text-[0.58rem] tracking-[0.16em]">
-          Assistência técnica
-        </span>
+        <span className="display text-cream text-[1.3rem] tracking-[-0.01em]">{site.brand}</span>
+        <span className="tag text-leaf mt-1 text-[0.56rem] tracking-[0.2em]">Granel &amp; Cia</span>
       </span>
     </span>
   );

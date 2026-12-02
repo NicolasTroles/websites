@@ -5,7 +5,7 @@ import { WhatsAppIcon } from './Brand';
 /** Fixed contact bar on small screens — WhatsApp is the main channel. */
 export function Actions() {
   return (
-    <div className="border-line bg-ink/90 fixed inset-x-0 bottom-0 z-40 border-t px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
+    <div className="border-line bg-chestnut/90 fixed inset-x-0 bottom-0 z-40 border-t px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
       <div className="flex gap-3">
         <a
           href={site.phoneHref}
@@ -18,10 +18,10 @@ export function Actions() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-volt text-ink inline-flex min-h-12 flex-[2] items-center justify-center gap-2 rounded-full font-semibold"
+          className="bg-leaf text-chestnut inline-flex min-h-12 flex-[2] items-center justify-center gap-2 rounded-full font-bold"
         >
           <WhatsAppIcon />
-          Pedir orçamento
+          Chamar no WhatsApp
           <span className="sr-only"> no WhatsApp (abre em nova aba)</span>
         </a>
       </div>
