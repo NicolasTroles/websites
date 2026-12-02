@@ -5,7 +5,7 @@ export function Header() {
   return (
     <header className="border-line bg-ink/80 fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
-        <a href="#topo" aria-label="Nicolini Auto Center — início">
+        <a href="#topo" aria-label="Nicolini Auto Center, página inicial">
           <Brand />
         </a>
 

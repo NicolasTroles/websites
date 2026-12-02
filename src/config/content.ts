@@ -24,7 +24,7 @@ export const restorationSteps: RestorationStep[] = [
     id: 'desempeno',
     title: 'Desempeno e solda',
     kicker: 'Passo 02',
-    text: 'A roda volta à geometria certa. Trincas e partes quebradas são soldadas quando o reparo é viável — a roda deixa de vibrar e de perder pressão.',
+    text: 'A roda volta à geometria certa. Trincas e partes quebradas são soldadas quando o reparo é viável, e a roda deixa de vibrar e de perder pressão.',
   },
   {
     id: 'preparacao',
@@ -59,6 +59,12 @@ export type Service = {
   points: string[];
   /** Layout hint for the bento grid. */
   featured?: boolean;
+  /** Illustrated card in the "other services" section (wheels have their own sections). */
+  art?: 'alignment' | 'suspension' | 'brakes' | 'oil' | 'tires';
+  /** Warning signs that tell the driver it is time for this service. */
+  signs?: string[];
+  /** What the shop actually does. */
+  does?: string[];
 };
 
 export const services: Service[] = [
@@ -80,30 +86,88 @@ export const services: Service[] = [
     title: 'Alinhamento e balanceamento',
     text: 'Geometria correta para o carro andar reto, gastar menos pneu e não vibrar no volante.',
     points: ['Alinhamento', 'Balanceamento', 'Geometria'],
+    art: 'alignment',
+    signs: [
+      'O carro puxa para um lado em reta',
+      'Volante torto ou vibrando',
+      'Pneus gastando de um lado só',
+      'Depois de bater em buraco ou meio-fio',
+    ],
+    does: [
+      'Alinhamento da geometria das rodas',
+      'Balanceamento das rodas',
+      'Conferência do desgaste dos pneus',
+    ],
   },
   {
     id: 'suspensao',
     title: 'Suspensão em geral',
     text: 'Barulho em buraco, carro puxando ou “mole” nas curvas? Revisamos e trocamos o que estiver gasto.',
     points: ['Revisão', 'Troca de peças'],
+    art: 'suspension',
+    signs: [
+      'Barulho ou batida em buracos e lombadas',
+      'Carro “mole”, balançando ou afundando',
+      'Puxa ou inclina muito nas curvas',
+      'Pneus com desgaste irregular',
+    ],
+    does: [
+      'Revisão de amortecedores, molas e buchas',
+      'Revisão de pivôs, terminais e bandejas',
+      'Troca das peças que estiverem gastas',
+    ],
   },
   {
     id: 'freios',
     title: 'Freios',
     text: 'Revisão e manutenção do sistema de freios, porque esse é o item que não pode ficar para depois.',
     points: ['Revisão', 'Manutenção'],
+    art: 'brakes',
+    signs: [
+      'Chiado ou rangido ao frear',
+      'Pedal baixo, mole ou que afunda',
+      'Carro puxa ou vibra na frenagem',
+      'Luz de freio acesa no painel',
+    ],
+    does: [
+      'Revisão de pastilhas, discos e fluido',
+      'Manutenção e troca do que estiver gasto',
+      'Teste para confirmar que a frenagem está firme',
+    ],
   },
   {
     id: 'oleo',
     title: 'Troca de óleo e filtro',
     text: 'Óleo e filtro trocados no mesmo lugar em que você já deixa o carro para o resto.',
     points: ['Óleo do motor', 'Filtro'],
+    art: 'oil',
+    signs: [
+      'Chegou o prazo ou a quilometragem do manual',
+      'Luz do óleo acesa no painel',
+      'Motor mais barulhento que o normal',
+    ],
+    does: [
+      'Troca do óleo do motor',
+      'Troca do filtro',
+      'Óleo conforme a indicação do manual do seu carro',
+    ],
   },
   {
     id: 'rodas-pneus',
     title: 'Rodas novas e pneus',
     text: 'Também vendemos rodas e pneus. Chame no WhatsApp com o modelo e o aro que você procura.',
     points: ['Rodas novas', 'Pneus'],
+    art: 'tires',
+    signs: [
+      'Pneu careca, com bolhas ou cortes',
+      'Roda empenada ou trincada sem conserto',
+      'Vontade de mudar o visual do carro',
+    ],
+    does: [
+      'Venda de rodas novas',
+      'Venda de pneus',
+      'Indicação do modelo e do aro certos para o seu carro',
+    ],
   },
 ];
 
@@ -156,5 +220,92 @@ export const faqs: Faq[] = [
   {
     q: 'Vocês vendem rodas e pneus?',
     a: 'Sim. Trabalhamos com rodas novas e pneus além dos serviços. Fale no WhatsApp com o modelo do carro e o aro desejado.',
+  },
+];
+
+export type BeforeAfter = {
+  id: string;
+  title: string;
+  text: string;
+  before: string;
+  after: string;
+  alt: string;
+  /** Large tile in the grid. */
+  featured?: boolean;
+};
+
+// Real before/after photos supplied by the client (each file is one half of a
+// stacked phone photo, cropped and compressed to WebP).
+export const results: BeforeAfter[] = [
+  {
+    id: 'bmw-prata',
+    title: 'Prata marcada de meio-fio',
+    text: 'Lascas e raspões no aro somem e a roda volta ao prata uniforme.',
+    before: '/resultados/bmw-prata-antes.webp',
+    after: '/resultados/bmw-prata-depois.webp',
+    alt: 'Roda de liga prata de carro BMW',
+    featured: true,
+  },
+  {
+    id: 'liga-diamantada',
+    title: 'Raspões e tinta descascada',
+    text: 'O aro volta liso e a face recebe o acabamento diamantado.',
+    before: '/resultados/liga-diamantada-antes.webp',
+    after: '/resultados/liga-diamantada-depois.webp',
+    alt: 'Roda de liga cinza com raios em V e face diamantada',
+    featured: true,
+  },
+  {
+    id: 'bmw-grafite',
+    title: 'Grafite com aro lascado',
+    text: 'O aro lascado e descascado é recuperado, com os raios diamantados.',
+    before: '/resultados/bmw-grafite-antes.webp',
+    after: '/resultados/bmw-grafite-depois.webp',
+    alt: 'Roda de liga grafite de carro BMW com raios diamantados',
+  },
+  {
+    id: 'fiat-preta',
+    title: 'Preta com face diamantada',
+    text: 'Pintura gasta e raios opacos viram preto brilhante, com a face usinada de novo.',
+    before: '/resultados/fiat-preta-antes.webp',
+    after: '/resultados/fiat-preta-depois.webp',
+    alt: 'Roda de liga preta com face diamantada, de carro Fiat',
+  },
+  {
+    id: 'roda-prata',
+    title: 'Amassada e suja',
+    text: 'Aro deformado e coberto de sujeira volta redondo e prata.',
+    before: '/resultados/roda-prata-antes.webp',
+    after: '/resultados/roda-prata-depois.webp',
+    alt: 'Roda de liga prata de quatro furos',
+  },
+];
+
+export type ShopVideo = {
+  id: string;
+  title: string;
+  text: string;
+  src: string;
+  poster: string;
+  label: string;
+};
+
+// Short muted loops from the shop (720x1280, H.264, no audio).
+export const videos: ShopVideo[] = [
+  {
+    id: 'solda',
+    title: 'Solda e lixamento',
+    text: 'Da roda suja e deformada até a roda lisa: solda TIG, lixamento e acabamento.',
+    src: '/videos/restauracao-solda.mp4',
+    poster: '/videos/restauracao-solda.webp',
+    label: 'Vídeo: roda de liga sendo soldada, lixada e finalizada na oficina',
+  },
+  {
+    id: 'pintura',
+    title: 'Pintura e diamantação',
+    text: 'Primer, pintura na pistola, a roda no torno e o brilho final da face diamantada.',
+    src: '/videos/pintura-diamantacao.mp4',
+    poster: '/videos/pintura-diamantacao.webp',
+    label: 'Vídeo: roda sendo pintada, diamantada no torno e finalizada',
   },
 ];

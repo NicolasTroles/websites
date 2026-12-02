@@ -1,6 +1,6 @@
 # Nicolini Auto Center
 
-Site institucional one-page da **Nicolini Auto Center** (Bairro Alto, Curitiba) — conserto e
+Site institucional one-page da **Nicolini Auto Center** (Bairro Alto, Curitiba): conserto e
 diamantação de rodas de liga e de ferro, suspensão, freios, troca de óleo e alinhamento.
 
 Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS 4 · React 19 · three.js (WebGL).
@@ -29,7 +29,7 @@ o JSON-LD, o sitemap e o `llms.txt`.
 
 ## Pendências com o cliente
 
-- Logo em alta resolução (hoje o wordmark é desenhado em código — `src/components/Brand.tsx`).
+- Logo em alta resolução (hoje o wordmark é desenhado em código, em `src/components/Brand.tsx`).
 - Fotos reais: fachada, rodas antes/depois.
 - Horário de funcionamento completo (só se sabe que abre às 08h).
 - Confirmar se jateamento e pintura são feitos na casa (passo 03 da restauração).

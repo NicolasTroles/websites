@@ -265,3 +265,17 @@
     margin-top: 0;
   }
 }
+
+/* Before/after compare slider: --pos is set inline by BeforeAfter. */
+.compare-before {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+.compare-handle {
+  left: var(--pos);
+  transform: translateX(-50%);
+}
+.compare input[type='range']:focus-visible ~ .compare-handle,
+.compare:has(input:focus-visible) .compare-handle > span {
+  outline: 3px solid var(--color-chrome);
+  outline-offset: 3px;
+}

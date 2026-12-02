@@ -33,7 +33,7 @@ export const site = {
   // TODO: confirm with client — the Google card only showed "abre às 08:00".
   // Closing time and days of the week are unknown, so no schema.org
   // openingHours is published and the page asks people to confirm by WhatsApp.
-  openingHours: 'Abertura às 08h — confirme dias e horário de fechamento pelo WhatsApp',
+  openingHours: 'Abre às 08h. Confirme os dias e o horário de fechamento pelo WhatsApp',
 
   // Google Business at the time of the research (2026-11-30).
   rating: { value: '4,6', count: 133 },
@@ -75,8 +75,9 @@ export const mapsEmbedUrl = `https://www.google.com/maps?q=${mapsQuery}&output=e
 
 export const navLinks = [
   { href: '#restauracao', label: 'Restauração' },
-  { href: '#diamantacao', label: 'Diamantação' },
   { href: '#servicos', label: 'Serviços' },
+  { href: '#resultados', label: 'Resultados' },
+  { href: '#diamantacao', label: 'Diamantação' },
   { href: '#contato', label: 'Contato' },
 ] as const;
 

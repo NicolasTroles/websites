@@ -1,17 +1,6 @@
-import { ArrowUpRight, Check } from 'lucide-react';
-import {
-  diamondFacts,
-  diamondLimits,
-  faqs,
-  restorationSteps,
-  services,
-  wheelTypes,
-} from '@/config/content';
-import { whatsappUrl } from '@/config/site.config';
-import { WhatsAppIcon } from './Brand';
+import { diamondFacts, diamondLimits, faqs, restorationSteps, wheelTypes } from '@/config/content';
 import { Reveal } from './Reveal';
 import { Scene } from './Scene';
-import { WheelGraphic } from './WheelGraphic';
 import { ScrollTrack } from './ScrollTrack';
 
 /** Ember ticker between the hero and the restoration scene. */
@@ -73,8 +62,7 @@ export function Restoration() {
             </div>
 
             <p className="text-dim mt-auto hidden pt-6 text-sm lg:block">
-              Role a página: a roda é restaurada conforme você desce — e volta a ficar estragada se
-              você sobe.
+              Role a página para restaurar a roda. Se você subir, ela volta a ficar estragada.
             </p>
           </div>
 
@@ -109,7 +97,7 @@ export function Diamond() {
             <p className="text-paper-mute mt-6 max-w-lg text-lg leading-relaxed">
               Diamantar é usinar a face da roda de liga em um torno, com uma ferramenta de ponta de
               diamante. O resultado é um alumínio liso, de reflexo espelhado, que contrasta com o
-              fundo pintado — o acabamento das rodas esportivas.
+              fundo pintado, como nas rodas esportivas.
             </p>
           </Reveal>
 
@@ -153,90 +141,6 @@ export function Diamond() {
             ))}
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/** Bento grid: the wheel service is the big tile, the others follow. */
-export function Services() {
-  return (
-    <section id="servicos" aria-labelledby="servicos-title" className="bg-steel py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <Reveal variant="face">
-          <p className="eyebrow text-ember">Serviços</p>
-          <h2 id="servicos-title" className="display mt-3 max-w-3xl text-[clamp(2.6rem,6vw,5rem)]">
-            Rodas são o forte. O carro inteiro é o serviço.
-          </h2>
-        </Reveal>
-
-        <ul className="mt-14 grid gap-4 md:grid-cols-6">
-          {services.map((service, i) => (
-            <li
-              key={service.id}
-              className={
-                service.featured
-                  ? 'md:col-span-6 lg:col-span-4 lg:row-span-2'
-                  : i === 1
-                    ? 'md:col-span-3 lg:col-span-2'
-                    : i >= 5
-                      ? 'md:col-span-3 lg:col-span-3'
-                      : 'md:col-span-3 lg:col-span-2'
-              }
-            >
-              <Reveal delay={(i % 3) * 80} className="h-full [&>*]:h-full">
-                <article
-                  className={`border-line group hover:border-ember/60 relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 transition-colors ${
-                    service.featured
-                      ? 'from-steel-lift to-ink bg-linear-to-br lg:p-10'
-                      : 'bg-ink/60'
-                  }`}
-                >
-                  <p className="text-ember text-xs font-semibold tracking-widest">
-                    {String(i + 1).padStart(2, '0')}
-                  </p>
-                  <h3
-                    className={`display mt-3 ${service.featured ? 'text-4xl sm:text-6xl' : 'text-3xl'}`}
-                  >
-                    {service.title}
-                  </h3>
-                  <p
-                    className={`text-mute mt-4 leading-relaxed ${service.featured ? 'max-w-lg text-lg' : ''}`}
-                  >
-                    {service.text}
-                  </p>
-                  <ul className="mt-6 flex flex-wrap gap-2">
-                    {service.points.map((point) => (
-                      <li
-                        key={point}
-                        className="border-line-bright text-chrome inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm"
-                      >
-                        <Check className="text-ember h-3.5 w-3.5" aria-hidden="true" />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                  {service.featured && (
-                    <WheelGraphic className="pointer-events-none absolute -right-20 -bottom-20 h-80 w-80 opacity-20" />
-                  )}
-                  {service.featured && (
-                    <a
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-ember mt-auto inline-flex items-center gap-2 pt-10 font-semibold"
-                    >
-                      <WhatsAppIcon className="h-4.5 w-4.5" />
-                      Mande uma foto da sua roda
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      <span className="sr-only"> (abre em nova aba)</span>
-                    </a>
-                  )}
-                </article>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
