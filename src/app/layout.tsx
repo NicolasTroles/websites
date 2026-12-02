@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Big_Shoulders, Hanken_Grotesk } from 'next/font/google';
-import { faqs, services } from '@/config/content';
-import { mapsUrl, site } from '@/config/site.config';
+import { Analytics } from '@/components/Analytics';
+import { services } from '@/config/content';
+import { gtmId, mapsUrl, site } from '@/config/site.config';
 import './globals.css';
 
 // Condensed industrial display face — stamped-steel feel, like wheel markings.
@@ -89,17 +90,6 @@ const jsonLd = {
   },
 };
 
-// Same text as the visible FAQ — Google requires FAQ markup to match the page.
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.q,
-    acceptedAnswer: { '@type': 'Answer', text: faq.a },
-  })),
-};
-
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="pt-BR" className={`${shoulders.variable} ${hanken.variable} antialiased`}>
@@ -111,14 +101,20 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           Pular para o conteúdo
         </a>
         {children}
+        <Analytics />
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         <script
           type="application/ld+json"
           // JSON-LD built from our own config — no user input reaches it.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, '\\u003c') }}
         />
       </body>
     </html>

@@ -33,4 +33,3 @@ o JSON-LD, o sitemap e o `llms.txt`.
 - Fotos reais: fachada, rodas antes/depois.
 - Horário de funcionamento completo (só se sabe que abre às 08h).
 - Confirmar se jateamento e pintura são feitos na casa (passo 03 da restauração).
-- Domínio definitivo (`site.seo.url`).

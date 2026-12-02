@@ -43,10 +43,9 @@ export const site = {
   },
 
   seo: {
-    // TODO: replace with the real domain after the first deploy.
-    url: 'https://nicolini-auto-center.vercel.app',
+    url: 'https://nicoliniautocenter.com.br',
     // Date of the last real content change (used by sitemap.xml).
-    lastModified: '2026-11-30',
+    lastModified: '2026-12-01',
     locale: 'pt_BR',
     title: 'Nicolini Auto Center | Conserto e diamantação de rodas em Curitiba',
     description:
@@ -66,6 +65,9 @@ export const site = {
 } as const;
 
 export const fullAddress = `${site.address.street} - ${site.address.district}, ${site.address.city} - ${site.address.state}, ${site.address.postalCode}`;
+
+/** Google Tag Manager container. */
+export const gtmId = 'GTM-N5V3HWJX';
 
 export const whatsappUrl = `https://api.whatsapp.com/send?phone=${site.whatsapp}&text=${encodeURIComponent(site.whatsappMessage)}`;
 

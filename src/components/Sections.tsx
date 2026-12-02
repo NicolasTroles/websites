@@ -32,12 +32,12 @@ export function Restoration() {
         <div className="restoration-stage relative isolate overflow-hidden">
           <Scene />
 
-          <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-start px-4 pt-24 pb-6 max-lg:pb-28 sm:px-8 lg:justify-center lg:pt-16">
+          <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-start px-4 pt-24 pb-6 max-lg:pb-28 sm:px-8 lg:justify-center lg:pt-[max(7rem,15svh)]">
             <div className="max-w-md max-lg:mt-[36svh] lg:mt-0">
               <p className="eyebrow text-ember">Restauração de rodas</p>
               <h2
                 id="restauracao-title"
-                className="display mt-3 text-[clamp(2.4rem,6vw,4.6rem)] max-lg:text-[1.9rem]"
+                className="display mt-3 text-[clamp(2.2rem,min(6vw,9.5svh),4.6rem)] max-lg:text-[1.9rem]"
               >
                 Do estrago ao espelho
               </h2>

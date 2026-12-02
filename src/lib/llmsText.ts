@@ -1,5 +1,6 @@
 import { diamondFacts, diamondLimits, faqs, restorationSteps, services } from '@/config/content';
 import { fullAddress, site, whatsappUrl } from '@/config/site.config';
+import { careTips, decision, guide, guideFaqs, guidePath, signs } from '@/config/wheel-guide';
 
 const { url } = site.seo;
 
@@ -29,6 +30,7 @@ export function buildLlmsTxt() {
     '',
     '## Páginas',
     '',
+    `- [Conserto de rodas de liga leve e de ferro em Curitiba](${url}${guidePath}): sinais de que a roda precisa de conserto, conserto ou troca, cuidados e perguntas frequentes.`,
     `- [Restauração de rodas, passo a passo](${url}/#restauracao): diagnóstico, desempeno e solda, preparação e pintura, diamantação.`,
     `- [Resultados: antes e depois de rodas](${url}/#resultados): fotos reais de rodas recuperadas.`,
     `- [Vídeos da oficina](${url}/#oficina): solda, pintura e diamantação de rodas.`,
@@ -74,5 +76,28 @@ export function buildLlmsFull() {
     '## Perguntas frequentes',
     '',
     ...faqs.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
+    `## ${guide.h1}`,
+    '',
+    `Página completa: ${url}${guidePath}`,
+    '',
+    guide.lead,
+    '',
+    '### Sinais de que a roda precisa de conserto',
+    '',
+    ...signs.flatMap((s) => [`- ${s.title}: ${s.text}`]),
+    '',
+    `### ${decision.title}`,
+    '',
+    `Em geral tem conserto: ${decision.repair.items.join('; ')}.`,
+    '',
+    `Pode ser melhor trocar: ${decision.replace.items.join('; ')}.`,
+    '',
+    '### Cuidados com as rodas',
+    '',
+    ...careTips.flatMap((t) => [`- ${t.title}: ${t.text}`]),
+    '',
+    '### Perguntas frequentes sobre conserto de rodas',
+    '',
+    ...guideFaqs.flatMap((f) => [`#### ${f.q}`, '', f.a, '']),
   ].join('\n');
 }

@@ -1,11 +1,12 @@
 import { navLinks, whatsappUrl } from '@/config/site.config';
 import { Brand, WhatsAppIcon } from './Brand';
 
-export function Header() {
+/** `home` is the path back to the one-page site; on the home itself it stays empty so anchors work in place. */
+export function Header({ home = '' }: { home?: string }) {
   return (
     <header className="border-line bg-ink/80 fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
-        <a href="#topo" aria-label="Nicolini Auto Center, página inicial">
+        <a href={home || '#topo'} aria-label="Nicolini Auto Center, página inicial">
           <Brand />
         </a>
 
@@ -14,7 +15,7 @@ export function Header() {
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
-                  href={link.href}
+                  href={`${home}${link.href}`}
                   className="text-mute hover:text-chrome text-sm font-medium tracking-wide transition-colors"
                 >
                   {link.label}

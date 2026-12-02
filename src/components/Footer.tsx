@@ -1,7 +1,7 @@
 import { developer, developerWhatsappUrl, navLinks, site } from '@/config/site.config';
 import { Brand } from './Brand';
 
-export function Footer() {
+export function Footer({ home = '' }: { home?: string }) {
   return (
     <footer className="border-line bg-ink border-t pt-16 pb-28 lg:pb-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
@@ -19,7 +19,7 @@ export function Footer() {
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={`${home}${link.href}`}
                     className="text-mute hover:text-chrome inline-flex min-h-11 items-center transition-colors"
                   >
                     {link.label}
