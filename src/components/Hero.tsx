@@ -1,13 +1,11 @@
 import { ArrowDown } from 'lucide-react';
+import Image from 'next/image';
 import { site, whatsappUrl } from '@/config/site.config';
 import { Stars, WhatsAppIcon } from './Brand';
-import { Parallax } from './Parallax';
-import { WheelGraphic } from './WheelGraphic';
 
 /**
- * Type-led hero. The giant flat wheel and the outlined word are two parallax
- * layers moving at different speeds; the 3D wheel waits further down so this
- * section paints first (LCP is the headline text, never the canvas).
+ * Photo-led hero: a diamond-cut wheel on the right, text over the dark left.
+ * The 3D wheel waits further down so this section paints first.
  */
 export function Hero() {
   return (
@@ -16,25 +14,17 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-svh items-center overflow-hidden pt-[clamp(5rem,11svh,7rem)] pb-[clamp(5.5rem,9svh,6rem)] lg:pb-[clamp(2rem,6svh,5rem)]"
     >
-      {/* Layer 1 — outlined word, slides sideways slowly */}
-      <Parallax speed={0.12} mode="x" className="absolute inset-x-0 top-[14%] -z-10">
-        <p
-          aria-hidden="true"
-          className="display text-outline -ml-4 text-[34vw] leading-none whitespace-nowrap select-none"
-        >
-          Rodas
-        </p>
-      </Parallax>
-
-      {/* Layer 2 — big wheel, drifts and turns with the scroll */}
-      <Parallax
-        speed={0.3}
-        mode="spin"
-        className="absolute top-1/2 -right-[28vmin] -z-10 h-[88vmin] w-[88vmin] -translate-y-1/2 opacity-90 max-lg:-right-[38vmin] max-lg:opacity-45"
-      >
-        <WheelGraphic className="h-full w-full" />
-      </Parallax>
-      <div className="from-ink via-ink/70 pointer-events-none absolute inset-0 -z-10 bg-linear-to-r to-transparent" />
+      {/* Full-bleed photo: wheel sits on the right, the dark left half carries the text */}
+      <Image
+        src="/hero/roda-diamantada.webp"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover object-[78%_center] max-lg:opacity-55"
+      />
+      <div className="from-ink via-ink/75 max-lg:via-ink/60 pointer-events-none absolute inset-0 -z-10 bg-linear-to-r to-transparent" />
+      <div className="from-ink pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-linear-to-t to-transparent" />
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
         <p className="eyebrow text-ember">
