@@ -39,11 +39,20 @@ export const metadata: Metadata = {
     siteName: site.brandFull,
     title: site.seo.title,
     description: site.seo.description,
+    images: [
+      {
+        url: '/brand/og.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Roda de liga diamantada em uma oficina escura, com o nome Nicolini Auto Center, conserto e diamantação de rodas no Bairro Alto, Curitiba',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: site.seo.title,
     description: site.seo.description,
+    images: ['/brand/og.jpg'],
   },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
@@ -62,6 +71,7 @@ const jsonLd = {
   description: site.seo.description,
   url: site.seo.url,
   telephone: `+${site.whatsapp}`,
+  image: `${site.seo.url}/brand/og.jpg`,
   hasMap: mapsUrl,
   areaServed: site.areaServed,
   address: {
