@@ -110,7 +110,7 @@ export default function WheelRepairPage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-ember text-ink hover:bg-ember-soft inline-flex min-h-13 items-center gap-2.5 rounded-full px-7 font-semibold transition-colors"
+                  className="bg-accent text-ink hover:bg-accent-soft inline-flex min-h-13 items-center gap-2.5 rounded-full px-7 font-semibold transition-colors"
                 >
                   <WhatsAppIcon />
                   Pedir orçamento no WhatsApp
@@ -152,7 +152,7 @@ export default function WheelRepairPage() {
         <section aria-labelledby="sinais-title" className="bg-paper text-paper-ink py-24 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <Reveal variant="face">
-              <p className="eyebrow text-ember-deep">Diagnóstico</p>
+              <p className="eyebrow text-accent-deep">Diagnóstico</p>
               <h2
                 id="sinais-title"
                 className="display mt-3 max-w-3xl text-[clamp(2.2rem,5vw,4rem)]"
@@ -201,7 +201,7 @@ export default function WheelRepairPage() {
         <section aria-labelledby="servicos-guia-title" className="bg-steel py-24 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <Reveal variant="face">
-              <p className="eyebrow text-ember">Serviços</p>
+              <p className="eyebrow text-accent">Serviços</p>
               <h2
                 id="servicos-guia-title"
                 className="display mt-3 max-w-3xl text-[clamp(2.2rem,5vw,4rem)]"
@@ -220,7 +220,7 @@ export default function WheelRepairPage() {
                         href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-ember mt-auto inline-flex items-center gap-2 pt-6 font-semibold"
+                        className="text-accent mt-auto inline-flex items-center gap-2 pt-6 font-semibold"
                       >
                         Pedir orçamento
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -253,7 +253,7 @@ export default function WheelRepairPage() {
                     {decision.repair.items.map((item) => (
                       <li key={item} className="flex gap-3 leading-snug">
                         <Check
-                          className="text-ember-deep mt-0.5 h-5 w-5 shrink-0"
+                          className="text-accent-deep mt-0.5 h-5 w-5 shrink-0"
                           aria-hidden="true"
                         />
                         {item}
@@ -268,7 +268,7 @@ export default function WheelRepairPage() {
                   <ul className="mt-5 space-y-3">
                     {decision.replace.items.map((item) => (
                       <li key={item} className="flex gap-3 leading-snug">
-                        <X className="text-ember mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                        <X className="text-accent mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
                         {item}
                       </li>
                     ))}
@@ -286,7 +286,7 @@ export default function WheelRepairPage() {
         <section aria-labelledby="cuidados-title" className="bg-ink py-24 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <Reveal variant="face">
-              <p className="eyebrow text-ember">Cuidados</p>
+              <p className="eyebrow text-accent">Cuidados</p>
               <h2
                 id="cuidados-title"
                 className="display mt-3 max-w-3xl text-[clamp(2.2rem,5vw,4rem)]"
@@ -299,7 +299,7 @@ export default function WheelRepairPage() {
                 <li key={tip.title}>
                   <Reveal delay={(i % 2) * 70}>
                     <div className="flex gap-5">
-                      <span className="text-ember display text-4xl leading-none">
+                      <span className="text-accent display text-4xl leading-none">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <div>
@@ -362,7 +362,7 @@ export default function WheelRepairPage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-ember text-ink hover:bg-ember-soft inline-flex min-h-14 items-center gap-2.5 rounded-full px-8 text-lg font-semibold transition-colors"
+                  className="bg-accent text-ink hover:bg-accent-soft inline-flex min-h-14 items-center gap-2.5 rounded-full px-8 text-lg font-semibold transition-colors"
                 >
                   <WhatsAppIcon className="h-6 w-6" />
                   Chamar no WhatsApp

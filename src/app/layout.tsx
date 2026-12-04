@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     description: site.seo.description,
     images: [
       {
-        url: '/brand/og.jpg',
+        url: '/brand/og-azul.jpg',
         width: 1200,
         height: 630,
         alt: 'Roda de liga diamantada em uma oficina escura, com o nome Nicolini Auto Center, conserto e diamantação de rodas no Bairro Alto, Curitiba',
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: site.seo.title,
     description: site.seo.description,
-    images: ['/brand/og.jpg'],
+    images: ['/brand/og-azul.jpg'],
   },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
@@ -70,7 +70,7 @@ const jsonLd = {
   description: site.seo.description,
   url: site.seo.url,
   telephone: `+${site.whatsapp}`,
-  image: `${site.seo.url}/brand/og.jpg`,
+  image: `${site.seo.url}/brand/og-azul.jpg`,
   hasMap: mapsUrl,
   areaServed: site.areaServed,
   address: {
@@ -113,7 +113,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className="min-h-dvh">
         <a
           href="#conteudo"
-          className="bg-ember text-ink sr-only z-100 rounded-full px-5 py-3 font-semibold focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+          className="bg-accent text-ink sr-only z-100 rounded-full px-5 py-3 font-semibold focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
         >
           Pular para o conteúdo
         </a>

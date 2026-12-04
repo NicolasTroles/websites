@@ -49,7 +49,7 @@ export function BeforeAfter({ before, after, alt, title, priority, sizes }: Befo
       <span className="bg-ink/80 text-chrome absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-semibold tracking-widest uppercase backdrop-blur-sm">
         Antes
       </span>
-      <span className="bg-ember text-ink absolute top-3 right-3 rounded-full px-3 py-1 text-xs font-semibold tracking-widest uppercase">
+      <span className="bg-accent text-ink absolute top-3 right-3 rounded-full px-3 py-1 text-xs font-semibold tracking-widest uppercase">
         Depois
       </span>
 
@@ -57,7 +57,7 @@ export function BeforeAfter({ before, after, alt, title, priority, sizes }: Befo
         aria-hidden="true"
         className="compare-handle pointer-events-none absolute inset-y-0 w-0.5 bg-white/90"
       >
-        <span className="bg-ember text-ink absolute top-1/2 left-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full shadow-lg ring-4 ring-black/30">
+        <span className="bg-accent text-ink absolute top-1/2 left-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full shadow-lg ring-4 ring-black/30">
           <svg
             viewBox="0 0 24 24"
             className="h-5 w-5"

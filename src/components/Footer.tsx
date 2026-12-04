@@ -42,7 +42,7 @@ export function Footer({ home = '' }: { home?: string }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Falar com ${developer.name} no WhatsApp`}
-              className="text-chrome hover:text-ember decoration-line-bright font-medium underline underline-offset-4 transition-colors"
+              className="text-chrome hover:text-accent decoration-line-bright font-medium underline underline-offset-4 transition-colors"
             >
               {developer.name}
             </a>

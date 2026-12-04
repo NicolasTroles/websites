@@ -29,7 +29,7 @@ export function Header({ home = '' }: { home?: string }) {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-ember text-ink hover:bg-ember-soft inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors"
+          className="bg-accent text-ink hover:bg-accent-soft inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors"
         >
           <WhatsAppIcon className="h-4.5 w-4.5" />
           <span className="max-sm:hidden">Orçamento no WhatsApp</span>

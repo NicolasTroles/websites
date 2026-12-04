@@ -7,7 +7,7 @@ import { ScrollTrack } from './ScrollTrack';
 export function Marquee() {
   const items = [...wheelTypes, ...wheelTypes];
   return (
-    <div className="bg-ember text-ink overflow-hidden py-3.5" aria-hidden="true">
+    <div className="bg-accent text-ink overflow-hidden py-3.5" aria-hidden="true">
       <div className="marquee-track flex w-max gap-10 whitespace-nowrap">
         {items.map((item, i) => (
           <span key={i} className="display flex items-center gap-10 text-2xl">
@@ -34,7 +34,7 @@ export function Restoration() {
 
           <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-start px-4 pt-24 pb-6 max-lg:pb-28 sm:px-8 lg:justify-center lg:pt-[max(7rem,15svh)]">
             <div className="max-w-md max-lg:mt-[36svh] lg:mt-0">
-              <p className="eyebrow text-ember">Restauração de rodas</p>
+              <p className="eyebrow text-accent">Restauração de rodas</p>
               <h2
                 id="restauracao-title"
                 className="display mt-3 text-[clamp(2.2rem,min(6vw,9.5svh),4.6rem)] max-lg:text-[1.9rem]"
@@ -46,7 +46,7 @@ export function Restoration() {
                 {restorationSteps.map((step, i) => (
                   <li key={step.id} data-i={i} className="step-item border-line border-l-2 pl-5">
                     <p className="flex items-baseline gap-3">
-                      <span className="text-ember text-xs font-semibold tracking-widest">
+                      <span className="text-accent text-xs font-semibold tracking-widest">
                         {step.kicker}
                       </span>
                       <span className="display text-xl lg:text-3xl">{step.title}</span>
@@ -71,7 +71,7 @@ export function Restoration() {
             aria-hidden="true"
             className="bg-line absolute top-0 right-0 hidden h-full w-0.5 sm:block"
           >
-            <div className="progress-fill bg-ember h-full w-full origin-top" />
+            <div className="progress-fill bg-accent h-full w-full origin-top" />
           </div>
         </div>
       </ScrollTrack>
@@ -90,7 +90,7 @@ export function Diamond() {
       <div className="mx-auto grid max-w-7xl gap-16 px-4 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
           <Reveal variant="face">
-            <p className="eyebrow text-ember-deep">Diamantação</p>
+            <p className="eyebrow text-accent-deep">Diamantação</p>
             <h2 id="diamantacao-title" className="display mt-3 text-[clamp(2.6rem,6vw,5rem)]">
               O brilho que só o diamante dá
             </h2>
@@ -114,7 +114,7 @@ export function Diamond() {
 
           <Reveal>
             <p className="bg-paper-ink text-chrome mt-10 rounded-2xl p-6 leading-relaxed">
-              <strong className="text-ember">Antes de diamantar, a gente avalia.</strong>{' '}
+              <strong className="text-accent">Antes de diamantar, a gente avalia.</strong>{' '}
               {diamondLimits}
             </p>
           </Reveal>

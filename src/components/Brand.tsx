@@ -11,7 +11,7 @@ export function Brand({ className = '' }: { className?: string }) {
       <WheelGraphic className="h-10 w-10 shrink-0" simple />
       <span className="flex flex-col leading-none">
         <span className="display text-chrome text-[1.65rem] tracking-[0.04em]">{site.brand}</span>
-        <span className="eyebrow text-ember mt-0.5 text-[0.625rem] tracking-[0.34em]">
+        <span className="eyebrow text-accent mt-0.5 text-[0.625rem] tracking-[0.34em]">
           Auto Center
         </span>
       </span>

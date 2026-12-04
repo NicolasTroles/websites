@@ -16,7 +16,7 @@ export function Hero() {
     >
       {/* Full-bleed photo: wheel sits on the right, the dark left half carries the text */}
       <Image
-        src="/hero/roda-diamantada.webp"
+        src="/hero/roda-diamantada-azul.webp"
         alt=""
         fill
         priority
@@ -27,7 +27,7 @@ export function Hero() {
       <div className="from-ink pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-linear-to-t to-transparent" />
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
-        <p className="eyebrow text-ember">
+        <p className="eyebrow text-accent">
           Centro automotivo · {site.address.district}, {site.address.city}
         </p>
 
@@ -36,7 +36,7 @@ export function Hero() {
           className="display mt-[2.2svh] max-w-4xl text-[clamp(2.5rem,min(10.5vw,12.5svh),9rem)]"
         >
           Roda torta, riscada ou oxidada?
-          <span className="text-ember block">A gente recupera.</span>
+          <span className="text-accent block">A gente recupera.</span>
         </h1>
 
         <p className="text-mute mt-[2.6svh] max-w-xl text-base leading-relaxed sm:text-lg">
@@ -51,7 +51,7 @@ export function Hero() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-ember text-ink hover:bg-ember-soft inline-flex min-h-13 items-center gap-2.5 rounded-full px-7 font-semibold transition-colors"
+            className="bg-accent text-ink hover:bg-accent-soft inline-flex min-h-13 items-center gap-2.5 rounded-full px-7 font-semibold transition-colors"
           >
             <WhatsAppIcon />
             Pedir orçamento no WhatsApp

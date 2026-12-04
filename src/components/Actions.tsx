@@ -18,7 +18,7 @@ export function Actions() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-ember text-ink inline-flex min-h-12 flex-[2] items-center justify-center gap-2 rounded-full font-semibold"
+          className="bg-accent text-ink inline-flex min-h-12 flex-[2] items-center justify-center gap-2 rounded-full font-semibold"
         >
           <WhatsAppIcon />
           Orçamento

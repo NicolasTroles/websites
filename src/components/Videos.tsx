@@ -8,7 +8,7 @@ export function Videos() {
     <section id="oficina" aria-labelledby="oficina-title" className="bg-ink py-24 sm:py-32">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-8 lg:grid-cols-[1fr_auto]">
         <Reveal variant="face">
-          <p className="eyebrow text-ember">Na oficina</p>
+          <p className="eyebrow text-accent">Na oficina</p>
           <h2 id="oficina-title" className="display mt-3 max-w-xl text-[clamp(2.6rem,6vw,5rem)]">
             Dá para ver o trabalho sendo feito
           </h2>

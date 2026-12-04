@@ -9,7 +9,7 @@ export function Contact() {
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-8 lg:grid-cols-2">
         <div>
           <Reveal variant="face">
-            <p className="eyebrow text-ember">Contato</p>
+            <p className="eyebrow text-accent">Contato</p>
             <h2 id="contato-title" className="display mt-3 text-[clamp(2.6rem,6vw,5rem)]">
               Manda uma foto da roda
             </h2>
@@ -24,7 +24,7 @@ export function Contact() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-ember text-ink hover:bg-ember-soft mt-8 inline-flex min-h-14 items-center gap-2.5 rounded-full px-8 text-lg font-semibold transition-colors"
+              className="bg-accent text-ink hover:bg-accent-soft mt-8 inline-flex min-h-14 items-center gap-2.5 rounded-full px-8 text-lg font-semibold transition-colors"
             >
               <WhatsAppIcon className="h-6 w-6" />
               Chamar no WhatsApp
@@ -33,7 +33,7 @@ export function Contact() {
 
             <ul className="mt-10 space-y-5">
               <li className="flex gap-4">
-                <MapPin className="text-ember mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
+                <MapPin className="text-accent mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
                 <span>
                   <span className="block font-semibold">{site.address.street}</span>
                   <span className="text-mute">
@@ -43,13 +43,13 @@ export function Contact() {
                 </span>
               </li>
               <li className="flex gap-4">
-                <Phone className="text-ember mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
+                <Phone className="text-accent mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
                 <a href={site.phoneHref} className="font-semibold hover:underline">
                   {site.phone}
                 </a>
               </li>
               <li className="flex gap-4">
-                <Clock className="text-ember mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
+                <Clock className="text-accent mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
                 <ul className="text-mute">
                   {site.openingHours.map((h) => (
                     <li key={h.label}>
@@ -60,7 +60,7 @@ export function Contact() {
                 </ul>
               </li>
               <li className="flex gap-4">
-                <InstagramIcon className="text-ember mt-1 h-5 w-5 shrink-0" />
+                <InstagramIcon className="text-accent mt-1 h-5 w-5 shrink-0" />
                 <a
                   href={site.socialLinks.instagram}
                   target="_blank"
@@ -77,7 +77,7 @@ export function Contact() {
               href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="border-line-bright hover:border-ember mt-8 inline-flex items-center gap-3 rounded-2xl border px-5 py-4 transition-colors"
+              className="border-line-bright hover:border-accent mt-8 inline-flex items-center gap-3 rounded-2xl border px-5 py-4 transition-colors"
             >
               <span className="text-sm">
                 <strong className="text-chrome">Bem avaliado no Google</strong>

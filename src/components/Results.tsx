@@ -8,7 +8,7 @@ export function Results() {
     <section id="resultados" aria-labelledby="resultados-title" className="bg-steel py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <Reveal variant="face">
-          <p className="eyebrow text-ember">Resultados</p>
+          <p className="eyebrow text-accent">Resultados</p>
           <h2
             id="resultados-title"
             className="display mt-3 max-w-3xl text-[clamp(2.6rem,6vw,5rem)]"
