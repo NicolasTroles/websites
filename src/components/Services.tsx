@@ -31,24 +31,26 @@ export function Services() {
           </p>
         </Reveal>
 
-        <ul className="mt-14 grid gap-5 md:grid-cols-2">
+        <ul className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">
           {items.map((service, i) => (
             <li
               key={service.id}
-              className={i === items.length - 1 && items.length % 2 === 1 ? 'md:col-span-2' : ''}
+              className={`min-w-0 ${i === items.length - 1 && items.length % 2 === 1 ? 'md:col-span-2' : ''}`}
             >
               <Reveal delay={(i % 2) * 80} className="h-full [&>*]:h-full">
                 <article className="border-paper-line bg-chrome flex h-full flex-col overflow-hidden rounded-3xl border">
                   <div className="bg-paper-deep text-paper-ink flex items-center justify-between gap-6 px-7 py-6">
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-accent-deep text-xs font-semibold tracking-widest">
                         {String(i + 1).padStart(2, '0')}
                       </p>
-                      <h3 className="display mt-2 text-3xl sm:text-4xl">{service.title}</h3>
+                      <h3 className="display mt-2 text-xl min-[360px]:text-2xl min-[420px]:text-3xl sm:text-4xl">
+                        {service.title}
+                      </h3>
                     </div>
                     <ServiceArt
                       kind={service.art!}
-                      className="h-24 w-32 shrink-0 sm:h-28 sm:w-36"
+                      className="h-16 w-16 shrink-0 min-[360px]:h-20 min-[360px]:w-24 min-[420px]:h-24 min-[420px]:w-32 sm:h-28 sm:w-36"
                     />
                   </div>
 
