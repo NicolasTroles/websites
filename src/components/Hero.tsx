@@ -1,7 +1,7 @@
 import { ArrowDown } from 'lucide-react';
 import Image from 'next/image';
-import { site, whatsappUrl } from '@/config/site.config';
-import { Stars, WhatsAppIcon } from './Brand';
+import { mapsUrl, site, whatsappUrl } from '@/config/site.config';
+import { WhatsAppIcon } from './Brand';
 
 /**
  * Photo-led hero: a diamond-cut wheel on the right, text over the dark left.
@@ -66,12 +66,16 @@ export function Hero() {
           </a>
         </div>
 
-        <p className="text-mute mt-[3.4svh] flex items-center gap-3 text-sm">
-          <Stars className="text-ember" />
-          <span>
-            <strong className="text-chrome">{site.rating.value}</strong> no Google ·{' '}
-            {site.rating.count} avaliações
-          </span>
+        <p className="text-mute mt-[3.4svh] text-sm">
+          <a
+            href={mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-chrome underline-offset-4 hover:underline"
+          >
+            Bem avaliado no Google
+            <span className="sr-only"> (abre em nova aba)</span>
+          </a>
         </p>
       </div>
     </section>

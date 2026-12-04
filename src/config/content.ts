@@ -24,7 +24,7 @@ export const restorationSteps: RestorationStep[] = [
     id: 'desempeno',
     title: 'Desempeno e solda',
     kicker: 'Passo 02',
-    text: 'A roda volta à geometria certa. Trincas e partes quebradas são soldadas quando o reparo é viável, e a roda deixa de vibrar e de perder pressão.',
+    text: 'A roda volta à geometria certa. Trincas e partes quebradas são soldadas quando o reparo é viável.',
   },
   {
     id: 'preparacao',
@@ -203,7 +203,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Roda de ferro tem conserto?',
-    a: 'Em geral, sim. O ferro aceita bem o desempeno de empenos e amassados. Avaliamos cada roda e dizemos se o reparo compensa e é seguro.',
+    a: 'Em geral, sim. Avaliamos cada roda e dizemos se o reparo compensa e é seguro.',
   },
   {
     q: 'Vocês consertam roda de moto?',

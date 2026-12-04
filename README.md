@@ -31,5 +31,4 @@ o JSON-LD, o sitemap e o `llms.txt`.
 
 - Logo em alta resolução (hoje o wordmark é desenhado em código, em `src/components/Brand.tsx`).
 - Fotos reais: fachada, rodas antes/depois.
-- Horário de funcionamento completo (só se sabe que abre às 08h).
 - Confirmar se jateamento e pintura são feitos na casa (passo 03 da restauração).

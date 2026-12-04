@@ -87,7 +87,7 @@ export const terms = {
 export const repairServices = [
   {
     title: 'Desempeno de rodas',
-    text: 'Corrige o empeno do aro para a roda girar reta, sem vibrar e sem perder pressão. Serve para rodas de liga leve e de ferro.',
+    text: 'Corrige o empeno do aro para a roda girar reta. Serve para rodas de liga leve e de ferro.',
   },
   {
     title: 'Solda de trincas',
@@ -103,7 +103,7 @@ export const repairServices = [
   },
   {
     title: 'Conserto de rodas de ferro',
-    text: 'O ferro aceita bem o desempeno de empenos e amassados. Avaliamos cada roda e dizemos se o reparo compensa.',
+    text: 'Avaliamos cada roda de ferro e dizemos se o reparo compensa.',
   },
   {
     title: 'Conserto de rodas de moto',

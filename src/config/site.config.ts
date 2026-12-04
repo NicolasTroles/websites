@@ -30,13 +30,17 @@ export const site = {
     country: 'BR',
   },
 
-  // TODO: confirm with client — the Google card only showed "abre às 08:00".
-  // Closing time and days of the week are unknown, so no schema.org
-  // openingHours is published and the page asks people to confirm by WhatsApp.
-  openingHours: 'Abre às 08h. Confirme os dias e o horário de fechamento pelo WhatsApp',
-
-  // Google Business at the time of the research (2026-11-30).
-  rating: { value: '4,6', count: 133 },
+  // Continuous hours, no lunch break. `days` uses schema.org day names.
+  openingHours: [
+    {
+      label: 'Segunda a sexta',
+      days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '08:05',
+      closes: '18:00',
+    },
+    { label: 'Sábado', days: ['Saturday'], opens: '08:30', closes: '11:30' },
+    { label: 'Domingo', days: [], opens: '', closes: '' },
+  ] as { label: string; days: string[]; opens: string; closes: string }[],
 
   socialLinks: {
     instagram: 'https://www.instagram.com/nicoliniautocenter/',

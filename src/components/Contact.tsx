@@ -1,6 +1,6 @@
 import { Clock, MapPin, Phone } from 'lucide-react';
 import { fullAddress, mapsEmbedUrl, mapsUrl, site, whatsappUrl } from '@/config/site.config';
-import { InstagramIcon, Stars, WhatsAppIcon } from './Brand';
+import { InstagramIcon, WhatsAppIcon } from './Brand';
 import { Reveal } from './Reveal';
 
 export function Contact() {
@@ -50,7 +50,14 @@ export function Contact() {
               </li>
               <li className="flex gap-4">
                 <Clock className="text-ember mt-1 h-5 w-5 shrink-0" aria-hidden="true" />
-                <span className="text-mute">{site.openingHours}</span>
+                <ul className="text-mute">
+                  {site.openingHours.map((h) => (
+                    <li key={h.label}>
+                      {h.label}: {h.opens ? `${h.opens} às ${h.closes}` : 'Fechada'}
+                    </li>
+                  ))}
+                  <li className="text-chrome font-medium">Não fechamos para o almoço</li>
+                </ul>
               </li>
               <li className="flex gap-4">
                 <InstagramIcon className="text-ember mt-1 h-5 w-5 shrink-0" />
@@ -72,10 +79,8 @@ export function Contact() {
               rel="noopener noreferrer"
               className="border-line-bright hover:border-ember mt-8 inline-flex items-center gap-3 rounded-2xl border px-5 py-4 transition-colors"
             >
-              <Stars className="text-ember" />
               <span className="text-sm">
-                <strong className="text-chrome">{site.rating.value}</strong> no Google ·{' '}
-                {site.rating.count} avaliações
+                <strong className="text-chrome">Bem avaliado no Google</strong>
                 <span className="text-mute block">Ver avaliações no Google Maps</span>
               </span>
               <span className="sr-only"> (abre em nova aba)</span>

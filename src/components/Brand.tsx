@@ -19,19 +19,6 @@ export function Brand({ className = '' }: { className?: string }) {
   );
 }
 
-/** Five filled stars, decorative — the rating is always spelled out in text next to it. */
-export function Stars({ className = '' }: { className?: string }) {
-  return (
-    <span className={`inline-flex gap-0.5 ${className}`} aria-hidden="true">
-      {Array.from({ length: 5 }, (_, i) => (
-        <svg key={i} viewBox="0 0 20 20" className="h-4 w-4 fill-current">
-          <path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z" />
-        </svg>
-      ))}
-    </span>
-  );
-}
-
 /** lucide no longer ships brand marks, so these two are drawn here. Decorative. */
 export function WhatsAppIcon({ className = 'h-5 w-5' }: { className?: string }) {
   return (

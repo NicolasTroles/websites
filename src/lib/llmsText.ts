@@ -1,5 +1,5 @@
 import { diamondFacts, diamondLimits, faqs, restorationSteps, services } from '@/config/content';
-import { fullAddress, site, whatsappUrl } from '@/config/site.config';
+import { fullAddress, mapsUrl, site, whatsappUrl } from '@/config/site.config';
 import { careTips, decision, guide, guideFaqs, guidePath, signs } from '@/config/wheel-guide';
 
 const { url } = site.seo;
@@ -13,10 +13,12 @@ const header = [
   '',
   `- Endereço: ${fullAddress}.`,
   `- Área de atuação: ${site.areaServed}.`,
-  `- Horário: ${site.openingHours}.`,
+  `- Horário (sem fechar para o almoço): ${site.openingHours
+    .map((h) => `${h.label} ${h.opens ? `${h.opens} às ${h.closes}` : 'fechada'}`)
+    .join('; ')}.`,
   `- Telefone/WhatsApp: ${site.phone} (${whatsappUrl})`,
   `- Instagram: ${site.socialLinks.instagram}`,
-  `- Avaliação no Google: ${site.rating.value} (${site.rating.count} avaliações).`,
+  `- Bem avaliado no Google: ${mapsUrl}`,
 ];
 
 /** /llms.txt — short index per llmstxt.org: H1, summary, link lists. */

@@ -60,8 +60,7 @@ export const metadata: Metadata = {
 
 // AutoRepair matches the Google Business category (oficina mecânica). No
 // aggregateRating on purpose: Google treats ratings a business publishes about
-// itself as self-serving and ignores them. No openingHours until the client
-// confirms the real schedule.
+// itself as self-serving and ignores them.
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'AutoRepair',
@@ -82,6 +81,14 @@ const jsonLd = {
     postalCode: site.address.postalCode,
     addressCountry: site.address.country,
   },
+  openingHoursSpecification: site.openingHours
+    .filter((h) => h.days.length > 0)
+    .map((h) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: h.days,
+      opens: h.opens,
+      closes: h.closes,
+    })),
   sameAs: [site.socialLinks.instagram],
   slogan: site.tagline,
   hasOfferCatalog: {
