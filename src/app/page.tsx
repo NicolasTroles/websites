@@ -1,4 +1,5 @@
 import { Actions } from '@/components/Actions';
+import { Bodywork } from '@/components/Bodywork';
 import { Contact } from '@/components/Contact';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
@@ -13,6 +14,7 @@ export default function Home() {
       <main id="conteudo">
         <Hero />
         <Services />
+        <Bodywork />
         <Products />
         <Process />
         <Results />

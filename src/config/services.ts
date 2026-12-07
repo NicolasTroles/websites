@@ -531,3 +531,52 @@ export const productBrand = {
     'Restaurax (revitalizador de plásticos)',
   ],
 } as const;
+
+/* ---- funilaria e martelinho de ouro: sem tabela de valores, só avaliação presencial ---- */
+
+export type BodyworkService = {
+  id: 'funilaria' | 'martelinho';
+  name: string;
+  summary: string;
+  signs: string[];
+  does: string[];
+};
+
+// TODO: confirm with client: exact scope of the bodywork (painting included or not).
+export const bodywork: readonly BodyworkService[] = [
+  {
+    id: 'funilaria',
+    name: 'Funilaria',
+    summary:
+      'Reparo de lataria para devolver a forma e o acabamento da peça depois de uma batida ou de um amassado maior.',
+    signs: [
+      'Amassado profundo ou que pegou o vinco da peça',
+      'Lataria torta depois de uma batida',
+      'Pintura trincada ou descascando na região do dano',
+    ],
+    does: [
+      'Desamassamento e alinhamento da lataria',
+      'Correção de vincos e linhas da peça',
+      'Acabamento para receber o retoque',
+    ],
+  },
+  {
+    id: 'martelinho',
+    name: 'Martelinho de ouro',
+    summary:
+      'Técnica que tira amassados pelo lado de dentro da peça, sem lixar e sem repintar, quando a pintura continua inteira.',
+    signs: [
+      'Amassado de granizo',
+      'Batida de porta ou de carrinho de mercado',
+      'Amassado pequeno e sem risco na pintura',
+    ],
+    does: [
+      'Remoção do amassado sem repintura',
+      'Mantém a pintura original do carro',
+      'Serviço mais rápido que a funilaria tradicional',
+    ],
+  },
+];
+
+export const bodyworkWhatsappMessage = (name: string) =>
+  `✨ Olá! Vim pelo site da *ANG Estética Automotiva*.\n\n⚙️ *Serviço de interesse:* ${name}\n➡️ *Modelo e ano do carro:* \n\nGostaria de marcar uma avaliação presencial. Obrigado! ✅`;

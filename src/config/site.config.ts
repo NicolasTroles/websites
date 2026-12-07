@@ -85,6 +85,7 @@ export const site = {
 
 export const navLinks = [
   { label: 'Serviços', href: '#servicos' },
+  { label: 'Funilaria', href: '#funilaria' },
   { label: 'Processo', href: '#processo' },
   { label: 'Resultados', href: '#resultados' },
   { label: 'Avaliações', href: '#avaliacoes' },

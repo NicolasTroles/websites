@@ -1,5 +1,12 @@
 import { fullAddress, site, whatsappUrl } from '@/config/site.config';
-import { brl, glossary, productBrand, serviceGroups, serviceItems } from '@/config/services';
+import {
+  bodywork,
+  brl,
+  glossary,
+  productBrand,
+  serviceGroups,
+  serviceItems,
+} from '@/config/services';
 
 const { url } = site.seo;
 
@@ -36,6 +43,13 @@ export function buildLlmsTxt() {
         .map((i) => `- [${i.name}](${url}/#servicos): ${i.summary} (${priceText(i)})`),
       '',
     ]),
+    '## Funilaria e martelinho de ouro',
+    '',
+    ...bodywork.map(
+      (b) =>
+        `- [${b.name}](${url}/#funilaria): ${b.summary} Sem tabela de valores, a avaliação é presencial.`,
+    ),
+    '',
     '## Documentação completa',
     '',
     `- [Detalhes de cada serviço, etapa por etapa](${url}/llms-full.txt): o que está incluso, como é feito e para quem é indicado.`,
@@ -77,6 +91,20 @@ export function buildLlmsFull() {
           `**Indicado para:** ${i.idealFor}`,
           '',
         ]),
+    ]),
+    '## Funilaria e martelinho de ouro',
+    '',
+    ...bodywork.flatMap((b) => [
+      `### ${b.name}`,
+      '',
+      b.summary,
+      '',
+      `Quando procurar: ${b.signs.join('; ')}.`,
+      '',
+      `O que fazemos: ${b.does.join('; ')}.`,
+      '',
+      'A avaliação é presencial: o cliente leva o carro à oficina para ver o que dá para fazer.',
+      '',
     ]),
     '## Dúvidas frequentes',
     '',
