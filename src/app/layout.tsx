@@ -32,13 +32,20 @@ export const metadata: Metadata = {
     siteName: site.brandFull,
     title: site.seo.title,
     description: site.seo.description,
-    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: `Logotipo da ${site.brandFull}` }],
+    images: [
+      {
+        url: '/og-lixamento.jpg',
+        width: 1200,
+        height: 630,
+        alt: `${site.brandFull}: logotipo e lixadeira sobre piso de tacos`,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: site.seo.title,
     description: site.seo.description,
-    images: ['/og.jpg'],
+    images: ['/og-lixamento.jpg'],
   },
   robots: { index: true, follow: true },
 };
@@ -56,7 +63,7 @@ const jsonLd = {
   name: site.brandFull,
   description: site.seo.description,
   url: site.seo.url,
-  image: `${site.seo.url}/og.jpg`,
+  image: `${site.seo.url}/og-lixamento.jpg`,
   telephone: '+5541998369412',
   email: site.email,
   founder: { '@type': 'Person', name: 'Marcos' },
