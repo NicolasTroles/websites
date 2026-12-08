@@ -44,8 +44,8 @@ export const site = {
   },
 
   seo: {
-    // TODO: confirm with client (domain not defined yet; update after deploy).
-    url: 'https://lixamentocuritiba.com.br',
+    // TODO: confirm with client (temporary Vercel domain; swap when the custom domain exists).
+    url: 'https://lixamento.vercel.app',
     // Date of the last real content change (used by sitemap.xml).
     lastModified: '2026-12-07',
     locale: 'pt_BR',
