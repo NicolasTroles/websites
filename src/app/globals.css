@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+/*
+ * Palette taken from the client's logo: espresso brown and copper, on a warm
+ * paper white. Two families (paper = light, wood = dark) and one accent.
+ * Contrast checked (AA): ink on paper 14:1, ink-soft on paper 7:1, copper on
+ * paper 5.9:1, glow on wood 7:1, paper on copper 5.9:1.
+ */
+@theme {
+  --color-paper: #f4ece0;
+  --color-paper-deep: #e8dac6;
+  --color-ink: #2a140c;
+  --color-ink-soft: #5a4236;
+  --color-wood: #1a0d07;
+  --color-wood-2: #2c150c;
+  --color-copper: #9a4a1a;
+  --color-glow: #ee9a5f;
+  --color-line: rgb(42 20 12 / 0.16);
+  --color-line-dark: rgb(244 236 224 / 0.16);
+
+  --font-display: var(--font-barlow-condensed), 'Arial Narrow', sans-serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-copper);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-glow);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- reveal (content is in the HTML; only the visual state waits) ---------- */
+.js .reveal-up,
+.js .reveal-mask {
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    clip-path 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal-up[data-shown='false'] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.js .reveal-mask[data-shown='false'] {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(24px);
+}
+.js .reveal-mask[data-shown='true'] {
+  clip-path: inset(-10% -2% -10% -2%);
+}
+
+/* ---------- marquee ---------- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+  width: max-content;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ---------- sanding process: steps follow the scroll ---------- */
+.process-step {
+  opacity: 1;
+  transition:
+    opacity 0.5s,
+    transform 0.5s;
+}
+[data-step] .process-step {
+  opacity: 0.4;
+}
+[data-step='0'] .process-step[data-i='0'],
+[data-step='1'] .process-step[data-i='1'],
+[data-step='2'] .process-step[data-i='2'],
+[data-step='all'] .process-step {
+  opacity: 1;
+}
+[data-step='0'] .process-step[data-i='0'],
+[data-step='1'] .process-step[data-i='1'],
+[data-step='2'] .process-step[data-i='2'] {
+  transform: translateX(10px);
+}
+
+/* Fallback floor when WebGL is off: worn on one side, varnished on the other,
+   the split follows --p. */
+.floor-worn,
+.floor-done {
+  background-image:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.35) 0 2px, transparent 2px 84px),
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.25) 0 2px, transparent 2px 84px),
+    repeating-linear-gradient(45deg, var(--tone-a) 0 14px, var(--tone-b) 14px 28px);
+}
+.floor-worn {
+  --tone-a: #6d6359;
+  --tone-b: #7d7368;
+}
+.floor-done {
+  --tone-a: #8a4a22;
+  --tone-b: #a35c2b;
+  clip-path: inset(0 calc((1 - var(--p, 0.55)) * 100%) 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .js .reveal-up[data-shown='false'],
+  .js .reveal-mask[data-shown='false'] {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+  .process-step {
+    transition: none;
+  }
+}
