@@ -31,11 +31,10 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 /**
  * Heavy bag hanging from a chain, lit from above like a gym at night.
  *
- * The bag is a damped pendulum. Scroll is the punch:
- *  - scrolling down lands a hit from the left, the bag swings right;
- *  - scrolling up lands a hit from the right, the bag swings left.
- * Every hit dents the leather for a moment and knocks chalk dust off the
- * side that was hit. With no scroll the bag settles into a slow idle sway.
+ * The bag is a damped pendulum. Scrolling only leans it softly (down to the
+ * right, up to the left), without moving the pendulum. A click or tap is the punch: it dents the leather
+ * for a moment and knocks chalk dust off the side that was hit. Left alone
+ * the bag settles into a slow idle sway.
  */
 
 export type BagSceneOptions = {
@@ -48,8 +47,11 @@ export type BagSceneOptions = {
 
 export type BagScene = {
   resize: (width: number, height: number) => void;
-  /** Feed the current scroll position; the scene derives direction. */
-  scroll: (y: number, heroHeight: number) => void;
+  /**
+   * Feed the current scroll position (the scene derives direction) and how
+   * far its section has travelled through the viewport, 0..1.
+   */
+  scroll: (y: number, sectionProgress: number) => void;
   /** Direct hit, side: -1 from the left, 1 from the right. */
   /** heightFrac: where it landed, 0 top of the bag to 1 bottom. */
   punch: (side: number, strength?: number, heightFrac?: number) => void;
@@ -67,7 +69,7 @@ const BAG_TOP = -1.85; // relative to the pivot
 const BAG_HEIGHT = 2.75;
 const BAG_RADIUS = 0.66;
 const GRAVITY_OVER_L = 3.2; // ω² of the pendulum, ~3.5 s period
-const SCROLL_PER_HIT = 120; // px of scroll that make one punch
+const SCROLL_LEAN = 0.05; // max lean from scrolling, in radians (about 3 degrees)
 
 function makeBagTexture(fontFamily: string): CanvasTexture {
   const w = 2048;
@@ -327,8 +329,9 @@ export function createBagScene({ canvas, lite, fontFamily }: BagSceneOptions): B
   let flash = 0;
 
   let lastScrollY: number | null = null;
-  let scrollAcc = 0;
-  let progress = 0; // 0..1 through the hero
+  let lean = 0; // soft tilt from scrolling, outside the pendulum
+  let leanTarget = 0;
+  let progress = 0; // -0.25..0.25: a short dolly while the section crosses the screen
   let camProgress = 0;
   let distScale = 1; // pulls the camera back on narrow boxes
   let viewW = 1;
@@ -385,7 +388,10 @@ export function createBagScene({ canvas, lite, fontFamily }: BagSceneOptions): B
     // Idle sway when nothing is happening.
     const idle = Math.sin(elapsed * 0.9) * 0.012;
 
-    pivot.rotation.z = angleZ + idle;
+    lean += (leanTarget - lean) * Math.min(1, dt * 3);
+    leanTarget *= Math.max(0, 1 - dt * 2.5);
+
+    pivot.rotation.z = angleZ + idle + lean;
     pivot.rotation.x = angleX;
     bagHolder.rotation.y = twist;
     const d = Math.max(-0.12, Math.min(0.12, dent * 0.05));
@@ -447,23 +453,17 @@ export function createBagScene({ canvas, lite, fontFamily }: BagSceneOptions): B
       camera.updateProjectionMatrix();
       if (!running) renderer.render(scene, camera);
     },
-    scroll(y, heroHeight) {
-      progress = Math.max(0, Math.min(1, y / Math.max(1, heroHeight)));
+    scroll(y, sectionProgress) {
+      progress = (Math.max(0, Math.min(1, sectionProgress)) - 0.5) * 0.5;
       if (lastScrollY === null) {
         lastScrollY = y;
         return;
       }
       const delta = y - lastScrollY;
       lastScrollY = y;
-      // Direction flip resets the count, so the first hit after reversing
-      // comes quickly and from the new side.
-      if (Math.sign(delta) !== Math.sign(scrollAcc)) scrollAcc = 0;
-      scrollAcc += delta;
-      if (Math.abs(scrollAcc) >= SCROLL_PER_HIT) {
-        const side = scrollAcc > 0 ? -1 : 1; // down: from the left
-        punch(side, 0.6 + Math.min(0.6, Math.abs(delta) / 120));
-        scrollAcc = 0;
-      }
+      // Scroll never touches the physics: it only sets a small lean that
+      // eases in and back out. Punches belong to the click.
+      leanTarget = Math.max(-1, Math.min(1, delta / 80)) * SCROLL_LEAN;
     },
     punch,
     screenTarget() {

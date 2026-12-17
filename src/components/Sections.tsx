@@ -86,9 +86,9 @@ export function Studio() {
         <div className="relative min-h-[560px]">
           <Parallax speed={0.06} className="absolute top-0 left-0 w-[72%]">
             <Photo
-              src="/fotos/manopla.jpg"
-              alt="Professor de camiseta vermelha segurando a manopla enquanto o aluno solta um soco, no salão do Studio Billy Boxing"
-              caption="Professor na manopla com um aluno."
+              src="/fotos/saco.jpg"
+              alt="Aluno de luva vermelha batendo no saco de pancada, no salão do Studio Billy Boxing"
+              caption="Aluno no saco de pancada."
               prompt=""
               className="aspect-[4/5]"
               sizes="(min-width: 1024px) 34vw, 72vw"
@@ -119,7 +119,7 @@ export function Trainings() {
       className="bg-navy relative overflow-hidden py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[1fr_18rem] lg:items-end">
+        <div>
           <div>
             <Round n={2} label="Treinos" dark />
             <Reveal variant="wipe">
@@ -131,16 +131,6 @@ export function Trainings() {
               </h2>
             </Reveal>
           </div>
-          <Parallax speed={-0.1} className="hidden lg:block">
-            <Photo
-              src="/fotos/saco.jpg"
-              alt="Aluno de luva vermelha batendo no saco de pancada"
-              caption="Aluno no saco de pancada."
-              prompt=""
-              className="aspect-[3/4] -rotate-2 shadow-[10px_10px_0_#cf2a2f]"
-              sizes="288px"
-            />
-          </Parallax>
         </div>
 
         {/* Fight card: one bout per line. */}

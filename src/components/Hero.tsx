@@ -1,48 +1,46 @@
-import { ArrowDown, MousePointerClick } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
+import Image from 'next/image';
 import { site, whatsappUrl } from '@/config/site.config';
 import { WhatsAppIcon } from './Brand';
 import { Parallax } from './Parallax';
-import Scene from './Scene';
 
 export function Hero() {
   return (
     <section
       id="topo"
-      className="bg-ink relative isolate overflow-hidden pt-18"
+      className="bg-ink relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-18"
       aria-labelledby="hero-title"
     >
-      {/* Spot of light from above and print texture. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_72%_18%,#1d3070_0%,transparent_70%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="halftone text-chalk/[0.07] absolute top-0 right-0 -z-10 h-2/3 w-1/2 [mask-image:linear-gradient(to_bottom_left,black,transparent_70%)]"
-      />
-
-      {/* Giant outlined word sliding against the scroll. */}
-      <Parallax
-        axis="x"
-        speed={-0.45}
-        className="pointer-events-none absolute top-[14%] -left-[6%] -z-10 select-none"
-      >
-        <p
+      {/* Full photo on phones, the right half on desktop. Slow parallax. */}
+      <div className="absolute inset-0 -z-10 lg:left-auto lg:w-[58%]">
+        <Parallax speed={0.18} className="absolute inset-x-0 -top-4 -bottom-24">
+          <Image
+            src="/fotos/banner.jpg"
+            alt="Professor do Studio Billy Boxing segurando a manopla enquanto o aluno solta um soco"
+            fill
+            priority
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            className="object-cover object-[50%_35%]"
+          />
+        </Parallax>
+        <div
           aria-hidden="true"
-          className="font-display type-outline text-chalk/[0.14] text-[38vw] leading-none whitespace-nowrap lg:text-[26vw]"
-        >
-          BOXE BOXE
-        </p>
-      </Parallax>
+          className="from-ink via-ink/75 to-ink/10 lg:via-ink/35 absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r lg:to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="from-ink/70 absolute inset-x-0 top-0 h-40 bg-gradient-to-b to-transparent"
+        />
+      </div>
 
-      <div className="mx-auto grid max-w-7xl gap-6 px-5 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
-        <div className="flex flex-col justify-center pt-10 pb-4 lg:py-20">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 items-end px-5 pb-14 lg:items-center lg:px-8 lg:py-20">
+        <div className="max-w-2xl">
           <p className="text-red-bright text-xs font-bold tracking-[0.3em] uppercase sm:text-sm">
             Treino de boxe · Desde {site.foundedYear}
           </p>
           <h1
             id="hero-title"
-            className="font-display mt-5 text-[16vw] leading-[0.88] uppercase sm:text-[11vw] lg:text-[6.8rem]"
+            className="font-display mt-5 text-[16vw] leading-[0.88] uppercase sm:text-[11vw] lg:text-[7.4rem]"
           >
             <span className="block">Guarda alta,</span>{' '}
             <span className="text-red block">queixo baixo.</span>
@@ -64,7 +62,7 @@ export function Hero() {
             </a>
             <a
               href="#horarios"
-              className="border-chalk/30 hover:border-chalk inline-flex min-h-14 items-center justify-center gap-2 border-2 px-7 font-bold tracking-wider uppercase transition-colors duration-200"
+              className="border-chalk/30 hover:border-chalk bg-ink/40 inline-flex min-h-14 items-center justify-center gap-2 border-2 px-7 font-bold tracking-wider uppercase backdrop-blur-sm transition-colors duration-200"
             >
               Ver horários
               <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -77,24 +75,7 @@ export function Hero() {
             Aceita Wellhub e Gympass a partir do plano Silver.
           </p>
         </div>
-
-        <div className="relative h-[68svh] min-h-[420px] lg:h-auto">
-          <Scene heroId="topo" />
-          <p className="text-mist/80 pointer-events-none absolute right-2 bottom-8 hidden items-center gap-2 text-xs tracking-widest uppercase lg:flex">
-            <MousePointerClick className="h-4 w-4" aria-hidden="true" />
-            Role a página ou bata com a luva
-          </p>
-        </div>
       </div>
-
-      {/* Ring ropes along the bottom edge. */}
-      <Parallax speed={0.08} className="pointer-events-none relative z-10">
-        <div aria-hidden="true" className="space-y-2 pb-2">
-          <div className="bg-red h-1.5 shadow-[0_2px_0_rgba(0,0,0,0.35)]" />
-          <div className="bg-chalk h-1.5 shadow-[0_2px_0_rgba(0,0,0,0.35)]" />
-          <div className="bg-navy-soft h-1.5 shadow-[0_2px_0_rgba(0,0,0,0.35)]" />
-        </div>
-      </Parallax>
     </section>
   );
 }

@@ -34,7 +34,7 @@ export function SceneFallback() {
  * the same without it. Runs only while on screen and with the tab visible.
  * Reduced motion draws one still frame and listens to nothing.
  */
-export default function Scene({ heroId }: { heroId: string }) {
+export default function Scene({ sectionId }: { sectionId: string }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const gloveRef = useRef<HTMLDivElement>(null);
@@ -90,7 +90,15 @@ export default function Scene({ heroId }: { heroId: string }) {
         return;
       }
 
-      const hero = document.getElementById(heroId);
+      const section = document.getElementById(sectionId);
+      // 0 when the section's top enters at the bottom of the screen, 1 when
+      // its bottom leaves at the top.
+      const sectionProgress = () => {
+        if (!section) return 0;
+        const r = section.getBoundingClientRect();
+        const vh = window.innerHeight;
+        return (vh - r.top) / (vh + r.height);
+      };
       let visible = true;
       let scrollFrame = 0;
 
@@ -103,7 +111,7 @@ export default function Scene({ heroId }: { heroId: string }) {
         if (scrollFrame) return;
         scrollFrame = requestAnimationFrame(() => {
           scrollFrame = 0;
-          bag.scroll(window.scrollY, hero?.offsetHeight ?? window.innerHeight);
+          bag.scroll(window.scrollY, sectionProgress());
         });
       };
 
@@ -142,7 +150,7 @@ export default function Scene({ heroId }: { heroId: string }) {
       document.addEventListener('visibilitychange', sync);
       box.addEventListener('pointerdown', onPointer);
 
-      bag.scroll(window.scrollY, hero?.offsetHeight ?? window.innerHeight);
+      bag.scroll(window.scrollY, sectionProgress());
       sync();
       setState('ready');
 
@@ -162,7 +170,7 @@ export default function Scene({ heroId }: { heroId: string }) {
       disposed = true;
       cleanup();
     };
-  }, [heroId]);
+  }, [sectionId]);
 
   return (
     <div ref={boxRef} aria-hidden="true" className="absolute inset-0 cursor-pointer select-none">
