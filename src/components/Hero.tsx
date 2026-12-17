@@ -1,112 +1,100 @@
-'use client';
-
-import { ChevronDown } from 'lucide-react';
-import { site } from '@/config/site.config';
-import { useParallax } from '@/lib/useParallax';
-import { BotaoTelefone, BotaoWhatsApp } from './Acoes';
-import { Foto } from './Foto';
+import { ArrowDown, MousePointerClick } from 'lucide-react';
+import { site, whatsappUrl } from '@/config/site.config';
+import { WhatsAppIcon } from './Brand';
+import { Parallax } from './Parallax';
+import Scene from './Scene';
 
 export function Hero() {
-  // A foto de fundo se move mais devagar que a página: é isso que cria a profundidade.
-  const fundo = useParallax<HTMLDivElement>(0.18);
-
   return (
     <section
       id="topo"
-      className="relative flex min-h-dvh items-center overflow-hidden"
+      className="bg-ink relative isolate overflow-hidden pt-18"
+      aria-labelledby="hero-title"
     >
-      {/* Camada 1: foto de fundo em parallax. Escala 110% para não revelar bordas. */}
+      {/* Spot of light from above and print texture. */}
       <div
-        ref={fundo.ref}
-        className="absolute inset-0 scale-110 will-change-transform"
-        style={{ transform: `translate3d(0, ${fundo.offset}px, 0) scale(1.1)` }}
-      >
-        <Foto
-          // FOTO 1 — hero
-          src="/fotos/hero.jpg"
-          guia="Foto larga e escura: terno bem cortado em um homem, ou o Carlos ajustando uma lapela. Precisa ter área escura à esquerda para o texto ficar legível."
-          alt="Homem vestindo terno sob medida ajustando a gravata em um ateliê de alfaiataria"
-          aspect="paisagem"
-          priority
-          // Ancorado à direita: em telas estreitas o crop come a lateral
-          // esquerda (que é o vazio escuro) e nunca corta o homem de terno.
-          foco="direita"
-          sizes="100vw"
-          className="h-full w-full !aspect-auto"
-        />
-      </div>
-
-      {/*
-       * Camada 2: véu de contraste.
-       *
-       * Medido sobre a foto real: a média da metade esquerda é bem escura,
-       * mas o abajur aceso cai justamente na faixa do título e derruba o
-       * contraste do dourado para ~1.3:1. Por isso o véu é forte até 55% da
-       * largura (cobrindo o abajur) e só depois abre, preservando o homem
-       * de terno e a madeira do ateliê à direita.
-       */}
-      <div
-        className="absolute inset-0 bg-gradient-to-r from-ink via-ink/92 via-55% to-transparent"
         aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_72%_18%,#1d3070_0%,transparent_70%)]"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-ink/45"
         aria-hidden="true"
+        className="halftone text-chalk/[0.07] absolute top-0 right-0 -z-10 h-2/3 w-1/2 [mask-image:linear-gradient(to_bottom_left,black,transparent_70%)]"
       />
 
-      {/* Camada 3: conteúdo. */}
-      <div
-        id="conteudo"
-        className="relative mx-auto w-full max-w-7xl px-5 pb-28 pt-28 sm:px-8"
+      {/* Giant outlined word sliding against the scroll. */}
+      <Parallax
+        axis="x"
+        speed={-0.45}
+        className="pointer-events-none absolute top-[14%] -left-[6%] -z-10 select-none"
       >
-        <div className="max-w-2xl">
-          <p className="brand-caps animate-fade-up text-[10px] text-silver sm:text-[11px]">
-            {site.marcaLoja} · {site.cidade}, {site.estado}
+        <p
+          aria-hidden="true"
+          className="font-display type-outline text-chalk/[0.14] text-[38vw] leading-none whitespace-nowrap lg:text-[26vw]"
+        >
+          BOXE BOXE
+        </p>
+      </Parallax>
+
+      <div className="mx-auto grid max-w-7xl gap-6 px-5 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
+        <div className="flex flex-col justify-center pt-10 pb-4 lg:py-20">
+          <p className="text-red-bright text-xs font-bold tracking-[0.3em] uppercase sm:text-sm">
+            Treino de boxe · Desde {site.foundedYear}
           </p>
-
           <h1
-            className="mt-7 animate-fade-up font-display text-[clamp(2.6rem,8vw,5.2rem)] font-normal leading-[0.98] text-bone"
-            style={{ animationDelay: '120ms' }}
+            id="hero-title"
+            className="font-display mt-5 text-[16vw] leading-[0.88] uppercase sm:text-[11vw] lg:text-[6.8rem]"
           >
-            O terno que
-            <br />
-            <span className="italic text-brass">veste você</span>
-            <br />
-            e mais ninguém.
+            <span className="block">Guarda alta,</span>{' '}
+            <span className="text-red block">queixo baixo.</span>
           </h1>
-
-          <div
-            className="mt-8 h-px w-24 origin-left animate-draw-line bg-brass"
-            style={{ animationDelay: '360ms' }}
-            aria-hidden="true"
-          />
-
-          <p
-            className="mt-8 max-w-prose animate-fade-up text-[17px] leading-relaxed text-silver"
-            style={{ animationDelay: '260ms' }}
-          >
-            Alfaiataria tradicional no centro de Curitiba. Ternos e camisas
-            cortados à mão sobre as suas medidas, com o cuidado de quem faz isso
-            há décadas.
+          <p className="text-mist mt-7 max-w-xl text-lg leading-relaxed">
+            Turma às 7h, às 18h e às 19h, de segunda a sexta, e personal com horário marcado. Boxe e
+            condicionamento físico com o professor do lado corrigindo a sua guarda.
           </p>
-
-          <div
-            className="mt-11 flex animate-fade-up flex-col gap-3 sm:flex-row"
-            style={{ animationDelay: '400ms' }}
-          >
-            <BotaoWhatsApp />
-            <BotaoTelefone className="hidden sm:inline-flex" />
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-red hover:bg-red-deep inline-flex min-h-14 items-center justify-center gap-3 px-7 font-bold tracking-wider uppercase transition-colors duration-200"
+            >
+              <WhatsAppIcon />
+              Marcar primeira aula
+              <span className="sr-only"> no WhatsApp (abre em nova aba)</span>
+            </a>
+            <a
+              href="#horarios"
+              className="border-chalk/30 hover:border-chalk inline-flex min-h-14 items-center justify-center gap-2 border-2 px-7 font-bold tracking-wider uppercase transition-colors duration-200"
+            >
+              Ver horários
+              <ArrowDown className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
+          <p className="text-mist mt-6 flex items-center gap-2 text-sm">
+            <span className="bg-chalk text-ink px-2 py-0.5 text-xs font-bold tracking-wider uppercase">
+              Wellhub
+            </span>
+            Aceita Wellhub e Gympass a partir do plano Silver.
+          </p>
+        </div>
+
+        <div className="relative h-[68svh] min-h-[420px] lg:h-auto">
+          <Scene heroId="topo" />
+          <p className="text-mist/80 pointer-events-none absolute right-2 bottom-8 hidden items-center gap-2 text-xs tracking-widest uppercase lg:flex">
+            <MousePointerClick className="h-4 w-4" aria-hidden="true" />
+            Role a página ou bata com a luva
+          </p>
         </div>
       </div>
 
-      <a
-        href="#oficio"
-        aria-label="Ver mais"
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-brass transition-colors hover:text-bone md:block"
-      >
-        <ChevronDown className="h-6 w-6 animate-bounce" strokeWidth={1.5} />
-      </a>
+      {/* Ring ropes along the bottom edge. */}
+      <Parallax speed={0.08} className="pointer-events-none relative z-10">
+        <div aria-hidden="true" className="space-y-2 pb-2">
+          <div className="bg-red h-1.5 shadow-[0_2px_0_rgba(0,0,0,0.35)]" />
+          <div className="bg-chalk h-1.5 shadow-[0_2px_0_rgba(0,0,0,0.35)]" />
+          <div className="bg-navy-soft h-1.5 shadow-[0_2px_0_rgba(0,0,0,0.35)]" />
+        </div>
+      </Parallax>
     </section>
   );
 }

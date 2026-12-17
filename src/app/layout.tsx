@@ -1,106 +1,116 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Playfair_Display } from 'next/font/google';
-import { site } from '@/config/site.config';
+import { Anton, Archivo } from 'next/font/google';
+import { Actions } from '@/components/Actions';
+import { Footer } from '@/components/Footer';
+import { Header } from '@/components/Header';
+import { mapsUrl, schedule, site, weekDays, whatsappUrl } from '@/config/site.config';
 import './globals.css';
 
-// display: 'swap' evita texto invisível enquanto a fonte carrega.
-const sans = Inter({
+const display = Anton({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-sans',
+  weight: '400',
+  variable: '--font-anton',
   display: 'swap',
 });
 
-const display = Playfair_Display({
+const body = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-display',
+  variable: '--font-archivo',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.seo.url),
-  title: site.seo.titulo,
-  description: site.seo.descricao,
-  keywords: [
-    'alfaiate curitiba',
-    'terno sob medida curitiba',
-    'camisa sob medida curitiba',
-    'alfaiataria centro curitiba',
-    'ajuste de terno curitiba',
-  ],
+  title: site.seo.title,
+  description: site.seo.description,
+  keywords: [...site.seo.keywords],
+  alternates: { canonical: '/' },
   openGraph: {
-    title: site.seo.titulo,
-    description: site.seo.descricao,
-    url: site.seo.url,
-    siteName: `${site.nome} ${site.sobrenomeMarca}`,
-    locale: 'pt_BR',
     type: 'website',
+    locale: site.seo.locale,
+    url: site.seo.url,
+    siteName: site.brandFull,
+    title: site.seo.title,
+    description: site.seo.description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: site.seo.title,
+    description: site.seo.description,
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0A0A0A',
+  themeColor: '#0a1229',
   width: 'device-width',
   initialScale: 1,
-  // Sem maximumScale: bloquear zoom quebra a acessibilidade.
 };
 
-/**
- * Schema.org de negócio local. É o que faz o Google exibir endereço, telefone
- * e horário direto no resultado de busca.
- */
+const dayCodes = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'] as const;
+
+// Opening hours derived from the class grid: first class to the end of the last one.
+const openingHoursSpecification = weekDays
+  .map((day, i) => ({ day, code: dayCodes[i], slots: schedule[day] }))
+  .filter((d) => d.slots.length)
+  .map((d) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: `https://schema.org/${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][dayCodes.indexOf(d.code)]}`,
+    opens: d.slots[0].time,
+    closes: '20:00',
+  }));
+
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'ClothingStore',
-  name: `${site.nome} ${site.sobrenomeMarca}`,
-  description: site.seo.descricao,
-  telephone: site.telefone,
+  '@type': 'ExerciseGym',
+  '@id': `${site.seo.url}/#business`,
+  name: site.brandFull,
+  description: site.description,
   url: site.seo.url,
+  telephone: '+5541999632728',
+  foundingDate: String(site.foundedYear),
   address: {
     '@type': 'PostalAddress',
-    streetAddress: site.endereco.logradouro,
-    addressLocality: site.endereco.cidade,
-    addressRegion: site.endereco.estado,
-    postalCode: site.endereco.cep,
-    addressCountry: 'BR',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
   },
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '09:00',
-      closes: '18:00',
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: 'Saturday',
-      opens: '09:00',
-      closes: '13:00',
-    },
+  areaServed: { '@type': 'City', name: 'Curitiba' },
+  hasMap: mapsUrl,
+  sameAs: [site.socialLinks.instagram],
+  openingHoursSpecification,
+  amenityFeature: [
+    { '@type': 'LocationFeatureSpecification', name: 'Chuveiro', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Banheiro', value: true },
   ],
+  makesOffer: ['Aulas de boxe em turma', 'Personal boxing', 'Condicionamento físico'].map(
+    (name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } }),
+  ),
+  potentialAction: { '@type': 'ContactAction', target: whatsappUrl },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="pt-BR" className={`${sans.variable} ${display.variable}`}>
-      <body className="font-sans">
+    <html lang="pt-BR" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+        />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
-        <a
-          href="#conteudo"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-bone focus:px-5 focus:py-3 focus:text-sm focus:text-ink"
-        >
-          Pular para o conteúdo
+      </head>
+      <body>
+        <a href="#conteudo" className="skip-link">
+          Ir para o conteúdo
         </a>
-        {children}
+        <Header />
+        <main id="conteudo">{children}</main>
+        <Footer />
+        <Actions />
       </body>
     </html>
   );

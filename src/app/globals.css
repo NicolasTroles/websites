@@ -1,99 +1,136 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  :root {
-    color-scheme: dark;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    /* Compensa o header fixo ao pular por âncora. */
-    scroll-padding-top: 5rem;
-  }
-
-  body {
-    /* O site abre e fecha escuro; as seções claras pintam o próprio fundo. */
-    @apply bg-ink text-bone antialiased;
-    /* Evita o scroll horizontal que o parallax pode causar em telas estreitas. */
-    overflow-x: hidden;
-  }
-
-  /*
-   * Foco visível para navegação por teclado.
-   * `outline` com currentColor funciona nos dois fundos sem precisar de
-   * variante por seção — o anel herda a cor do texto local.
-   */
-  :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
-  }
-
-  ::selection {
-    @apply bg-brass text-ink;
-  }
-}
-
-@layer utilities {
-  /* Título de seção com o espaçamento largo do letreiro da fachada. */
-  .brand-caps {
-    @apply font-sans uppercase tracking-brand;
-  }
-
-  /* Textura de tecido em CSS puro. Variante para cada fundo. */
-  .weave {
-    background-image:
-      repeating-linear-gradient(
-        45deg,
-        rgba(255, 255, 255, 0.018) 0px,
-        rgba(255, 255, 255, 0.018) 1px,
-        transparent 1px,
-        transparent 4px
-      ),
-      repeating-linear-gradient(
-        -45deg,
-        rgba(255, 255, 255, 0.018) 0px,
-        rgba(255, 255, 255, 0.018) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-  }
-
-  .weave-light {
-    background-image:
-      repeating-linear-gradient(
-        45deg,
-        rgba(42, 35, 32, 0.03) 0px,
-        rgba(42, 35, 32, 0.03) 1px,
-        transparent 1px,
-        transparent 4px
-      ),
-      repeating-linear-gradient(
-        -45deg,
-        rgba(42, 35, 32, 0.03) 0px,
-        rgba(42, 35, 32, 0.03) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-  }
-}
+@import 'tailwindcss';
 
 /*
- * Desliga todo o movimento quando o usuário pede menos animação.
- * O parallax também é desativado no JS; isto é a rede de segurança do CSS.
+ * Palette: the studio's own colours (navy shield, red ribbon, white letters on
+ * the logo), pushed toward an old fight-poster look.
+ *  - ink / navy: the dark family, used for the hero, schedule and footer.
+ *  - paper: a warm off-white, like poster stock, for the light sections.
+ *  - red: the single accent. White on red is 5.2:1 (AA). For small red text
+ *    on ink use red-bright (5.6:1); on paper use red-deep (6.1:1).
+ * Sharp corners everywhere: posters and ring canvas don't have radius.
  */
+@theme {
+  --color-ink: #0a1229;
+  --color-navy: #13214b;
+  --color-navy-soft: #1d3070;
+  --color-red: #cf2a2f;
+  --color-red-bright: #ff6166;
+  --color-red-deep: #a81d22;
+  --color-paper: #f2eee6;
+  --color-paper-deep: #e4ddcf;
+  --color-chalk: #ffffff;
+  --color-mist: #b9c1d9;
+  --color-ink-soft: #3d4560;
+
+  --font-display: var(--font-anton), 'Impact', sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+
+  --animate-ticker: ticker 38s linear infinite;
+
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-chalk);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-red);
+  color: var(--color-chalk);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-red-bright);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--color-red);
+  color: var(--color-chalk);
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Halftone dots, the print texture of the poster. Decorative only. */
+.halftone {
+  background-image: radial-gradient(currentColor 1px, transparent 1.6px);
+  background-size: 9px 9px;
+}
+
+/* Outlined display type used as the parallax backdrop. */
+.type-outline {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+}
+
+/* Scroll reveal: the content is in the HTML; only the visual state waits. */
+.js .reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.js .reveal-up[data-shown='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Wipe: the block is uncovered from left to right, like tape being pulled.
+   The clip goes on the children: a fully clipped target never intersects,
+   so the observer on the wrapper would never fire. */
+.js .reveal-wipe > * {
+  clip-path: inset(-25% 100% -25% 0);
+  transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.js .reveal-wipe[data-shown='true'] > * {
+  clip-path: inset(-25% 0 -25% 0);
+}
+
+.parallax-y {
+  transform: translate3d(0, var(--parallax, 0px), 0);
+  will-change: transform;
+}
+.parallax-x {
+  transform: translate3d(var(--parallax, 0px), 0, 0);
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .js .reveal-up,
+  .js .reveal-wipe > * {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+  .parallax-y,
+  .parallax-x {
+    transform: none;
+  }
+  .animate-ticker {
+    animation: none;
   }
 }
