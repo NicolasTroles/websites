@@ -1,39 +1,15 @@
-/**
- * Shield mark drawn in SVG after the studio's crest (navy shield, white
- * border, red stars). Swap for the original artwork when the client sends it.
- */
-export function Crest({ className = 'h-11 w-10' }: { className?: string }) {
+import Image from 'next/image';
+
+/** The studio's own logo, the same picture used on its Instagram profile. */
+export function Crest({ size = 44 }: { size?: number }) {
   return (
-    <svg viewBox="0 0 40 46" className={className} aria-hidden="true">
-      <path d="M20 1 38 7v15c0 12-8 19-18 23C10 41 2 34 2 22V7z" fill="#fff" />
-      <path d="M20 4.5 35 9.6V22c0 10-6.6 16-15 19.7C11.6 38 5 32 5 22V9.6z" fill="#13214b" />
-      <path d="M8 28h24v6H8z" fill="#cf2a2f" />
-      <text
-        x="20"
-        y="24"
-        textAnchor="middle"
-        fontFamily="var(--font-anton), Impact, sans-serif"
-        fontSize="10.5"
-        fill="#fff"
-      >
-        BILLY
-      </text>
-      <path
-        d="m20 11 1.1 2.3 2.5.3-1.8 1.7.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.7 2.5-.3z"
-        fill="#cf2a2f"
-      />
-      <text
-        x="20"
-        y="33"
-        textAnchor="middle"
-        fontFamily="var(--font-anton), Impact, sans-serif"
-        fontSize="5"
-        fill="#fff"
-        letterSpacing=".4"
-      >
-        BOXING
-      </text>
-    </svg>
+    <Image
+      src="/logo-billy.jpg"
+      alt=""
+      width={size}
+      height={size}
+      className="ring-chalk/20 shrink-0 rounded-full ring-2"
+    />
   );
 }
 

@@ -32,11 +32,21 @@ export const metadata: Metadata = {
     siteName: site.brandFull,
     title: site.seo.title,
     description: site.seo.description,
+    images: [
+      {
+        url: '/og-billy-boxing.jpg',
+        width: 1200,
+        height: 630,
+        type: 'image/jpeg',
+        alt: 'Studio Billy Boxing: guarda alta, queixo baixo. Professor na manopla com um aluno.',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: site.seo.title,
     description: site.seo.description,
+    images: ['/og-billy-boxing.jpg'],
   },
   robots: { index: true, follow: true },
 };
@@ -67,6 +77,8 @@ const jsonLd = {
   name: site.brandFull,
   description: site.description,
   url: site.seo.url,
+  image: `${site.seo.url}/og-billy-boxing.jpg`,
+  logo: `${site.seo.url}/logo-billy.jpg`,
   telephone: '+5541999632728',
   foundingDate: String(site.foundedYear),
   address: {
