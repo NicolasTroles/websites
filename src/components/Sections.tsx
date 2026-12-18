@@ -88,8 +88,6 @@ export function Studio() {
             <Photo
               src="/fotos/saco.jpg"
               alt="Aluno de luva vermelha batendo no saco de pancada, no salão do Studio Billy Boxing"
-              caption="Aluno no saco de pancada."
-              prompt=""
               className="aspect-[4/5]"
               sizes="(min-width: 1024px) 34vw, 72vw"
             />
@@ -98,8 +96,6 @@ export function Studio() {
             <Photo
               src="/fotos/turma-funcional.jpg"
               alt="Turma fazendo exercício de condicionamento no chão do estúdio, com sacos de pancada ao fundo"
-              caption="Turma no condicionamento físico."
-              prompt=""
               className="aspect-square shadow-[12px_12px_0_#cf2a2f]"
               tone="dark"
               sizes="(min-width: 1024px) 28vw, 58vw"
@@ -254,8 +250,6 @@ export function Coaches() {
               <Photo
                 src={c.photo}
                 alt={`Prof. ${c.name}, do Studio Billy Boxing`}
-                caption={`Retrato do Prof. ${c.name}, de preferência com luva ou manopla.`}
-                prompt={c.prompt}
                 className="aspect-[4/5]"
                 tone="dark"
                 sizes="(min-width: 768px) 45vw, 100vw"

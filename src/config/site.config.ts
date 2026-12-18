@@ -153,8 +153,6 @@ export const coaches = [
     // TODO: confirm with client (short bio, years of boxing, fights)
     note: 'Dá as aulas das 7h na segunda, quarta e sexta e atende no personal.',
     photo: '',
-    prompt:
-      'Portrait of a Brazilian boxing coach in his 40s holding focus mitts inside a small boxing studio, red heavy bags blurred behind, hard top light with deep shadows, navy blue and red color palette, documentary photography, 35mm, shallow depth of field, vertical 4:5',
   },
   {
     name: 'Cris',
@@ -162,8 +160,6 @@ export const coaches = [
     // TODO: confirm with client (full name, background)
     note: 'Comanda as turmas das 18h e das 19h, de segunda a sexta.',
     photo: '',
-    prompt:
-      'Portrait of a Brazilian female boxing coach wearing red hand wraps, standing by a heavy bag in a small gym at night, warm overhead light, navy blue and red palette, documentary photography, 35mm, shallow depth of field, vertical 4:5',
   },
 ] as const;
 
