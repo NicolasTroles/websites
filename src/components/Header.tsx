@@ -1,112 +1,77 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { site, whatsappUrl } from '@/config/site.config';
-import { TopHat } from './Brand';
+import { useEffect, useRef, useState } from 'react';
+import { navLinks, site } from '@/config/site.config';
+import { Brand } from './Brand';
 
-const LINKS = [
-  { href: '#oficio', label: 'O ofício' },
-  { href: '#servicos', label: 'Serviços' },
-  { href: '#galeria', label: 'Trabalhos' },
-  { href: '#processo', label: 'Processo' },
-  { href: '#contato', label: 'Contato' },
-];
-
+/** Transparent over the street, solid navy once the page reaches the white sections. */
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [aberto, setAberto] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    // Fundo sólido só depois de sair do hero, para o header não competir com a foto.
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const track = document.getElementById('inicio');
+    if (!track) return;
+    // The strip under the header: solid as soon as the track leaves it.
+    const observer = new IntersectionObserver(([entry]) => setSolid(!entry.isIntersecting), {
+      rootMargin: '-80px 0px 0px 0px',
+    });
+    observer.observe(track);
+    return () => observer.disconnect();
   }, []);
 
-  // Trava o scroll do fundo enquanto o menu mobile está aberto.
   useEffect(() => {
-    document.body.style.overflow = aberto ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      toggleRef.current?.focus();
     };
-  }, [aberto]);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-smooth ${
-        scrolled ? 'border-b border-line bg-ink/92 backdrop-blur-md' : 'bg-transparent'
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300 ${solid || open ? 'bg-navy' : ''}`}
     >
-      <nav
-        className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8"
-        aria-label="Navegação principal"
-      >
-        <a href="#topo" className="flex items-center gap-3" aria-label="Início">
-          <TopHat className="h-7 w-7 text-brass" />
-          <span className="flex flex-col leading-none">
-            <span className="brand-caps text-[13px] text-bone">{site.nome}</span>
-            <span className="mt-1 font-sans text-[9px] uppercase tracking-[0.24em] text-muted">
-              Alfaiate
-            </span>
-          </span>
+      <div className="shell flex h-20 items-center justify-between gap-6">
+        <a href="#inicio" aria-label={`${site.brandFull}, início`} onClick={() => setOpen(false)}>
+          <Brand />
         </a>
-
-        <ul className="hidden items-center gap-9 lg:flex">
-          {LINKS.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="brand-caps text-[11px] text-silver transition-colors duration-200 hover:text-brass"
-              >
-                {link.label}
-              </a>
-            </li>
+        <nav aria-label="Principal" className="hidden items-center gap-10 lg:flex">
+          {navLinks.map((link) => (
+            <a key={link.href} href={link.href} className="nav-line py-2.5">
+              {link.label}
+            </a>
           ))}
-        </ul>
-
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden min-h-11 items-center bg-brass px-6 brand-caps text-[11px] text-ink transition-colors duration-200 hover:bg-brassDeep hover:text-bone lg:inline-flex"
-        >
-          Agendar prova
-        </a>
-
+        </nav>
         <button
+          ref={toggleRef}
           type="button"
-          onClick={() => setAberto((v) => !v)}
-          className="grid h-11 w-11 place-items-center text-bone lg:hidden"
-          aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
-          aria-expanded={aberto}
+          className="-mr-2 grid h-12 w-12 cursor-pointer place-items-center lg:hidden"
+          aria-expanded={open}
+          aria-controls="menu"
+          aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+          onClick={() => setOpen(!open)}
         >
-          {aberto ? (
-            <X className="h-6 w-6" strokeWidth={1.5} />
-          ) : (
-            <Menu className="h-6 w-6" strokeWidth={1.5} />
-          )}
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
+      </div>
+      <nav id="menu" aria-label="Menu" hidden={!open} className="shell pb-6 lg:hidden">
+        {navLinks.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            onClick={() => setOpen(false)}
+            className="block border-t border-white/20 py-4 text-xl font-semibold"
+          >
+            {link.label}
+          </a>
+        ))}
       </nav>
-
-      {aberto && (
-        <div className="border-t border-line bg-ink lg:hidden">
-          <ul className="mx-auto max-w-7xl px-5 py-4 sm:px-8">
-            {LINKS.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={() => setAberto(false)}
-                  className="flex min-h-12 items-center brand-caps text-xs text-silver"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </header>
   );
 }

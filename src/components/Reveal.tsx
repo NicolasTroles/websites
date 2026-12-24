@@ -3,25 +3,12 @@
 import type { ReactNode } from 'react';
 import { useReveal } from '@/lib/useParallax';
 
-type RevealProps = {
-  children: ReactNode;
-  /** Atraso em ms. Use 60–100 por item para escalonar listas. */
-  delay?: number;
-  className?: string;
-};
-
-export function Reveal({ children, delay = 0, className }: RevealProps) {
-  const { ref, shown } = useReveal<HTMLDivElement>();
-
+/** Opens its content upwards once, like a blind. The HTML is there from the start. */
+export function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
+  const { ref, shown } = useReveal<HTMLDivElement>(0.15);
   return (
-    <div
-      ref={ref}
-      className={`transition-[opacity,transform] duration-700 ease-smooth ${
-        shown ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-      } ${className ?? ''}`}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
-      {children}
+    <div ref={ref} data-shown={shown} className={className}>
+      <div className="reveal-blind h-full">{children}</div>
     </div>
   );
 }

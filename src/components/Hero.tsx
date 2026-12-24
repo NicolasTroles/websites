@@ -1,112 +1,71 @@
-'use client';
+import Image from 'next/image';
+import { steps } from '@/config/content';
+import { site, whatsappUrl } from '@/config/site.config';
+import { Scene } from './Scene';
+import { Walk } from './Walk';
+import { WhatsAppButton } from './WhatsAppButton';
 
-import { ChevronDown } from 'lucide-react';
-import { site } from '@/config/site.config';
-import { useParallax } from '@/lib/useParallax';
-import { BotaoTelefone, BotaoWhatsApp } from './Acoes';
-import { Foto } from './Foto';
-
+/**
+ * Same opening as the client's current site: the night street, the name large in
+ * the centre and the CRECI below. Scrolling goes into the photo and carries on
+ * down the street in 3D, one stop per step of the purchase.
+ */
 export function Hero() {
-  // A foto de fundo se move mais devagar que a página: é isso que cria a profundidade.
-  const fundo = useParallax<HTMLDivElement>(0.18);
-
   return (
-    <section
-      id="topo"
-      className="relative flex min-h-dvh items-center overflow-hidden"
-    >
-      {/* Camada 1: foto de fundo em parallax. Escala 110% para não revelar bordas. */}
-      <div
-        ref={fundo.ref}
-        className="absolute inset-0 scale-110 will-change-transform"
-        style={{ transform: `translate3d(0, ${fundo.offset}px, 0) scale(1.1)` }}
-      >
-        <Foto
-          // FOTO 1 — hero
-          src="/fotos/hero.jpg"
-          guia="Foto larga e escura: terno bem cortado em um homem, ou o Carlos ajustando uma lapela. Precisa ter área escura à esquerda para o texto ficar legível."
-          alt="Homem vestindo terno sob medida ajustando a gravata em um ateliê de alfaiataria"
-          aspect="paisagem"
-          priority
-          // Ancorado à direita: em telas estreitas o crop come a lateral
-          // esquerda (que é o vazio escuro) e nunca corta o homem de terno.
-          foco="direita"
-          sizes="100vw"
-          className="h-full w-full !aspect-auto"
-        />
-      </div>
-
-      {/*
-       * Camada 2: véu de contraste.
-       *
-       * Medido sobre a foto real: a média da metade esquerda é bem escura,
-       * mas o abajur aceso cai justamente na faixa do título e derruba o
-       * contraste do dourado para ~1.3:1. Por isso o véu é forte até 55% da
-       * largura (cobrindo o abajur) e só depois abre, preservando o homem
-       * de terno e a madeira do ateliê à direita.
-       */}
-      <div
-        className="absolute inset-0 bg-gradient-to-r from-ink via-ink/92 via-55% to-transparent"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-ink/45"
-        aria-hidden="true"
-      />
-
-      {/* Camada 3: conteúdo. */}
-      <div
-        id="conteudo"
-        className="relative mx-auto w-full max-w-7xl px-5 pb-28 pt-28 sm:px-8"
-      >
-        <div className="max-w-2xl">
-          <p className="brand-caps animate-fade-up text-[10px] text-silver sm:text-[11px]">
-            {site.marcaLoja} · {site.cidade}, {site.estado}
-          </p>
-
-          <h1
-            className="mt-7 animate-fade-up font-display text-[clamp(2.6rem,8vw,5.2rem)] font-normal leading-[0.98] text-bone"
-            style={{ animationDelay: '120ms' }}
-          >
-            O terno que
-            <br />
-            <span className="italic text-brass">veste você</span>
-            <br />
-            e mais ninguém.
-          </h1>
-
-          <div
-            className="mt-8 h-px w-24 origin-left animate-draw-line bg-brass"
-            style={{ animationDelay: '360ms' }}
-            aria-hidden="true"
+    <Walk>
+      <div className="walk-stage">
+        <Scene />
+        <div className="walk-photo">
+          <Image
+            src="/images/rua.webp"
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover object-[51%_60%]"
           />
+          <div className="absolute inset-0 bg-[#040a12]/60" />
+        </div>
 
-          <p
-            className="mt-8 max-w-prose animate-fade-up text-[17px] leading-relaxed text-silver"
-            style={{ animationDelay: '260ms' }}
-          >
-            Alfaiataria tradicional no centro de Curitiba. Ternos e camisas
-            cortados à mão sobre as suas medidas, com o cuidado de quem faz isso
-            há décadas.
+        <div className="walk-title">
+          <h1 className="text-[clamp(3.1rem,10vw,6.5rem)] leading-none font-bold">
+            <span className="sr-only">Valmir </span>
+            {site.brand}
+          </h1>
+          <p className="mt-6 text-lg sm:text-[1.35rem]">
+            Corretor de imóveis em São José dos Pinhais
+            <span className="block sm:inline">
+              <span className="hidden sm:inline">, </span>
+              {site.creci}
+            </span>
           </p>
-
-          <div
-            className="mt-11 flex animate-fade-up flex-col gap-3 sm:flex-row"
-            style={{ animationDelay: '400ms' }}
-          >
-            <BotaoWhatsApp />
-            <BotaoTelefone className="hidden sm:inline-flex" />
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+            <WhatsAppButton href={whatsappUrl}>Falar com o Maldonado</WhatsAppButton>
+            <a href="#imoveis" className="nav-line inline-flex min-h-11 items-center font-semibold">
+              Ver imóveis à venda
+            </a>
           </div>
         </div>
       </div>
 
-      <a
-        href="#oficio"
-        aria-label="Ver mais"
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-brass transition-colors hover:text-bone md:block"
-      >
-        <ChevronDown className="h-6 w-6 animate-bounce" strokeWidth={1.5} />
-      </a>
-    </section>
+      <div className="walk-steps">
+        <h2 className="sr-only">Como funciona a compra de um imóvel</h2>
+        <ol>
+          {steps.map((step, i) => (
+            <li key={step.title} data-n={i + 1} className="walk-step">
+              <h3 className="text-[clamp(2.1rem,4.6vw,3.75rem)] leading-[1.05] font-bold">
+                {step.title}
+              </h3>
+              <p className="mt-4 max-w-[34ch] text-lg sm:text-xl">{step.text}</p>
+              {i === steps.length - 1 && (
+                <WhatsAppButton href={whatsappUrl} className="mt-7">
+                  Começar a procurar
+                </WhatsAppButton>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Walk>
   );
 }

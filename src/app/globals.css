@@ -1,99 +1,282 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  :root {
-    color-scheme: dark;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    /* Compensa o header fixo ao pular por âncora. */
-    scroll-padding-top: 5rem;
-  }
-
-  body {
-    /* O site abre e fecha escuro; as seções claras pintam o próprio fundo. */
-    @apply bg-ink text-bone antialiased;
-    /* Evita o scroll horizontal que o parallax pode causar em telas estreitas. */
-    overflow-x: hidden;
-  }
-
-  /*
-   * Foco visível para navegação por teclado.
-   * `outline` com currentColor funciona nos dois fundos sem precisar de
-   * variante por seção — o anel herda a cor do texto local.
-   */
-  :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
-  }
-
-  ::selection {
-    @apply bg-brass text-ink;
-  }
-}
-
-@layer utilities {
-  /* Título de seção com o espaçamento largo do letreiro da fachada. */
-  .brand-caps {
-    @apply font-sans uppercase tracking-brand;
-  }
-
-  /* Textura de tecido em CSS puro. Variante para cada fundo. */
-  .weave {
-    background-image:
-      repeating-linear-gradient(
-        45deg,
-        rgba(255, 255, 255, 0.018) 0px,
-        rgba(255, 255, 255, 0.018) 1px,
-        transparent 1px,
-        transparent 4px
-      ),
-      repeating-linear-gradient(
-        -45deg,
-        rgba(255, 255, 255, 0.018) 0px,
-        rgba(255, 255, 255, 0.018) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-  }
-
-  .weave-light {
-    background-image:
-      repeating-linear-gradient(
-        45deg,
-        rgba(42, 35, 32, 0.03) 0px,
-        rgba(42, 35, 32, 0.03) 1px,
-        transparent 1px,
-        transparent 4px
-      ),
-      repeating-linear-gradient(
-        -45deg,
-        rgba(42, 35, 32, 0.03) 0px,
-        rgba(42, 35, 32, 0.03) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-  }
-}
+@import 'tailwindcss';
 
 /*
- * Desliga todo o movimento quando o usuário pede menos animação.
- * O parallax também é desativado no JS; isto é a rede de segurança do CSS.
+ * White page and Mulish come from the client's current site; navy and gold from
+ * his logo. Contrast: ink on white 14:1, ink-soft on mist 6:1, gold on navy
+ * 7.6:1, gold-deep on white 4.8:1, navy on gold 7.6:1.
  */
+@theme {
+  --color-navy: #101c2b;
+  --color-ink: #1b2838;
+  --color-ink-soft: #4d5b6b;
+  --color-mist: #eef2f6;
+  --color-line: #cdd6df;
+  --color-gold: #d9a441;
+  --color-gold-deep: #8a6114;
+
+  --font-sans: var(--font-mulish), Helvetica, Arial, sans-serif;
+  --font-brand: var(--font-syncopate), var(--font-mulish), sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-navy);
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+@utility section {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+@utility h2 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+@utility btn {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+  &:active {
+    transform: translateY(1px);
+  }
+}
+@utility btn-gold {
+  background: var(--color-gold);
+  color: var(--color-navy);
+  &:hover {
+    background: #ecbd62;
+  }
+}
+@utility btn-navy {
+  background: var(--color-navy);
+  color: #fff;
+  &:hover {
+    background: #223750;
+  }
+}
+@utility link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+/* The underlined menu of the current site. */
+@utility nav-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.3s;
+  &:hover {
+    background-size: 35% 1px;
+  }
+}
+
+/* ---------- Street walk ---------- */
+
+/* Base: no scroll choreography. Photo and title on one screen, steps below. */
+.walk {
+  position: relative;
+  background: var(--color-navy);
+  color: #fff;
+}
+.walk-stage {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: clip;
+}
+.walk-photo {
+  position: absolute;
+  inset: 0;
+}
+.walk-title {
+  position: relative;
+  padding: 6rem 1.25rem 5rem;
+  text-align: center;
+}
+.walk-steps {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding: 4rem clamp(1.25rem, 4vw, 3rem);
+}
+.walk-step + .walk-step {
+  margin-top: 3.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .walk {
+    height: 620vh;
+  }
+  .walk-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100lvh;
+  }
+  /* The zoom goes to where the man in the photo is walking. */
+  .walk-photo {
+    transform: scale(calc(1 + 1.9 * var(--zoom, 0) * var(--zoom, 0)));
+    transform-origin: 51% 76%;
+    will-change: transform, opacity;
+  }
+  .walk[data-live='true'] .walk-photo {
+    opacity: calc(3.3 - 3.3 * var(--zoom, 0));
+  }
+  .walk[data-live='true']:not([data-stop='0']) .walk-photo {
+    visibility: hidden;
+  }
+  .walk-title {
+    opacity: calc(1 - 1.8 * var(--zoom, 0));
+    transform: translateY(calc(-6rem * var(--zoom, 0)));
+  }
+  .walk:not([data-stop='0']) .walk-title {
+    visibility: hidden;
+  }
+
+  .walk-steps {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    padding: 0;
+    pointer-events: none;
+  }
+  .walk-steps ol {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: clip;
+  }
+  .walk-step {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 8rem max(1.25rem, calc((100vw - 84rem) / 2 + 3rem)) clamp(6.5rem, 14vh, 9rem);
+    background: linear-gradient(
+      to top,
+      rgb(6 12 20 / 0.92) 15%,
+      rgb(6 12 20 / 0.6) 60%,
+      transparent
+    );
+    opacity: 0;
+    transform: translateY(2rem);
+    transition:
+      opacity 0.35s,
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .walk-step + .walk-step {
+    margin-top: 0;
+  }
+  .walk-step a {
+    visibility: hidden;
+  }
+  .walk[data-stop='1'] .walk-step[data-n='1'],
+  .walk[data-stop='2'] .walk-step[data-n='2'],
+  .walk[data-stop='3'] .walk-step[data-n='3'],
+  .walk[data-stop='4'] .walk-step[data-n='4'] {
+    opacity: 1;
+    transform: none;
+    a {
+      visibility: visible;
+      pointer-events: auto;
+    }
+  }
+  @media (min-width: 900px) {
+    .walk-step {
+      inset: 0 auto 0 0;
+      display: flex;
+      width: min(52rem, 62vw);
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 5rem 8rem 3rem max(3rem, calc((100vw - 84rem) / 2 + 3rem));
+      background: linear-gradient(
+        to right,
+        rgb(6 12 20 / 0.88) 30%,
+        rgb(6 12 20 / 0.5) 70%,
+        transparent
+      );
+    }
+  }
+
+  /* Contact bar on phones: hidden while the hero already shows its button. */
+  .actions {
+    transition: transform 0.3s;
+  }
+  body:has(.walk[data-stop='0']) .actions,
+  body:has(.walk[data-stop='4']):not(:has(header.bg-navy)) .actions {
+    transform: translateY(110%);
+    visibility: hidden;
+  }
+
+  .reveal-blind {
+    clip-path: inset(100% 0 0 0 round 1rem);
+    transform: translateY(1.5rem);
+    transition:
+      clip-path 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  [data-shown='true'] > .reveal-blind {
+    clip-path: inset(0 0 0 0 round 1rem);
+    transform: none;
+  }
+  .parallax {
+    transform: translate3d(0, var(--parallax, 0px), 0);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
