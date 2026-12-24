@@ -1,62 +1,113 @@
-import { Instagram, Facebook } from 'lucide-react';
-import { site } from '@/config/site.config';
-import { TopHat } from './Brand';
+import Image from 'next/image';
+import Link from 'next/link';
+import {
+  developer,
+  developerWhatsappUrl,
+  policies,
+  policiesPath,
+  requestPath,
+  site,
+  whatsappUrl,
+} from '@/config/site.config';
+import { WhatsAppButton } from './WhatsAppButton';
+
+const social = [
+  { label: 'Instagram', href: site.socialLinks.instagram },
+  { label: 'TikTok', href: site.socialLinks.tiktok },
+  { label: 'YouTube', href: site.socialLinks.youtube },
+  { label: 'Blog', href: site.socialLinks.blog },
+];
 
 export function Footer() {
-  const ano = new Date().getFullYear();
-  const temRedes = site.redes.instagram || site.redes.facebook;
-
   return (
-    <footer className="border-t border-line bg-ink py-16 text-bone">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col items-center gap-8 text-center md:flex-row md:justify-between md:text-left">
-          <div className="flex items-center gap-3">
-            <TopHat className="h-8 w-8 text-brass" />
-            <div>
-              <p className="brand-caps text-xs text-bone">
-                {site.nome}
-              </p>
-              <p className="mt-1.5 font-sans text-[9px] uppercase tracking-[0.24em] text-muted">
-                {site.sobrenomeMarca}
-              </p>
-            </div>
+    <footer id="contato" className="bg-wall-deep pt-24 pb-32 lg:pt-32 lg:pb-12">
+      <div className="shell">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+          <div>
+            <h2 className="max-w-[16ch] text-[clamp(2.5rem,5.6vw,4.75rem)]">
+              Qual é a sua pergunta?
+            </h2>
+            <p className="mt-5 max-w-[44ch]">
+              Mande uma mensagem no WhatsApp {site.phone}. As conversas são respondidas conforme a
+              minha agenda.
+            </p>
+            <WhatsAppButton href={whatsappUrl} className="mt-8">
+              Falar com a Nathalia
+            </WhatsAppButton>
           </div>
-
-          {temRedes && (
-            <div className="flex gap-2">
-              {site.redes.instagram && (
-                <a
-                  href={site.redes.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="grid h-12 w-12 place-items-center border border-line text-silver transition-colors hover:border-silver hover:text-bone"
-                >
-                  <Instagram className="h-4 w-4" strokeWidth={1.5} />
-                </a>
-              )}
-              {site.redes.facebook && (
-                <a
-                  href={site.redes.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                  className="grid h-12 w-12 place-items-center border border-line text-silver transition-colors hover:border-silver hover:text-bone"
-                >
-                  <Facebook className="h-4 w-4" strokeWidth={1.5} />
-                </a>
-              )}
-            </div>
-          )}
+          <Image
+            src="/images/logo.webp"
+            alt=""
+            width={853}
+            height={1171}
+            sizes="220px"
+            className="hidden w-52 lg:block"
+          />
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-8 text-center text-[13px] text-muted md:flex-row md:justify-between md:text-left">
+        <div className="border-paper/20 mt-20 grid gap-10 border-t pt-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
           <p>
-            © {ano} {site.nome} {site.sobrenomeMarca} · {site.marcaLoja}
+            <span className="font-display block text-2xl">{site.brand}</span>
+            {site.person}, {site.role.toLowerCase()} em {site.city}
+            <br />
+            {site.tagline}
           </p>
+          <nav aria-label="Redes sociais">
+            <p className="font-bold">Onde me encontrar</p>
+            <ul className="mt-2">
+              {social.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-gold inline-block py-1.5 transition-colors"
+                  >
+                    {item.label}
+                    <span className="sr-only"> (abre em nova aba)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Serviço e políticas">
+            <p className="font-bold">Serviço</p>
+            <ul className="mt-2">
+              <li>
+                <Link
+                  href={requestPath}
+                  className="hover:text-gold inline-block py-1.5 transition-colors"
+                >
+                  Solicite sua consulta
+                </Link>
+              </li>
+              {policies.map((policy) => (
+                <li key={policy.slug}>
+                  <Link
+                    href={`${policiesPath}/${policy.slug}`}
+                    className="hover:text-gold inline-block py-1.5 transition-colors"
+                  >
+                    {policy.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="mt-12 flex flex-wrap justify-between gap-x-8 gap-y-2 text-base">
+          <p>{site.brand}. Todos os direitos reservados.</p>
           <p>
-            {site.endereco.logradouro} — {site.endereco.bairro},{' '}
-            {site.endereco.cidade}/{site.endereco.estado}
+            Desenvolvido por{' '}
+            <a
+              href={developerWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Falar com ${developer.name} no WhatsApp (abre em nova aba)`}
+              className="link-line"
+            >
+              {developer.name}
+            </a>
           </p>
         </div>
       </div>

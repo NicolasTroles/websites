@@ -3,23 +3,23 @@
 import type { ReactNode } from 'react';
 import { useReveal } from '@/lib/useParallax';
 
-type RevealProps = {
+/** Turns its content over like a card, once. The HTML is there from the start. */
+export function Reveal({
+  children,
+  delay = 0,
+  className = '',
+}: {
   children: ReactNode;
-  /** Atraso em ms. Use 60–100 por item para escalonar listas. */
   delay?: number;
   className?: string;
-};
-
-export function Reveal({ children, delay = 0, className }: RevealProps) {
-  const { ref, shown } = useReveal<HTMLDivElement>();
-
+}) {
+  const { ref, shown } = useReveal<HTMLDivElement>(0.2);
   return (
     <div
       ref={ref}
-      className={`transition-[opacity,transform] duration-700 ease-smooth ${
-        shown ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-      } ${className ?? ''}`}
-      style={{ transitionDelay: `${delay}ms` }}
+      data-shown={shown}
+      className={`reveal-turn ${className}`}
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}
     </div>

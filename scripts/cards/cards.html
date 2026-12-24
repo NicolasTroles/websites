@@ -1,0 +1,400 @@
+<!doctype html>
+<meta charset="utf-8" />
+<!-- Draws one card per load: cards.html?card=star[&mask=1]. Rendered to webp by render.sh -->
+<link href="https://fonts.googleapis.com/css2?family=Rosarivo&display=block" rel="stylesheet" />
+<style>
+  html,
+  body {
+    margin: 0;
+    background: transparent;
+  }
+  svg {
+    display: block;
+  }
+</style>
+<body></body>
+<script>
+  const q = new URLSearchParams(location.search);
+  const mask = q.get('mask') === '1';
+  const card = q.get('card');
+
+  // In mask mode gold turns white (metal) and everything else black (paper).
+  const palette = {
+    gold: '#c8973f',
+    goldLight: '#e7c67c',
+    copper: 'url(#copper)',
+    copperFlat: '#8a4b1c',
+    ivory: '#f5eddc',
+    ivoryShade: '#e6d9bd',
+    green: '#1f4a39',
+    greenLight: '#3c7a5f',
+    greenDeep: '#12291f',
+    ink: '#3a2110',
+  };
+  const c = (name) => (!mask ? palette[name] : name.startsWith('gold') ? '#fff' : '#000');
+
+  const rad = (d) => (d * Math.PI) / 180;
+  const at = (cx, cy, r, deg) => [cx + r * Math.sin(rad(deg)), cy - r * Math.cos(rad(deg))];
+  const range = (n) => [...Array(n).keys()];
+
+  const circle = (x, y, r, fill = 'none', stroke = 'none', w = 0) =>
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill === 'none' ? fill : c(fill)}" stroke="${stroke === 'none' ? stroke : c(stroke)}" stroke-width="${w}"/>`;
+  const line = (x1, y1, x2, y2, col = 'gold', w = 3) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c(col)}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const path = (d, fill = 'none', stroke = 'none', w = 0) =>
+    `<path d="${d}" fill="${fill === 'none' ? fill : c(fill)}" stroke="${stroke === 'none' ? stroke : c(stroke)}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+
+  // The petal of the client's logo: pointed leaf with a gold midrib.
+  function petal(cx, cy, from, len, width, deg, fill = 'copper', rib = true) {
+    const m = from + (len - from) * 0.42;
+    return `<g transform="translate(${cx} ${cy}) rotate(${deg})">
+      ${path(`M0 ${-from} C ${width * 0.35} ${-from - 10}, ${width} ${-m + 10}, ${width * 0.72} ${-m - 14} C ${width * 0.45} ${-(m + (len - m) * 0.45)}, ${width * 0.12} ${-(len - 12)}, 0 ${-len} C ${-width * 0.12} ${-(len - 12)}, ${-width * 0.45} ${-(m + (len - m) * 0.45)}, ${-width * 0.72} ${-m - 14} C ${-width} ${-m + 10}, ${-width * 0.35} ${-from - 10}, 0 ${-from} Z`, fill, 'goldLight', 2.5)}
+      ${rib ? line(0, -from, 0, -len + 6, 'goldLight', 2.5) : ''}</g>`;
+  }
+  const rose = (cx, cy, r, w, fill) =>
+    [45, 135, 225, 315].map((d) => petal(cx, cy, r * 0.12, r * 0.82, w, d, fill)).join('') +
+    [0, 90, 180, 270].map((d) => petal(cx, cy, r * 0.12, r, w, d, fill)).join('') +
+    circle(cx, cy, r * 0.13, 'ivory') +
+    circle(cx, cy, r * 0.09, 'gold');
+  const spark = (x, y, r, col = 'goldLight') =>
+    path(
+      range(8)
+        .map((i) => {
+          const [a, b] = at(x, y, i % 2 ? r * 0.22 : r, i * 45);
+          return `${i ? 'L' : 'M'}${a} ${b}`;
+        })
+        .join(' ') + 'Z',
+      col,
+    );
+  const rays = (cx, cy, r1, r2, n, col = 'gold', w = 3, r3 = r2) =>
+    range(n)
+      .map((i) => {
+        const d = (i * 360) / n;
+        const [a, b] = at(cx, cy, r1, d);
+        const [e, f] = at(cx, cy, i % 2 ? r3 : r2, d);
+        return line(a, b, e, f, col, w);
+      })
+      .join('');
+  const waves = (y0, rows, gap, col, w = 3) =>
+    range(rows)
+      .map((r) =>
+        path(
+          `M40 ${y0 + r * gap} ` +
+            range(7)
+              .map((i) => `q 19 ${r % 2 ? 11 : -11} 38 0 t 38 0`)
+              .join(' '),
+          'none',
+          col,
+          w,
+        ),
+      )
+      .join('');
+
+  const P = { x: 56, y: 118, w: 488, h: 772 };
+  const bg = (fill) =>
+    `<rect x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" fill="${c(fill)}"/>`;
+
+  const art = {
+    star: [
+      'XVII',
+      'A Estrela',
+      () =>
+        bg('green') +
+        rays(300, 385, 215, 262, 48, 'gold', 2, 236) +
+        circle(300, 385, 205, 'none', 'gold', 2.5) +
+        circle(300, 385, 196, 'greenDeep') +
+        range(8)
+          .map((i) => {
+            const [x, y] = at(300, 385, 98, i * 45);
+            return circle(x, y, 98, 'none', 'gold', 1.6);
+          })
+          .join('') +
+        rose(300, 385, 192, 38) +
+        [
+          [108, 178],
+          [492, 178],
+          [98, 600],
+          [502, 600],
+          [300, 648],
+          [196, 640],
+          [404, 640],
+        ]
+          .map(([x, y], i) => spark(x, y, i < 4 ? 26 : 18))
+          .join('') +
+        path(
+          'M56 740 C 160 670, 240 730, 300 716 C 380 696, 450 676, 544 730 V 890 H 56 Z',
+          'greenLight',
+        ) +
+        path('M56 740 C 160 670, 240 730, 300 716 C 380 696, 450 676, 544 730', 'none', 'gold', 3) +
+        `<ellipse cx="300" cy="824" rx="190" ry="48" fill="${c('ivory')}" stroke="${c('gold')}" stroke-width="3"/>` +
+        [140, 92, 44]
+          .map(
+            (r) =>
+              `<ellipse cx="300" cy="824" rx="${r}" ry="${r / 4}" fill="none" stroke="${c('gold')}" stroke-width="2.5"/>`,
+          )
+          .join(''),
+    ],
+
+    justice: [
+      'XI',
+      'A Justiça',
+      () =>
+        bg('ivoryShade') +
+        `<path d="M56 890 V 330 A 244 212 0 0 1 544 330 V 890 Z" fill="${c('copper')}"/>` +
+        `<path d="M112 890 V 345 A 188 170 0 0 1 488 345 V 890 Z" fill="${c('green')}" stroke="${c('goldLight')}" stroke-width="4"/>` +
+        rays(300, 300, 62, 116, 24, 'gold', 3, 92) +
+        circle(300, 300, 50, 'gold') +
+        circle(300, 300, 38, 'ivory') +
+        rose(300, 300, 36, 8) +
+        // sword
+        path('M284 440 L300 408 L316 440 V 800 H 284 Z', 'ivory', 'gold', 3) +
+        line(300, 430, 300, 790, 'gold', 2.5) +
+        path('M222 800 Q 300 776 378 800 L 372 818 Q 300 798 228 818 Z', 'goldLight') +
+        `<rect x="290" y="806" width="20" height="50" fill="${c('copperFlat')}"/>` +
+        circle(300, 866, 14, 'gold') +
+        // scales
+        path('M160 474 Q 300 436 440 474', 'none', 'goldLight', 8) +
+        circle(300, 456, 15, 'gold') +
+        [160, 440]
+          .map(
+            (x) =>
+              line(x, 474, x - 50, 640, 'gold', 2.5) +
+              line(x, 474, x + 50, 640, 'gold', 2.5) +
+              circle(x, 474, 8, 'goldLight') +
+              path(
+                `M${x - 58} 640 H ${x + 58} Q ${x + 44} 694 ${x} 696 Q ${x - 44} 694 ${x - 58} 640 Z`,
+                'copper',
+                'goldLight',
+                3,
+              ),
+          )
+          .join('') +
+        spark(160, 612, 20) +
+        petal(440, 632, 0, 50, 14, 0),
+    ],
+
+    hermit: [
+      'IX',
+      'O Eremita',
+      () =>
+        bg('greenDeep') +
+        range(36)
+          .map((i) => {
+            const [x, y] = at(300, 400, 400, i * 10);
+            return '';
+          })
+          .join('') +
+        circle(300, 400, 226, 'green') +
+        rays(300, 400, 150, 226, 40, 'gold', 2.5, 186) +
+        [
+          [110, 190],
+          [490, 170],
+          [500, 330],
+          [96, 370],
+          [180, 152],
+          [420, 236],
+        ]
+          .map(([x, y], i) => spark(x, y, 12 + (i % 3) * 5))
+          .join('') +
+        path(
+          'M56 800 L 190 590 L 262 700 L 392 540 L 544 770 V 890 H 56 Z',
+          'greenLight',
+          'gold',
+          3,
+        ) +
+        path('M190 590 L 214 626 L 194 650 L 176 628 L 160 640 Z', 'ivory') +
+        path('M392 540 L 430 598 L 400 622 L 378 596 L 350 612 L 346 598 Z', 'ivory') +
+        path('M56 850 Q 190 740 330 812 T 544 800 V 890 H 56 Z', 'copper', 'gold', 3) +
+        // staff and lantern
+        path('M448 890 V 250 Q 448 176 374 176 Q 300 176 300 236', 'none', 'copperFlat', 14) +
+        path('M448 890 V 250 Q 448 176 374 176 Q 300 176 300 236', 'none', 'gold', 2.5) +
+        circle(300, 250, 14, 'none', 'goldLight', 5) +
+        path('M244 316 Q 300 238 356 316 Z', 'copper', 'goldLight', 3) +
+        path('M236 316 H 364 L 350 512 H 250 Z', 'ivory', 'goldLight', 5) +
+        line(300, 316, 300, 360, 'gold', 2) +
+        spark(300, 414, 66, 'gold') +
+        `<g transform="rotate(22.5 300 414)">${spark(300, 414, 42, 'goldLight')}</g>` +
+        path('M230 512 H 370 L 356 540 H 244 Z', 'copper', 'goldLight', 3),
+    ],
+
+    moon: [
+      'XVIII',
+      'A Lua',
+      () =>
+        bg('green') +
+        rays(300, 350, 172, 226, 32, 'gold', 4, 196) +
+        circle(300, 350, 158, 'greenDeep', 'gold', 3) +
+        path(
+          'M352 208 A 150 150 0 1 0 352 492 A 118 118 0 1 1 352 208 Z',
+          'ivory',
+          'goldLight',
+          4,
+        ) +
+        path('M318 228 A 138 138 0 0 0 318 472', 'none', 'gold', 2) +
+        rose(364, 350, 62, 13) +
+        range(9)
+          .map((i) => {
+            const x = 124 + i * 44;
+            const y = 588 + Math.abs(4 - i) * -12;
+            return path(`M${x} ${y} q 10 17 0 25 q -10 -8 0 -25`, 'goldLight');
+          })
+          .join('') +
+        path('M56 730 Q 180 676 300 706 T 544 716 V 890 H 56 Z', 'greenLight', 'gold', 3) +
+        path(
+          'M282 706 Q 330 742 280 780 T 250 836 H 356 Q 340 806 356 776 T 314 706 Z',
+          'ivoryShade',
+          'gold',
+          2.5,
+        ) +
+        [92, 432]
+          .map(
+            (x) =>
+              `<rect x="${x}" y="606" width="76" height="140" fill="${c('copper')}" stroke="${c('goldLight')}" stroke-width="3"/>` +
+              path(
+                `M${x - 8} 606 V 576 H ${x + 14} V 590 H ${x + 28} V 576 H ${x + 48} V 590 H ${x + 62} V 576 H ${x + 84} V 606 Z`,
+                'copper',
+                'goldLight',
+                3,
+              ) +
+              path(`M${x + 28} 686 V 660 A 10 12 0 0 1 ${x + 48} 660 V 686 Z`, 'goldLight'),
+          )
+          .join('') +
+        `<rect x="56" y="834" width="488" height="56" fill="${c('greenDeep')}"/>` +
+        `<clipPath id="w"><rect x="56" y="834" width="488" height="56"/></clipPath><g clip-path="url(#w)">${waves(850, 3, 16, 'gold', 2.5)}</g>`,
+    ],
+
+    world: [
+      'XXI',
+      'O Mundo',
+      () =>
+        bg('ivoryShade') +
+        `<ellipse cx="300" cy="504" rx="212" ry="306" fill="${c('green')}" stroke="${c('gold')}" stroke-width="3"/>` +
+        `<ellipse cx="300" cy="504" rx="150" ry="240" fill="${c('greenDeep')}" stroke="${c('gold')}" stroke-width="2.5"/>` +
+        range(40)
+          .map((i) => {
+            const t = i * 9;
+            const s = i % 2;
+            const x = 300 + 181 * Math.sin(rad(t));
+            const y = 504 - 273 * Math.cos(rad(t));
+            const tangent =
+              (Math.atan2(273 * Math.sin(rad(t)), 181 * Math.cos(rad(t))) * 180) / Math.PI + 90;
+            return petal(
+              x,
+              y,
+              0,
+              58,
+              13,
+              tangent + (s ? 24 : -24) + (t > 180 ? 180 : 0),
+              s ? 'copper' : 'greenLight',
+            );
+          })
+          .join('') +
+        [
+          [300, 231],
+          [300, 777],
+        ]
+          .map(
+            ([x, y]) =>
+              path(
+                `M${x - 40} ${y - 24} L ${x + 40} ${y + 24} M${x + 40} ${y - 24} L ${x - 40} ${y + 24}`,
+                'none',
+                'copperFlat',
+                15,
+              ) +
+              path(
+                `M${x - 40} ${y - 24} L ${x + 40} ${y + 24} M${x + 40} ${y - 24} L ${x - 40} ${y + 24}`,
+                'none',
+                'goldLight',
+                3,
+              ),
+          )
+          .join('') +
+        circle(300, 504, 124, 'none', 'gold', 2) +
+        circle(300, 504, 112, 'ivory', 'gold', 3) +
+        rose(300, 504, 108, 23) +
+        rays(300, 504, 124, 138, 48, 'gold', 2) +
+        spark(300, 330, 22) +
+        spark(300, 678, 22) +
+        [
+          [112, 176],
+          [488, 176],
+          [112, 832],
+          [488, 832],
+        ]
+          .map(([x, y]) => circle(x, y, 38, 'copper', 'gold', 3) + spark(x, y, 26))
+          .join(''),
+    ],
+  };
+
+  const defs = `<defs>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9743a"/><stop offset=".5" stop-color="#8a4b1c"/><stop offset="1" stop-color="#6a3512"/></linearGradient>
+    <filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="5" seed="4"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 .55 -.16"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .12  0 0 0 0 .05  0 0 0 .5 -.2"/></filter>
+  </defs>`;
+  const paper = mask
+    ? ''
+    : '<rect width="600" height="1040" filter="url(#paper)" opacity=".55"/><rect width="600" height="1040" filter="url(#grain)" opacity=".5"/>';
+  const svg = (inner, w = 600, h = 1040) =>
+    (document.body.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${defs}${inner}</svg>`);
+
+  if (card === 'compass') {
+    const C = 700;
+    svg(
+      circle(C, C, 690, 'none', 'goldLight', 3) +
+        circle(C, C, 640, 'none', 'goldLight', 1.5) +
+        circle(C, C, 470, 'none', 'goldLight', 2) +
+        rays(C, C, 640, 690, 72, 'goldLight', 2, 664) +
+        rays(C, C, 648, 640, 360, 'goldLight', 1) +
+        range(8)
+          .map((i) => {
+            const [x, y] = at(C, C, 235, i * 45);
+            return circle(x, y, 235, 'none', 'goldLight', 1.5);
+          })
+          .join('') +
+        range(16)
+          .map((i) => {
+            const [x, y] = at(C, C, 555, i * 22.5);
+            return i % 2 ? circle(x, y, 6, 'goldLight') : spark(x, y, 34);
+          })
+          .join('') +
+        `<g fill-opacity="0">${range(8)
+          .map((i) => petal(C, C, 60, i % 2 ? 380 : 470, 74, i * 45))
+          .join('')}</g>` +
+        circle(C, C, 56, 'none', 'goldLight', 2),
+      1400,
+      1400,
+    );
+  } else if (card === 'back') {
+    const lattice = range(9)
+      .map((r) =>
+        range(7)
+          .map((k) => circle(k * 100 + (r % 2 ? 50 : 0) - 0, r * 130, 100, 'none', 'gold', 1.5))
+          .join(''),
+      )
+      .join('');
+    svg(
+      `<rect width="600" height="1040" fill="${c('ivory')}"/>${paper}` +
+        `<rect x="30" y="30" width="540" height="980" rx="14" fill="${c('greenDeep')}" stroke="${c('gold')}" stroke-width="4"/>` +
+        `<clipPath id="k"><rect x="48" y="48" width="504" height="944"/></clipPath><g clip-path="url(#k)" opacity=".62">${lattice}</g>` +
+        `<rect x="48" y="48" width="504" height="944" fill="none" stroke="${c('gold')}" stroke-width="2"/>` +
+        `<ellipse cx="300" cy="520" rx="206" ry="286" fill="${c('greenDeep')}" stroke="${c('gold')}" stroke-width="4"/><ellipse cx="300" cy="520" rx="194" ry="273" fill="none" stroke="${c('gold')}" stroke-width="1.5"/>` +
+        [
+          [300, 140],
+          [300, 900],
+        ]
+          .map(([x, y]) => circle(x, y, 52, 'greenDeep', 'gold', 3) + rose(x, y, 46, 10))
+          .join('') +
+        `<image href="logo.png" x="142" y="300" width="316" height="434" ${mask ? 'style="filter:grayscale(1) brightness(.35)"' : ''}/>`,
+    );
+  } else {
+    const [num, name, draw] = art[card];
+    svg(
+      `<rect width="600" height="1040" fill="${c('ivory')}"/><clipPath id="p"><rect x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}"/></clipPath>` +
+        `<g clip-path="url(#p)">${draw()}</g>${paper}` +
+        `<rect x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" fill="none" stroke="${c('gold')}" stroke-width="5"/>` +
+        `<rect x="26" y="26" width="548" height="988" rx="12" fill="none" stroke="${c('gold')}" stroke-width="4"/><rect x="37" y="37" width="526" height="966" rx="6" fill="none" stroke="${c('gold')}" stroke-width="1.5"/>` +
+        `<text x="300" y="92" text-anchor="middle" font-family="Rosarivo" font-size="44" letter-spacing="4" fill="${c('ink')}">${num}</text>` +
+        `<text x="300" y="962" text-anchor="middle" font-family="Rosarivo" font-size="50" fill="${c('ink')}">${name}</text>`,
+    );
+  }
+</script>

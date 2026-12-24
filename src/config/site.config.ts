@@ -1,144 +1,120 @@
 /**
- * Fonte única de verdade do site. Trocar dados aqui, nunca dentro dos componentes.
+ * Single source of truth for the Símbolos que Guiam site: page, JSON-LD,
+ * sitemap and llms.txt all read from here.
  *
- * Itens marcados com CONFIRMAR foram levantados de diretórios online e da foto
- * da fachada, mas não puderam ser validados no Google Maps (a página de
- * avaliações é renderizada por JavaScript e não pôde ser lida).
+ * Source: the client's current site,
+ * https://sites.google.com/view/simbolosqueguiam (read on 2026-12-24).
  */
-
 export const site = {
-  /** Nome no letreiro interno da fachada. */
-  nome: 'Carlos Simões',
-  sobrenomeMarca: 'Alfaiate Camiseiro',
-  /** Marca maior no letreiro superior da loja. */
-  marcaLoja: 'Cavalieri Moda',
-  cidade: 'Curitiba',
-  estado: 'PR',
+  brand: 'Símbolos que Guiam',
+  person: 'Nathalia Ferreira',
+  role: 'Cartomante',
+  brandFull: 'Símbolos que Guiam, Nathalia Ferreira',
+  tagline: 'Consultas canalizadas de tarot',
+  city: 'Curitiba',
+  areaServed: 'Atendimento online, em português, no Brasil e em outros países',
 
-  /** Confirmado em duas fontes: letreiro da fachada + diretório Bendito Guia. */
-  telefone: '+55 41 99930-2624',
-  telefoneLink: '+554199302624',
-  whatsapp: '5541999302624',
-  whatsappMensagem:
-    'Olá! Vim pelo site e gostaria de saber mais sobre alfaiataria sob medida.',
+  // Number behind the "Quero solicitar uma consulta" button.
+  whatsapp: '5541999553879',
+  phone: '(41) 99955-3879',
 
-  endereco: {
-    // CONFIRMAR: a fachada mostra o número 58; o diretório registra 263.
-    // Provável que 58 seja o número da porta e 263 o do edifício. Checar com o Carlos.
-    logradouro: 'Alameda Dr. Carlos de Carvalho, 263',
-    bairro: 'Centro',
-    cidade: 'Curitiba',
-    estado: 'PR',
-    cep: '80410-180',
-    /** Usado no embed do mapa e no botão "traçar rota". */
-    queryMaps: 'Carlos Simões Alfaiate, Alameda Dr. Carlos de Carvalho, Centro, Curitiba - PR',
+  delivery: {
+    deadline: 'até 3 dias úteis',
+    format: 'foto do jogo e áudios pelo WhatsApp',
   },
 
-  /** CONFIRMAR horários com o Carlos antes de publicar. */
-  horarios: [
-    { dias: 'Segunda a sexta', horas: '09h às 18h' },
-    { dias: 'Sábado', horas: '09h às 13h' },
-    { dias: 'Domingo', horas: 'Fechado' },
-  ],
-
-  /** Preencher quando tiver os perfis. Links vazios não são renderizados. */
-  redes: {
-    instagram: '',
-    facebook: '',
+  socialLinks: {
+    instagram: 'https://www.instagram.com/simbolosqueguiam',
+    tiktok: 'https://www.tiktok.com/@simbolosqueguiam',
+    youtube: 'https://www.youtube.com/@simbolosqueguiam',
+    blog: 'https://simbolosqueguiam.blogspot.com/',
   },
 
   seo: {
-    titulo: 'Carlos Simões Alfaiate | Ternos e camisas sob medida em Curitiba',
-    descricao:
-      'Alfaiataria tradicional no centro de Curitiba. Ternos, camisas sob medida e ajustes finos executados à mão por Carlos Simões. Agende sua prova pelo WhatsApp.',
-    url: 'https://carlos-alfaiate.vercel.app', // CONFIRMAR domínio final
+    // TODO: confirm the final domain with the client.
+    url: 'https://simbolos-que-guiam.vercel.app',
+    // Date of the last real content change (used by sitemap.xml).
+    lastModified: '2026-12-24',
+    locale: 'pt_BR',
+    title: 'Símbolos que Guiam | Consultas de tarot com Nathalia Ferreira',
+    description:
+      'Consultas de tarot online com Nathalia Ferreira, cartomante em Curitiba. Relacionamento, trabalho, dinheiro e desenvolvimento pessoal. Você recebe foto do jogo e áudios pelo WhatsApp.',
+    keywords: [
+      'cartomante em curitiba',
+      'consulta de tarot online',
+      'tarot curitiba',
+      'tarot pelo whatsapp',
+      'leitura de tarot',
+      'símbolos que guiam',
+      'nathalia ferreira cartomante',
+    ],
   },
 } as const;
 
-export const servicos = [
-  {
-    icone: 'suit' as const,
-    titulo: 'Ternos sob medida',
-    descricao:
-      'Do corte do tecido ao último ponto. Cada peça é modelada a partir das suas medidas, com provas intermediárias até o caimento ficar exato.',
-  },
-  {
-    icone: 'shirt' as const,
-    titulo: 'Camisas sob medida',
-    descricao:
-      'Colarinho, punho e comprimento definidos por você. O ofício de camiseiro que dá nome à casa, com tecidos escolhidos peça a peça.',
-  },
-  {
-    icone: 'scissors' as const,
-    titulo: 'Ajustes e reformas',
-    descricao:
-      'Aquele terno que nunca serviu direito pode voltar a servir. Barras, cintura, ombros e mangas ajustados com precisão de alfaiataria.',
-  },
-  {
-    icone: 'calendar' as const,
-    titulo: 'Trajes para ocasião',
-    descricao:
-      'Casamento, formatura ou cerimônia. Planejamos o traje com antecedência para que ele esteja pronto, provado e impecável na data.',
-  },
-];
+const whatsappLink = (number: string, message: string) =>
+  `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 
-export const processo = [
-  {
-    numero: '01',
-    titulo: 'Conversa e escolha do tecido',
-    descricao:
-      'Entendemos a ocasião, o seu estilo e o orçamento. Você vê e sente os tecidos disponíveis antes de decidir.',
-  },
-  {
-    numero: '02',
-    titulo: 'Medidas',
-    descricao:
-      'Mais de vinte medidas tiradas à mão, considerando postura e proporções. É isso que separa sob medida de tamanho padrão.',
-  },
-  {
-    numero: '03',
-    titulo: 'Corte e montagem',
-    descricao:
-      'O molde é feito exclusivamente para você e o tecido é cortado à mão. A peça é montada e alinhavada para a primeira prova.',
-  },
-  {
-    numero: '04',
-    titulo: 'Provas e entrega',
-    descricao:
-      'Uma ou mais provas para acertar cada detalhe. A peça só sai da alfaiataria quando o caimento está exato.',
-  },
-];
+export const whatsappUrl = whatsappLink(
+  site.whatsapp,
+  'Olá, Nathalia! Vi o seu site e gostaria de solicitar uma consulta de tarot.',
+);
+export const whatsappHelpUrl = whatsappLink(
+  site.whatsapp,
+  'Olá, Nathalia! Vi o seu site e quero ajuda para escolher a consulta de tarot.',
+);
+export const whatsappPolicyUrl = whatsappLink(
+  site.whatsapp,
+  'Olá, Nathalia! Tenho uma dúvida sobre as políticas do Símbolos que Guiam.',
+);
+export const consultationUrl = (title: string) =>
+  whatsappLink(
+    site.whatsapp,
+    `Olá, Nathalia! Vi o seu site e gostaria de solicitar a consulta ${title}.`,
+  );
 
-/**
- * SUBSTITUIR pelos depoimentos reais do Google Maps.
- * Não publique com estes textos de exemplo.
- */
-export const depoimentos = [
+export const requestPath = '/solicite-sua-consulta';
+export const policiesPath = '/politicas-de-servico';
+
+export const navLinks = [
+  { href: '/#consultas', label: 'Consultas' },
+  { href: '/#como-funciona', label: 'Como funciona' },
+  { href: '/#sobre', label: 'Sobre mim' },
+  { href: '/#duvidas', label: 'Dúvidas' },
+  { href: policiesPath, label: 'Políticas' },
+] as const;
+
+export const policies = [
   {
-    texto: 'EXEMPLO — substituir por avaliação real do Google.',
-    autor: 'Nome do cliente',
-    contexto: 'Terno de casamento',
+    key: 'use',
+    slug: 'politica-de-uso',
+    title: 'Política de Uso',
+    documentTitle: 'Termos de Uso e Política de Prestação de Serviços',
+    summary:
+      'Como funcionam as consultas, da contratação e do formulário até a entrega. Também traz os prazos, os limites do serviço e o que pode ser feito com o conteúdo da consulta.',
   },
   {
-    texto: 'EXEMPLO — substituir por avaliação real do Google.',
-    autor: 'Nome do cliente',
-    contexto: 'Ajuste de terno',
+    key: 'refund',
+    slug: 'politica-de-reembolso',
+    title: 'Política de Reembolso',
+    documentTitle: 'Política de Cancelamento e Reembolso',
+    summary:
+      'Em quais situações é possível cancelar uma consulta ou pedir reembolso, e como os valores são devolvidos.',
   },
   {
-    texto: 'EXEMPLO — substituir por avaliação real do Google.',
-    autor: 'Nome do cliente',
-    contexto: 'Camisas sob medida',
+    key: 'privacy',
+    slug: 'politica-de-privacidade',
+    title: 'Política de Privacidade',
+    documentTitle: 'Política de Privacidade',
+    summary:
+      'Quais informações são coletadas, para que servem, como ficam guardadas e quais são os seus direitos sobre elas.',
   },
-];
+] as const;
+export const policiesUpdatedAt = '06/10/2026';
 
-export const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-  site.whatsappMensagem,
-)}`;
-
-export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  site.endereco.queryMaps,
-)}`;
-
-export const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
-  site.endereco.queryMaps,
-)}&output=embed`;
+// Developer credit, kept apart from the client's data.
+export const developer = {
+  name: 'Nicolas Troles',
+  whatsapp: '5541999447746',
+  message: 'Olá Nicolas! Vi o site da Símbolos que Guiam e gostaria de um orçamento.',
+} as const;
+export const developerWhatsappUrl = whatsappLink(developer.whatsapp, developer.message);

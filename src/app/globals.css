@@ -1,99 +1,163 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  :root {
-    color-scheme: dark;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    /* Compensa o header fixo ao pular por âncora. */
-    scroll-padding-top: 5rem;
-  }
-
-  body {
-    /* O site abre e fecha escuro; as seções claras pintam o próprio fundo. */
-    @apply bg-ink text-bone antialiased;
-    /* Evita o scroll horizontal que o parallax pode causar em telas estreitas. */
-    overflow-x: hidden;
-  }
-
-  /*
-   * Foco visível para navegação por teclado.
-   * `outline` com currentColor funciona nos dois fundos sem precisar de
-   * variante por seção — o anel herda a cor do texto local.
-   */
-  :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
-  }
-
-  ::selection {
-    @apply bg-brass text-ink;
-  }
-}
-
-@layer utilities {
-  /* Título de seção com o espaçamento largo do letreiro da fachada. */
-  .brand-caps {
-    @apply font-sans uppercase tracking-brand;
-  }
-
-  /* Textura de tecido em CSS puro. Variante para cada fundo. */
-  .weave {
-    background-image:
-      repeating-linear-gradient(
-        45deg,
-        rgba(255, 255, 255, 0.018) 0px,
-        rgba(255, 255, 255, 0.018) 1px,
-        transparent 1px,
-        transparent 4px
-      ),
-      repeating-linear-gradient(
-        -45deg,
-        rgba(255, 255, 255, 0.018) 0px,
-        rgba(255, 255, 255, 0.018) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-  }
-
-  .weave-light {
-    background-image:
-      repeating-linear-gradient(
-        45deg,
-        rgba(42, 35, 32, 0.03) 0px,
-        rgba(42, 35, 32, 0.03) 1px,
-        transparent 1px,
-        transparent 4px
-      ),
-      repeating-linear-gradient(
-        -45deg,
-        rgba(42, 35, 32, 0.03) 0px,
-        rgba(42, 35, 32, 0.03) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-  }
-}
+@import 'tailwindcss';
 
 /*
- * Desliga todo o movimento quando o usuário pede menos animação.
- * O parallax também é desativado no JS; isto é a rede de segurança do CSS.
+ * Palette taken from the client's own material: the green wall of the studio
+ * in the portrait, and the copper, gold and ivory of the logo.
+ * Contrast: paper on wall 8.6:1, gold on wall 5.6:1, ink on paper 14:1,
+ * copper on paper 6:1.
  */
+@theme {
+  --color-wall: #1f4a39;
+  --color-wall-lift: #2b5d49;
+  --color-wall-deep: #12291f;
+  --color-paper: #f5eddc;
+  --color-paper-shade: #e8dcc2;
+  --color-ink: #2a1a10;
+  --color-ink-soft: #5b4433;
+  --color-copper: #8a4b1c;
+  --color-copper-deep: #6a3512;
+  --color-gold: #e3bf7a;
+
+  --font-display: var(--font-rosarivo), Georgia, serif;
+  --font-sans: var(--font-alegreya), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-wall-deep);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-wall);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    font-variant-numeric: lining-nums;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+@utility btn {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: 0.625rem;
+  padding: 0.625rem 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+  &:active {
+    transform: translateY(1px);
+  }
+}
+@utility btn-gold {
+  background: var(--color-gold);
+  color: var(--color-ink);
+  &:hover {
+    background: var(--color-paper);
+  }
+}
+@utility btn-copper {
+  background: var(--color-copper);
+  color: var(--color-paper);
+  &:hover {
+    background: var(--color-copper-deep);
+  }
+}
+@utility link-line {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* The reading table: lamp light on the green wall. */
+.table-light {
+  background:
+    radial-gradient(ellipse 60% 65% at 73% 48%, #38735b 0%, transparent 70%),
+    linear-gradient(180deg, var(--color-wall) 0%, #1a4031 100%);
+}
+@media (max-width: 1023px) {
+  .table-light {
+    background:
+      radial-gradient(ellipse 110% 45% at 50% 30%, #38735b 0%, transparent 75%),
+      linear-gradient(180deg, var(--color-wall) 0%, #1a4031 100%);
+  }
+}
+
+.parallax {
+  transform: translate3d(0, var(--parallax, 0px), 0);
+}
+
+/* A card turned over as it enters the viewport. */
+.reveal-turn {
+  transform: perspective(1200px) rotateY(-55deg);
+  opacity: 0;
+  transition:
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.5s;
+}
+.reveal-turn[data-shown='true'] {
+  transform: none;
+  opacity: 1;
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .reveal-turn {
+    transform: none;
+    opacity: 1;
+    transition: none;
   }
+}
+@media (scripting: none) {
+  .reveal-turn {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+details summary {
+  list-style: none;
+  cursor: pointer;
+}
+details summary::-webkit-details-marker {
+  display: none;
 }
