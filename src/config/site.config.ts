@@ -47,7 +47,9 @@ export const site = {
   },
 
   seo: {
-    url: 'https://valmirmaldonado.com.br',
+    // Switch to https://valmirmaldonado.com.br once that domain points here; it
+    // still serves the old WordPress site.
+    url: 'https://valmirmaldonado.vercel.app',
     // Date of the last real content change (used by sitemap.xml).
     lastModified: '2026-12-24',
     locale: 'pt_BR',
