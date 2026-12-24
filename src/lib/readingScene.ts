@@ -78,14 +78,15 @@ function normalizeUv(geometry: BufferGeometry) {
 function fanPose(slot: number, layout: Layout, stage: number, spread: number): Pose {
   const { wide, w, h } = layout;
   const drawing = stage > 0;
-  const step = (wide ? 0.132 : 0.13) * spread;
+  // Small tablets show the whole fan, so it opens less to stay clear of the title.
+  const step = (wide ? 0.132 : w > h * 0.55 ? 0.09 : 0.115) * spread;
   const angle = (slot - MIDDLE) * step;
-  const base = wide ? MathUtils.clamp(w * 0.076, 0.66, 1) : 0.68;
+  const base = wide ? MathUtils.clamp(w * 0.076, 0.66, 1) : 0.6;
   const scale = drawing ? base * 0.88 : base;
   const radius = (wide ? 3.5 : 4.4) * scale;
   const cx = wide ? w * 0.245 : 0;
   // While a card is being read the fan waits below it (desktop) or behind it.
-  const cy = wide ? (drawing ? -h * 0.46 : -h * 0.08) : drawing ? h * 0.24 : h * 0.17;
+  const cy = wide ? (drawing ? -h * 0.46 : -h * 0.08) : drawing ? h * 0.24 : h * 0.195;
   return {
     x: cx + Math.sin(angle) * radius,
     y: cy + (Math.cos(angle) - 1) * radius,

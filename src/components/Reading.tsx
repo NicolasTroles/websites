@@ -39,13 +39,13 @@ export function Reading() {
           {FAN.map((i) => (
             <div
               key={i}
-              className="absolute inset-0 grid place-items-center"
+              className="absolute inset-0 flex items-center justify-center"
               style={{ transform: `rotate(${i * 7}deg)`, transformOrigin: '50% 130%' }}
             >
               <TarotCard name="back" sizes="240px" eager className="h-[62%] w-auto" />
             </div>
           ))}
-          <div className="absolute inset-0 grid -translate-y-[6%] place-items-center">
+          <div className="absolute inset-0 flex -translate-y-[6%] items-center justify-center">
             <TarotCard name="star" sizes="260px" eager className="h-[66%] w-auto" />
           </div>
         </div>
@@ -74,7 +74,7 @@ export function Reading() {
         {consultations.map((item) => (
           <article key={item.id} id={item.id} data-scene-panel className={`${PANEL} scroll-mt-0`}>
             <div
-              className={`grid h-full place-items-center lg:order-2 lg:h-[min(74svh,52vw)] ${STATIC}`}
+              className={`flex h-full items-center justify-center lg:order-2 lg:h-[min(74svh,52vw)] ${STATIC}`}
             >
               <TarotCard
                 name={item.card}
